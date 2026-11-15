@@ -1,0 +1,26 @@
+{
+  "id": "claude_coder_example",
+  "name": "Claude Coder Example",
+  "version": "0.1.0",
+  "distribution": {
+    "npx": { "package": "@agentsky/harness-kit-claude-coder-example@0.1.0" }
+  },
+  "tools": [
+    {
+      "id": "bash",
+      "kind": "execute",
+      "title": "Bash shell"
+    },
+    {
+      "id": "read_file",
+      "kind": "read",
+      "title": "Read file"
+    },
+    {
+      "id": "write_file",
+      "kind": "edit",
+      "title": "Write file"
+    }
+  ],
+  "features": ["subagents"]
+}

@@ -1,0 +1,115 @@
+/* The web's tooltip, shared by the Tooltip part and tooltips.mjs; loaded by
+   every window that shows one. */
+
+.ui-tooltip {
+  position: fixed;
+  z-index: var(--z-tooltip);
+  display: inline-flex;
+  width: max-content;
+  max-width: min(20rem, calc(100vw - 16px));
+  align-items: center;
+  gap: var(--gap-sm);
+  padding: var(--space-1) var(--space-2);
+  border: 1px solid var(--ast-line);
+  border-radius: var(--radius-control);
+  background: var(--ast-panel);
+  color: var(--ast-ink);
+  box-shadow: var(--shadow-overlay);
+  font-size: var(--text-meta);
+  line-height: var(--text-meta--line-height);
+  pointer-events: none;
+  opacity: 0;
+  transform: scale(0.98);
+  transition: opacity var(--dur-fast) var(--ease-standard), transform var(--dur-fast) var(--ease-standard);
+}
+
+.ui-tooltip.is-open {
+  opacity: 1;
+  transform: none;
+}
+
+/* The web's HoverCard (uikit hover-card.tsx): what a row says about itself,
+   a card on the hairline with the overlay shadow, beside the row. */
+.ui-hover-card[data-hover-card-action] {
+  pointer-events: auto;
+}
+
+.ui-hover-card {
+  position: fixed;
+  z-index: var(--z-tooltip);
+  display: flex;
+  width: 320px;
+  max-width: min(20rem, calc(100vw - 16px));
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--ast-line);
+  border-radius: var(--radius-card);
+  background: var(--ast-canvas);
+  color: var(--ast-ink);
+  box-shadow: var(--shadow-overlay);
+  font-size: var(--text-ui);
+  line-height: var(--text-ui--line-height);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--dur-fast) var(--ease-standard);
+}
+
+.ui-hover-card.is-open {
+  opacity: 1;
+}
+
+.ui-hover-card-title {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3);
+}
+
+.ui-hover-card-title strong {
+  display: -webkit-box;
+  min-width: 0;
+  flex: 1;
+  overflow: hidden;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+}
+
+.ui-hover-card-meta {
+  flex-shrink: 0;
+  color: var(--ast-faint);
+  font-size: var(--text-meta);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.ui-hover-card-row {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.ui-hover-card-icon {
+  display: flex;
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  color: var(--ast-secondary-ink);
+}
+
+/* A row with no mark (what a waiting chat needs) starts under the title, not one icon column in. */
+.ui-hover-card-icon:empty {
+  display: none;
+}
+
+.ui-hover-card-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

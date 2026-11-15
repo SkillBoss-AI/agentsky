@@ -1,0 +1,10 @@
+{
+  "sign-in": ["core-sign-in"],
+  "chat-and-composer": ["core-chat-and-composer", "quick-ask"],
+  "local-agents": ["core-local-agents", "local-goal-scope", "local-plugin-server"],
+  "traces": ["core-traces", "local-codex-history", "checkpoint-streaming"],
+  "sync-and-continuity": ["core-sync-and-continuity"],
+  "lend-this-mac": ["core-lend-this-mac", "this-mac", "this-mac-reach", "this-mac-screen", "this-mac-browser"],
+  "settings-and-plugins": ["core-settings-and-plugins", "notifications", "mac-only-mode"],
+  "shell": ["core-shell", "shell-contract", "ui-contract", "updates", "main-initialization"]
+}

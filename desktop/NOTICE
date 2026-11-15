@@ -1,0 +1,42 @@
+AgentSky for Mac
+Copyright 2026 SkillBoss AI
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Names and marks
+
+The Apache License grants no permission to use the trade names, trademarks,
+service marks or product names of SkillBoss AI (section 6 of the License).
+"AgentSky", "Tekton", "sky", the AgentSky and Tekton logos, the application
+icons and the agentsky.dev and hitekton.ai names are reserved. A modified or
+redistributed version must ship under its own name, icons, bundle identifier
+and URL scheme, and may name AgentSky only to describe where the work came
+from.
+
+Bundled third-party software
+
+The packaged application includes these programs, each under its own license,
+whose text ships beside it in the application bundle or in the source tree:
+
+- CLIProxyAPI (https://github.com/router-for-me/CLIProxyAPI), shipped as
+  Resources/subscription-adapter at the revision recorded in
+  resources/subscription-adapter-source.json. MIT License, Copyright (c)
+  Luis Pater; resources/subscription-adapter-LICENSE, shipped as
+  Resources/subscription-adapter-LICENSE.
+- open-codex-computer-use, in the computer-use device plugin that the official
+  AgentSky build bundles as Resources/plugins/computer-use (the plugin is not
+  part of this open-source tree). MIT License, Copyright (c) 2026 OpenClaudex,
+  with modifications Copyright (c) 2026 Torrekie;
+  Resources/plugins/computer-use/native/LICENSE and native/NOTICE.
+- SQLCipher (https://github.com/sqlcipher/sqlcipher), built from source by
+  scripts/build-sqlcipher.js and shipped as Resources/libsqlcipher.dylib.
+  BSD-style license, Copyright (c) Zetetic LLC.
+- sherpa-onnx (https://github.com/k2-fsa/sherpa-onnx), fetched by
+  scripts/fetch-speech-runtime.js and shipped as Resources/speech-runtime.
+  Apache License 2.0. It includes ONNX Runtime
+  (https://github.com/microsoft/onnxruntime), MIT License, Copyright (c)
+  Microsoft Corporation.
+- Electron and the npm packages in package-lock.json, under the licenses
+  each declares.
+- The interface package @agentsky/desktop-ui (ui/), whose own NOTICE lists
+  what it bundles.

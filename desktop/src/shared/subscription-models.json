@@ -1,0 +1,122 @@
+{
+  "CLAUDE_PLAN_MODELS": [
+    "claude-opus-5-5",
+    "claude-sonnet-5-5",
+    "claude-haiku-5-5",
+    "claude-opus-5",
+    "claude-fable-5-1",
+    "claude-sonnet-5",
+    "claude-haiku-4-5",
+    "claude-sonnet-4-6",
+    "claude-opus-4-8",
+    "claude-fable-5"
+  ],
+  "CHATGPT_PLAN_MODELS": [
+    "gpt-6.1-sol",
+    "gpt-6-astra",
+    "gpt-5.6-sol",
+    "gpt-5.6-terra",
+    "gpt-5.6-luna",
+    "gpt-5.5"
+  ],
+  "MODEL_LABELS": {
+    "claude-opus-5-5": "Claude Opus 5.5",
+    "claude-sonnet-5-5": "Claude Sonnet 5.5",
+    "claude-haiku-5-5": "Claude Haiku 5.5",
+    "claude-opus-5": "Claude Opus 5",
+    "claude-fable-5-1": "Claude Fable 5.1",
+    "claude-sonnet-5": "Claude Sonnet 5",
+    "claude-haiku-4-5": "Claude Haiku 4.5",
+    "claude-sonnet-4-6": "Claude Sonnet 4.6",
+    "claude-opus-4-8": "Claude Opus 4.8",
+    "claude-fable-5": "Claude Fable 5",
+    "gpt-6.1-sol": "GPT-6.1 Sol",
+    "gpt-6-astra": "GPT-6 Astra",
+    "gpt-5.6-sol": "GPT-5.6 Sol",
+    "gpt-5.6-terra": "GPT-5.6 Terra",
+    "gpt-5.6-luna": "GPT-5.6 Luna",
+    "gpt-5.5": "GPT-5.5"
+  },
+  "LOCAL_HARNESSES": {
+    "claude_code": {
+      "name": "Claude Code",
+      "provider": "anthropic",
+      "plan": "Claude"
+    },
+    "codex": {
+      "name": "Codex",
+      "provider": "openai",
+      "plan": "ChatGPT"
+    }
+  },
+  "LOCAL_SUBSCRIPTION_ROUTES": {
+    "claude_code": {
+      "gpt-6.1-sol": {
+        "provider": "openai",
+        "signInAgent": "codex"
+      },
+      "gpt-6-astra": {
+        "provider": "openai",
+        "signInAgent": "codex"
+      },
+      "gpt-5.6-sol": {
+        "provider": "openai",
+        "signInAgent": "codex"
+      },
+      "gpt-5.6-terra": {
+        "provider": "openai",
+        "signInAgent": "codex"
+      },
+      "gpt-5.6-luna": {
+        "provider": "openai",
+        "signInAgent": "codex"
+      },
+      "gpt-5.5": {
+        "provider": "openai",
+        "signInAgent": "codex"
+      }
+    },
+    "codex": {
+      "claude-opus-5-5": {
+        "provider": "anthropic",
+        "signInAgent": "claude_code"
+      },
+      "claude-sonnet-5-5": {
+        "provider": "anthropic",
+        "signInAgent": "claude_code"
+      },
+      "claude-haiku-5-5": {
+        "provider": "anthropic",
+        "signInAgent": "claude_code"
+      },
+      "claude-opus-5": {
+        "provider": "anthropic",
+        "signInAgent": "claude_code"
+      },
+      "claude-fable-5-1": {
+        "provider": "anthropic",
+        "signInAgent": "claude_code"
+      },
+      "claude-sonnet-5": {
+        "provider": "anthropic",
+        "signInAgent": "claude_code"
+      },
+      "claude-haiku-4-5": {
+        "provider": "anthropic",
+        "signInAgent": "claude_code"
+      },
+      "claude-sonnet-4-6": {
+        "provider": "anthropic",
+        "signInAgent": "claude_code"
+      },
+      "claude-opus-4-8": {
+        "provider": "anthropic",
+        "signInAgent": "claude_code"
+      },
+      "claude-fable-5": {
+        "provider": "anthropic",
+        "signInAgent": "claude_code"
+      }
+    }
+  }
+}

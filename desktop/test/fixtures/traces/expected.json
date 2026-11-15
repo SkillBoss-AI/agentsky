@@ -1,0 +1,158 @@
+{
+  "codex": {
+    "completed-single-turn.jsonl": {
+      "sessionId": "019a5c10-0001-7000-8000-000000000001",
+      "recordedState": "completed",
+      "title": "Fix the failing date test in utils",
+      "recordedTitle": "Fix failing date test",
+      "model": "gpt-5.5",
+      "effort": "medium",
+      "cwd": "/Users/dev/acme-web",
+      "userTurns": 1,
+      "toolCalls": 3,
+      "messages": ["user:text", "agent:reasoning,tool_call,tool_result(ok),tool_call,tool_result(ok),tool_call,tool_result(ok),text"]
+    },
+    "multi-turn-completed.jsonl": {
+      "sessionId": "019a5c10-0002-7000-8000-000000000002",
+      "recordedState": "completed",
+      "title": "List the routes under app/api",
+      "recordedTitle": null,
+      "model": "gpt-5.5",
+      "effort": "high",
+      "cwd": "/Users/dev/acme-web",
+      "userTurns": 2,
+      "toolCalls": 2,
+      "messages": ["user:text", "agent:tool_call,tool_result(ok),text", "user:text", "agent:reasoning,tool_call,tool_result(ok),text"]
+    },
+    "cancelled.jsonl": {
+      "sessionId": "019a5c10-0003-7000-8000-000000000003",
+      "recordedState": "cancelled",
+      "title": "Run the full e2e suite",
+      "recordedTitle": null,
+      "model": "gpt-5.5",
+      "effort": "medium",
+      "cwd": "/Users/dev/acme-web",
+      "userTurns": 1,
+      "toolCalls": 1,
+      "messages": ["user:text", "agent:tool_call,tool_result(ok)"]
+    },
+    "failed-after-stream-retries.jsonl": {
+      "sessionId": "019a5c10-0004-7000-8000-000000000004",
+      "recordedState": "failed",
+      "title": "Summarize the README",
+      "recordedTitle": null,
+      "model": "gpt-5.5",
+      "effort": "medium",
+      "cwd": "/Users/dev/acme-web",
+      "userTurns": 1,
+      "toolCalls": 0,
+      "messages": ["user:text"]
+    },
+    "stream-error-recovered.jsonl": {
+      "sessionId": "019a5c10-0005-7000-8000-000000000005",
+      "recordedState": "completed",
+      "title": "What does package.json build?",
+      "recordedTitle": null,
+      "model": "gpt-5.5",
+      "effort": "medium",
+      "cwd": "/Users/dev/acme-web",
+      "userTurns": 1,
+      "toolCalls": 0,
+      "messages": ["user:text", "agent:text"]
+    },
+    "working-no-receipt.jsonl": {
+      "sessionId": "019a5c10-0006-7000-8000-000000000006",
+      "recordedState": "working",
+      "title": "Refactor the billing module",
+      "recordedTitle": null,
+      "model": "gpt-5.5",
+      "effort": "medium",
+      "cwd": "/Users/dev/acme-web",
+      "userTurns": 1,
+      "toolCalls": 1,
+      "messages": ["user:text", "agent:reasoning,tool_call,tool_result(ok),text"]
+    },
+    "chinese-prompt.jsonl": {
+      "sessionId": "019a5c10-0007-7000-8000-000000000007",
+      "recordedState": "completed",
+      "title": "\u628a\u9996\u9875\u7684\u6807\u9898\u6539\u6210\u201c\u4f60\u597d\uff0c\u4e16\u754c\u201d\uff0c\u5e76\u8fd0\u884c\u6d4b\u8bd5",
+      "recordedTitle": null,
+      "model": "gpt-5.5-codex",
+      "effort": "medium",
+      "cwd": "/Users/dev/acme-web",
+      "userTurns": 1,
+      "toolCalls": 1,
+      "messages": ["user:text", "agent:tool_call,tool_result(ok),text"]
+    },
+    "corrupt-tail.jsonl": {
+      "sessionId": "019a5c10-0008-7000-8000-000000000008",
+      "recordedState": "unknown",
+      "title": "Bump the version",
+      "recordedTitle": null,
+      "model": "gpt-5.5",
+      "effort": "medium",
+      "cwd": "/Users/dev/acme-web",
+      "userTurns": 1,
+      "toolCalls": 0,
+      "messages": ["user:text", "agent:text"]
+    },
+    "failed-tool-output.jsonl": {
+      "sessionId": "019a5c10-0009-7000-8000-000000000009",
+      "recordedState": "completed",
+      "title": "Deploy the preview",
+      "recordedTitle": null,
+      "model": "gpt-5.5",
+      "effort": "medium",
+      "cwd": "/Users/dev/acme-web",
+      "userTurns": 1,
+      "toolCalls": 1,
+      "messages": ["user:text", "agent:tool_call,tool_result(error),text"]
+    }
+  },
+  "claude_code": {
+    "completed-with-tool.jsonl": {
+      "recordedState": "completed",
+      "title": "Add rate limiting to the login route",
+      "recordedTitle": "Add rate limiting",
+      "model": "claude-sonnet-5-5",
+      "effort": null,
+      "cwd": "/Users/dev/acme-api",
+      "userTurns": 1,
+      "toolCalls": 2,
+      "messages": ["user:text", "agent:reasoning,tool_call,tool_result(ok),tool_call,tool_result(ok),text"]
+    },
+    "failed-result.jsonl": {
+      "recordedState": "failed",
+      "title": "Run the migration",
+      "recordedTitle": null,
+      "model": "claude-sonnet-5-5",
+      "effort": null,
+      "cwd": "/Users/dev/acme-api",
+      "userTurns": 1,
+      "toolCalls": 1,
+      "messages": ["user:text", "agent:tool_call,tool_result(error)"]
+    },
+    "sidechain-does-not-complete.jsonl": {
+      "recordedState": "working",
+      "title": "Research the auth options",
+      "recordedTitle": null,
+      "model": "claude-sonnet-5-5",
+      "effort": null,
+      "cwd": "/Users/dev/acme-api",
+      "userTurns": 1,
+      "toolCalls": 1,
+      "messages": ["user:text", "agent:tool_call"]
+    },
+    "api-error-not-completed.jsonl": {
+      "recordedState": "working",
+      "title": "Explain the cache layer",
+      "recordedTitle": null,
+      "model": "claude-sonnet-5-5",
+      "effort": null,
+      "cwd": "/Users/dev/acme-api",
+      "userTurns": 1,
+      "toolCalls": 0,
+      "messages": ["user:text", "agent:text"]
+    }
+  }
+}

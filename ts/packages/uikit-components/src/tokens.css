@@ -1,0 +1,1388 @@
+@import "./font-tokens.css";
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   The density axis — the one place a "make this area tighter" request is
+   allowed to land.
+
+   Before this block the geometry scale was flat: one absolute value per
+   token, so every surface that needed to be a little denser than the default
+   could only be served by ADDING a step. That is measurable — the type scale
+   grew from six steps to fourteen, seven of them crammed between 10px and
+   16px, each addition individually justified and collectively a scale nobody
+   can hold in their head.
+
+   A second axis removes the reason to add the step. Geometry now resolves
+   through `data-density` on an ancestor:
+
+       <html data-density="comfortable">   default, unchanged pixels
+       <section data-density="compact">    a dense region, no new tokens
+       <section data-density="spacious">   a roomy region, no new tokens
+
+   Rules for changing anything here:
+   - `comfortable` is the product's rendering. It is deliberately identical
+     to the values that shipped before this block existed, so introducing the
+     axis changes no pixel anywhere.
+   - `compact` and `spacious` are one perceptual notch either side. They are
+     not "any smaller number" — a caller that wants something outside the
+     notch is asking for a new ROLE, not a new density.
+   - Comfortable sits on the 4px grid. Compact and spacious sit on the 2px
+     sub-grid (`--space-micro`), because a single notch of 4px is too coarse
+     at the small end — 4px of padding cannot become 0. The type ladder is
+     on neither grid.
+   - These are plain custom properties on purpose. `@theme inline` below
+     registers Tailwind utilities that reference them with `var()`, which is
+     what lets an ancestor override reach an already-compiled utility class.
+     Writing the literals into `@theme inline` instead would bake them into
+     the utility and the axis would silently do nothing.
+   ═══════════════════════════════════════════════════════════════════════ */
+
+:root,
+[data-density="comfortable"] {
+  /* ── Padding roles ─────────────────────────────────────────────────── */
+  --pad-xs: 4px;
+  --pad-sm: 8px;
+  --pad-md: 12px;
+  --pad-lg: 16px;
+  --pad-xl: 24px;
+
+  /* ── Gap roles: the padding scale under its layout name ─────────────── */
+  --gap-xs: var(--pad-xs);
+  --gap-sm: var(--pad-sm);
+  --gap-md: var(--pad-md);
+  --gap-lg: var(--pad-lg);
+  --gap-xl: var(--pad-xl);
+
+  /* ── Control geometry ──────────────────────────────────────────────
+     `--h-touch` is the coarse-pointer floor and is NOT density-varied: a
+     finger is the same size in a dense table. Button keeps its coarse
+     `min-h-11!`; density only moves the fine-pointer height. */
+  --h-control-xs: 28px;
+  --h-control-sm: 32px;
+  --h-control: 36px;
+  --h-control-lg: 40px;
+
+  --icon-xs: 12px;
+  --icon-sm: 14px;
+  --icon: 16px;
+  --icon-lg: 20px;
+  --icon-xl: 32px;
+
+  /* ── Corner roles ──────────────────────────────────────────────────── */
+  --corner-tiny: 4px;
+  --corner-control: 8px;
+  --corner-card: 12px;
+  --corner-bubble: 20px;
+
+  /* ── Type ladder ───────────────────────────────────────────────────
+     Size and its leading move together; a size that changes without its
+     rhythm is a regression, not a density. */
+  --fs-caption: 12px;   --lh-caption: 17px;
+  --fs-meta: 13px;      --lh-meta: 18px;
+  --fs-ui: 14px;        --lh-ui: 21px;
+  --fs-prose: 15px;     --lh-prose: 24px;
+  --fs-subhead: 16px;   --lh-subhead: 22px;
+  --fs-title: 18px;     --lh-title: 24px;
+  --fs-display: 24px;   --lh-display: 29px;
+  --fs-metric: 32px;    --lh-metric: 36px;
+}
+
+[data-density="compact"] {
+  --pad-xs: 2px;
+  --pad-sm: 6px;
+  --pad-md: 8px;
+  --pad-lg: 12px;
+  --pad-xl: 20px;
+
+  --gap-xs: var(--pad-xs);
+  --gap-sm: var(--pad-sm);
+  --gap-md: var(--pad-md);
+  --gap-lg: var(--pad-lg);
+  --gap-xl: var(--pad-xl);
+
+  --h-control-xs: 24px;
+  --h-control-sm: 28px;
+  --h-control: 32px;
+  --h-control-lg: 36px;
+
+  --icon-xs: 10px;
+  --icon-sm: 12px;
+  --icon: 14px;
+  --icon-lg: 16px;
+  --icon-xl: 24px;
+
+  --corner-tiny: 2px;
+  --corner-control: 6px;
+  --corner-card: 10px;
+  --corner-bubble: 16px;
+
+  --fs-caption: 10px;   --lh-caption: 14px;
+  --fs-meta: 11px;      --lh-meta: 15px;
+  --fs-ui: 12px;        --lh-ui: 18px;
+  --fs-prose: 13px;     --lh-prose: 20px;
+  --fs-subhead: 14px;   --lh-subhead: 19px;
+  --fs-title: 16px;     --lh-title: 22px;
+  --fs-display: 21px;   --lh-display: 26px;
+  --fs-metric: 28px;    --lh-metric: 32px;
+}
+
+[data-density="spacious"] {
+  --pad-xs: 6px;
+  --pad-sm: 10px;
+  --pad-md: 16px;
+  --pad-lg: 20px;
+  --pad-xl: 32px;
+
+  --gap-xs: var(--pad-xs);
+  --gap-sm: var(--pad-sm);
+  --gap-md: var(--pad-md);
+  --gap-lg: var(--pad-lg);
+  --gap-xl: var(--pad-xl);
+
+  --h-control-xs: 32px;
+  --h-control-sm: 36px;
+  --h-control: 40px;
+  --h-control-lg: 44px;
+
+  --icon-xs: 14px;
+  --icon-sm: 16px;
+  --icon: 20px;
+  --icon-lg: 24px;
+  --icon-xl: 40px;
+
+  --corner-tiny: 6px;
+  --corner-control: 10px;
+  --corner-card: 14px;
+  --corner-bubble: 24px;
+
+  --fs-caption: 12px;   --lh-caption: 17px;
+  --fs-meta: 13px;      --lh-meta: 18px;
+  --fs-ui: 14px;        --lh-ui: 21px;
+  --fs-prose: 15px;     --lh-prose: 24px;
+  --fs-subhead: 16px;   --lh-subhead: 22px;
+  --fs-title: 20px;     --lh-title: 27px;
+  --fs-display: 27px;   --lh-display: 33px;
+  --fs-metric: 36px;    --lh-metric: 40px;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   Motion and layering — the two token families the system was missing.
+
+   Motion: without named durations nobody can answer "how fast is this
+   product", and every component picks its own number. Five durations and
+   three curves is the whole vocabulary; `--dur-fast` is a state flip the eye
+   should not perceive as an animation, `--dur-slow` is a deliberate reveal.
+   Nothing in the product takes longer than 300ms, so the slow reveal is the
+   sheet's length, not a step beyond it.
+
+   Layering: a global z race is how `z-[120]` gets written. These eight names
+   are the only legal stacking order; a new floating thing joins an existing
+   name or the ladder gains a name here, once.
+   ═══════════════════════════════════════════════════════════════════════ */
+
+:root {
+  /* The control label, as plain properties. `@theme inline` inlines its values
+     into the generated utilities and emits nothing to :root, so a hand-written
+     rule — the legacy anchor shim below — cannot read them there. These are the
+     readable half; @theme names them `text-cta`. */
+  --fs-cta: 14px;
+  --lh-cta: 14px;
+  /* A conversation's prose and, one step below it, the log of what the agent
+     did. Set beside Claude Code's thread at the same window size, a 15px body
+     read about two steps smaller (≈17px there) and the log's 13–14px rows
+     smaller still; the log stays one step under the prose so a shell command
+     never reads as loud as the sentence explaining it. */
+  --fs-reading: 17px;
+  --lh-reading: calc(var(--fs-reading) * 1.625);
+  --fs-trace: 15px;
+  --lh-trace: 22px;
+
+  --dur-fast: 60ms;
+  /* Codex's default transition is .15s; matching it means the call sites that
+     already wrote `duration-150` become `duration-snap` with no change at all,
+     which is the only kind of rename worth making across a whole app. */
+  --dur-snap: 150ms;
+  --dur-base: 200ms;
+  --dur-sheet: 300ms;
+  --dur-slow: 300ms;
+
+  --ease-standard: cubic-bezier(0, 0, 0.2, 1);
+  --ease-snap: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-overshoot: cubic-bezier(0.34, 1.3, 0.64, 1);
+
+  --z-base: 0;
+  --z-raised: 10;
+  --z-sticky: 20;
+  --z-dropdown: 30;
+  --z-overlay: 40;
+  --z-modal: 50;
+  /* Above modal on purpose: a select or popover opened INSIDE a dialog has to
+     paint over it. That requirement is why `z-[120]` was written at three call
+     sites — the ladder had nowhere to put them. */
+  --z-popover: 60;
+  /* No toast rung: sonner owns its own stacking and paints above everything
+     here. A rung nothing can use is a rung nobody trusts, so it is absent
+     rather than declared and unowned. */
+  --z-tooltip: 80;
+
+  /* Browser controls retain the base radius. Codex's 1.25 scale is scoped
+     to superellipse-capable hosts; its browser window resets to round/1. */
+  --corner-radius-scale: 1;
+}
+
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-ui);
+  --font-mono: var(--font-code);
+  --font-heading: var(--font-sans);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  /* Close the namespace: Tailwind's imported default theme keeps supplying
+     text-6xl..text-9xl unless the namespace is reset, so without this line
+     the scale is a preference sitting on top of Tailwind's, not a closed
+     set. https://tailwindcss.com/docs/theme */
+  --text-*: initial;
+
+  /* ---- The closed scale ----------------------------------------------
+     Every visual value a surface may spend lives here. It is in this file
+     because this is Tailwind's entry point: `text-ui` and `rounded-card`
+     exist as utilities only for tokens registered in @theme, so a copy in a
+     component stylesheet would define the custom properties and generate no
+     classes at all.
+
+     One size per step. A role is expressed with weight and colour, never by
+     inventing a size. */
+  /* Tailwind pairs a size with its leading and tracking through the
+     `--text-<name>--line-height` / `--text-<name>--letter-spacing` companions.
+     Declaring only `--leading-<name>` would build a separate `leading-<name>`
+     utility and leave `text-<name>` on Tailwind's default line-height — the
+     size would move and the rhythm would not. The standalone `--leading-*` and
+     `--tracking-*` below stay so a surface can reach one of them on its own. */
+  --text-meta: var(--fs-meta);
+  --text-meta--line-height: var(--lh-meta);
+  --text-meta--letter-spacing: 0;
+  --text-ui: var(--fs-ui);
+  --text-ui--line-height: var(--lh-ui);
+  /* No tracking of its own. The -0.01em this used to carry was tuned for a
+     wider face; on the system face it pulls the step tight enough to read as
+     grey rather than as small — the ink is the same colour either way, there
+     is simply less of it per line. Setting the same string in the same face,
+     the reference lays "This chat's working directory no longer exists" at
+     275.0px, this step at 274.6px, and the same step with the old tracking at
+     268.7px. `meta` and `prose` already sit at 0. */
+  --text-ui--letter-spacing: 0;
+
+  /* The control label. Codex ships this as its own `--type-cta` quadruple —
+     14px on a 14px line with no tracking — because a button's label is
+     optically centred by its box, not by leading, and the UI step's 20px
+     line-height pushes the glyphs off-centre inside a 36px pill. Registering
+     it here is what lets `text-cta` exist as a utility; writing 14px at the
+     call site is what this scale exists to prevent. */
+  --text-cta: var(--fs-cta);
+  --text-cta--line-height: var(--lh-cta);
+  --text-cta--letter-spacing: 0;
+
+  --text-reading: var(--fs-reading);
+  --text-reading--line-height: var(--lh-reading);
+  --text-reading--letter-spacing: 0;
+  --text-trace: var(--fs-trace);
+  --text-trace--line-height: var(--lh-trace);
+  --text-trace--letter-spacing: 0;
+  --text-prose: var(--fs-prose);
+  --text-prose--line-height: var(--lh-prose);
+  --text-prose--letter-spacing: 0;
+  /* Subhead: one step above prose, for card headings, section labels, and
+     accordion triggers that sit below a title-level heading. Fills the
+     prose→title gap where 15px appears organically. */
+  --text-subhead: var(--fs-subhead);
+  --text-subhead--line-height: var(--lh-subhead);
+  --text-subhead--letter-spacing: -0.01em;
+  --text-title: var(--fs-title);
+  --text-title--line-height: var(--lh-title);
+  --text-title--letter-spacing: -0.02em;
+  --text-display: var(--fs-display);
+  --text-display--line-height: var(--lh-display);
+  --text-display--letter-spacing: -0.02em;
+  --text-metric: var(--fs-metric);
+  --text-metric--line-height: var(--lh-metric);
+  --text-metric--letter-spacing: -0.03em;
+  /* One step above the product scale, for the landing page. Adding a step
+     here is the sanctioned move; never write the size at a call site. */
+  --text-hero: 46px;
+  --text-hero--line-height: 48px;
+  --text-hero--letter-spacing: -0.03em;
+  /* Two more marketing steps, for the same reason as --text-hero: the landing
+     page reads at arm's length, and its list rows and FAQ questions have no
+     equivalent in the product scale. `question` and `item` are the only sizes
+     a marketing call site may reach for directly — everything else comes
+     through a .marketing-* role class. */
+  --text-question: clamp(1.125rem, 1.46vw, 1.3125rem); /* 18–21px */
+  --text-question--line-height: 1.3;
+  --text-question--letter-spacing: -0.04em;
+  --text-item: 1rem;                                   /* 16px */
+  --text-item--line-height: 1.5;
+  --text-item--letter-spacing: 0;
+  /* Eyebrow: the mono label used in marketing sections. It sits at the meta
+     size, the smallest type role there is; a step below meta is a size
+     outside the roles. Named so a surface
+     needing this label reaches the token rather than a size at a call site. */
+  --text-eyebrow: var(--text-meta);
+  --text-eyebrow--line-height: var(--text-meta--line-height);
+  --text-eyebrow--letter-spacing: 0;
+  /* Caption: for badge labels, event-type pills, tooltip content, and
+     footnotes that need to be readable but smaller than meta. */
+  /* Inline code inside running text. This is the one type value the fixed px
+     ladder cannot express: `code` must scale with WHATEVER measure it sits in
+     (14px prose, 13px UI), so a fixed step would be wrong in one of them. It is
+     a scale entry with an owner rather than a `text-[0.92em]` typed at a call
+     site — which is how 12.88px appeared in an audit of a closed scale. */
+  --text-code: 0.92em;
+  --text-code--line-height: 1.45;
+  --text-code--letter-spacing: 0;
+
+  --text-caption: var(--fs-caption);
+  --text-caption--line-height: var(--lh-caption);
+  --text-caption--letter-spacing: 0;
+  /* Number: prominent stat / price display between metric and hero. Used for
+     the cost-estimator price, leaderboard metric highlights, and similar
+     large-number surfaces that should not bleed into landing-page hero size. */
+  --text-number: 38px;
+  --text-number--line-height: 1.05;
+  --text-number--letter-spacing: -0.02em;
+
+  /* Tailwind's own rungs alias onto the scale. Without this the app carries
+     TWO scales side by side — the named steps, and `text-sm`/`text-xs`
+     resolving to Tailwind's defaults. Aliased, `text-xs` IS `--text-meta`,
+     so both spellings are correct and neither can drift. `text-5xl` folds
+     onto metric rather than hero: hero is the landing page's one deliberate
+     step, and a rung anything can reach is not that. */
+  --text-xs: var(--text-meta);
+  --text-xs--line-height: var(--text-meta--line-height);
+  --text-xs--letter-spacing: var(--text-meta--letter-spacing);
+  --text-sm: var(--text-ui);
+  --text-sm--line-height: var(--text-ui--line-height);
+  --text-sm--letter-spacing: var(--text-ui--letter-spacing);
+  --text-base: var(--text-ui);
+  --text-base--line-height: var(--text-ui--line-height);
+  --text-base--letter-spacing: var(--text-ui--letter-spacing);
+  --text-lg: var(--text-prose);
+  --text-lg--line-height: var(--text-prose--line-height);
+  --text-lg--letter-spacing: var(--text-prose--letter-spacing);
+  --text-xl: var(--text-title);
+  --text-xl--line-height: var(--text-title--line-height);
+  --text-xl--letter-spacing: var(--text-title--letter-spacing);
+  --text-2xl: var(--text-display);
+  --text-2xl--line-height: var(--text-display--line-height);
+  --text-2xl--letter-spacing: var(--text-display--letter-spacing);
+  --text-3xl: var(--text-metric);
+  --text-3xl--line-height: var(--text-metric--line-height);
+  --text-3xl--letter-spacing: var(--text-metric--letter-spacing);
+  --text-4xl: var(--text-metric);
+  --text-4xl--line-height: var(--text-metric--line-height);
+  --text-4xl--letter-spacing: var(--text-metric--letter-spacing);
+  --text-5xl: var(--text-metric);
+  --text-5xl--line-height: var(--text-metric--line-height);
+  --text-5xl--letter-spacing: var(--text-metric--letter-spacing);
+
+  /* The weight namespace is `--font-weight-*` (a bare `--weight-*` builds no
+     utilities), and it is reset for the same reason as text: without the
+     reset Tailwind still ships font-thin through font-black alongside these
+     four. The rules allow 400, 500 and 600 only, so `bold` is semibold: an
+     old `font-bold` call site renders at 600, never 700. */
+  --font-weight-*: initial;
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 600;
+
+  /* Three corners: control (buttons, fields, rows), card (everything that
+     holds content: cards, menus, popovers, dialogs, bubbles) and pill. Tiny
+     is the control corner at mark size (inline code, keys, small tiles). The
+     composer is concentric: its round send button's radius plus the inset.
+     Every other name resolves onto these or is retired, so the set stays
+     closed; rounded-none and rounded-full remain static
+     utilities. Change a role here; never write a new radius at a call site. */
+  --radius-tiny: calc(var(--corner-tiny) * var(--corner-radius-scale));       /*  4px comfortable */
+  --radius-control: calc(var(--corner-control) * var(--corner-radius-scale));  /*  8px comfortable */
+  --radius-card: calc(var(--corner-card) * var(--corner-radius-scale));        /* 12px comfortable */
+  --radius-pill: 9999px;
+  --radius-composer: 1.5rem;
+  --radius-bubble: var(--radius-card);
+  --radius-menu: var(--radius-card);
+  --radius-context: var(--radius-card);
+  /* Tailwind's default names are reset so the named roles above are the only
+     corners a call site can write. */
+  --radius-xs: initial;
+  --radius-sm: initial;
+  --radius-md: initial;
+  --radius-lg: initial;
+  --radius-xl: initial;
+  --radius-2xl: initial;
+  --radius-3xl: initial;
+  --radius-4xl: initial;
+
+  /* Geometry roles, resolved through the density axis above. These are what
+     a call site should reach for: `p-md`, `gap-lg`, `h-control`, `size-icon`.
+     A raw `p-3` still works and still means 12px — but it means 12px at every
+     density, which is the thing the axis exists to avoid. */
+  --spacing-xs: var(--pad-xs);
+  --spacing-sm: var(--pad-sm);
+  --spacing-md: var(--pad-md);
+  --spacing-lg: var(--pad-lg);
+  --spacing-xl: var(--pad-xl);
+  --max-width-xs: var(--container-xs);
+  --max-width-sm: var(--container-sm);
+  --max-width-md: var(--container-md);
+  --max-width-lg: var(--container-lg);
+  --max-width-xl: var(--container-xl);
+  --spacing-gap-xs: var(--gap-xs);
+  --spacing-gap-sm: var(--gap-sm);
+  --spacing-gap-md: var(--gap-md);
+  --spacing-gap-lg: var(--gap-lg);
+  --spacing-gap-xl: var(--gap-xl);
+  --spacing-control-xs: var(--h-control-xs);
+  --spacing-control-sm: var(--h-control-sm);
+  --spacing-control: var(--h-control);
+  --spacing-control-lg: var(--h-control-lg);
+  --spacing-touch: var(--row-touch);
+  --spacing-icon-xs: var(--icon-xs);
+  --spacing-icon-sm: var(--icon-sm);
+  --spacing-icon: var(--icon);
+  --spacing-icon-lg: var(--icon-lg);
+  --spacing-icon-xl: var(--icon-xl);
+
+  /* Leading is reachable on its own for the rare surface that keeps a size
+     and changes only its rhythm. */
+  --leading-caption: var(--lh-caption);
+  --leading-meta: var(--lh-meta);
+  --leading-ui: var(--lh-ui);
+  --leading-prose: var(--lh-prose);
+  --leading-subhead: var(--lh-subhead);
+  --leading-title: var(--lh-title);
+  --leading-display: var(--lh-display);
+  --leading-metric: var(--lh-metric);
+
+  /* The product's motion vocabulary. `ease-snap` is the default for state
+     changes; `ease-overshoot` is reserved for something arriving. */
+  --ease-standard: cubic-bezier(0, 0, 0.2, 1);
+  --ease-snap: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-overshoot: cubic-bezier(0.34, 1.3, 0.64, 1);
+
+  /* The transcript's reading measure (max-w-reading) and the user bubble's
+     ceiling (max-w-bubble) — a long message wraps at a readable width instead
+     of a raw percentage that changes meaning with every viewport. */
+  /* Codex's transcript reads at --thread-content-max-width: 40rem. Ours was
+     48rem, which is 128px more measure per line than the product we say we
+     look like. The bubble keeps its own wider ceiling. */
+  --container-reading: 40rem;
+  --container-bubble: 42rem;
+
+  /* ── Shell layout ──────────────────────────────────────────────────────
+     One owner for the workspace sidebar width; never write w-[208px] at a
+     call site. Codex rail measures ~275px (DERIVED — not a direct measurement;
+     inferred from screenshot analysis). Raise here only. */
+  /* Measured, not inferred. Codex ships
+     `clamp(240px, var(--codex-sidebar-preferred-width, 275px),
+            min(520px, calc(100vw - 320px)))`
+     — a user preference with a floor, a ceiling and a viewport guard, not a
+     constant. The previous comment here recorded ~275px as "DERIVED — not a
+     direct measurement; inferred from screenshot analysis"; the real value is
+     275px and the real shape is the clamp. */
+  --sidebar-preferred-width: 275px;
+  /* The floor of the clamp. It binds only where the viewport guard takes the
+     width under it — viewports narrower than 576px, where the workspace rail
+     is not shown. At every width that shows the rail, --sidebar-width resolves
+     to the preferred width, which is the width the rail's task column is
+     fixed at (RAIL_NAV_DEFAULT_PX). */
+  --sidebar-min-width: 256px;
+  --sidebar-width: clamp(var(--sidebar-min-width), var(--sidebar-preferred-width), min(520px, calc(100vw - 320px)));
+}
+
+:root {
+  --background: var(--ast-canvas);
+  --foreground: var(--ast-ink);
+  --card: var(--ast-panel);
+  --card-foreground: var(--ast-ink);
+  --popover: var(--ast-panel);
+  --popover-foreground: var(--ast-ink);
+  /* primary = ink black in light (white in dark) — matches tyny button contract */
+  --primary: #0d0d0d;
+  --primary-foreground: #ffffff;
+  --secondary: var(--ast-surface);
+  --secondary-foreground: var(--ast-ink);
+  --muted: var(--ast-surface);
+  --muted-foreground: var(--ast-muted-ink);
+  --accent: var(--ast-surface);
+  --accent-foreground: var(--ast-ink);
+  --destructive: var(--ast-danger);
+  --border: var(--ast-line);
+  --input: var(--ast-line-strong);
+  --ring: var(--ast-brand);
+  /* Depth: surfaces are flat and separate by fill and hairline; the one lift
+     is --shadow-overlay, for what floats above the page; --shadow-focus is the
+     keyboard ring. The other names resolve onto those. */
+  --shadow-control: none;
+  --shadow-row: none;
+  --shadow-panel: none;
+  --shadow-panel-hover: var(--shadow-overlay);
+  --shadow-focus: 0 0 0 2px var(--ring);
+  --shadow-overlay: 0 0 0 1px color-mix(in oklab, var(--foreground) 10%, transparent), 0 16px 40px -18px rgb(0 0 0 / 55%);
+  /* Glass: the one material for chrome under the work (the rail's account
+     capsule), never content: a tinted translucent bar, controls with a light
+     fill, lit along their top edge. */
+  --glass-bar: color-mix(in oklab, var(--ast-surface) 82%, transparent);
+  --glass-fill: rgb(255 255 255 / 70%);
+  --glass-fill-hover: #ffffff;
+  --shadow-glass: inset 0 1px 0 rgb(255 255 255 / 95%), inset 0 -1px 0 color-mix(in srgb, var(--ast-ink) 4%, transparent), 0 0 0 0.5px var(--ast-line-strong), 0 6px 16px -8px color-mix(in srgb, var(--ast-ink) 22%, transparent);
+  /* tyny 4 px grid — plain CSS custom properties, NOT @theme tokens, so no
+     Tailwind utility namespace is generated. Consumers reference them as
+     var(--space-3) directly (or via arbitrary values). */
+  --space-micro: 2px;
+  --space-1:     4px;
+  --space-2:     8px;
+  --space-3:    12px;
+  --space-4:    16px;
+  --space-5:    24px;
+  --space-6:    32px;
+  --space-7:    48px;
+  --space-8:    64px;
+  /* tyny row-height contract */
+  --row-compact: 32px;
+  --row-default: 40px;
+  --row-touch:   44px;
+  /* ── Active tone tokens ──────────────────────────────────────────────
+     The "active" tone uses --forest / --forest-wash for a tinted
+     well. Mapped to the nearest AgentSky semantic equivalents; aliases only —
+     the ast-* palette remains the single source of truth.                    */
+  --forest: var(--ast-brand-ink);
+  --forest-wash: var(--ast-sky-soft);
+  /* ── SettingsRail paint tokens ─────────────────────────────────────────────
+     Only the three tokens actually consumed by SettingsRail and its row
+     classes. All three alias existing ast-* entries; the palette source of
+     truth is unchanged.                                                       */
+  --app-rail-bg: var(--ast-canvas);
+  --app-rail-active-bg: var(--ast-surface);
+  --app-row-hover: var(--ast-surface);
+  /* The three panes descend one step of the ladder each, so they read as
+     three surfaces instead of one (chairman, 2026-08-26: adjacent panes need
+     distinct tones and a line; 2026-09-03: “左边不要蓝色. 改成浅灰.”).
+     Both requests are now satisfied structurally rather than by tuning: the
+     steps come from the measured Codex ramp, which carries no chroma at all,
+     so there is no blue left to remove and no hand-picked mix to re-derive
+     the next time a pane needs to move. The navigation column follows the desktop reference surface;
+     its row hover uses a translucent foreground wash. */
+  /* Rail geometry and paint: a 320px column, 48px header, 28px rows (4px/8px
+     padding, 6px radius, 1px apart), 13px labels, 0.9x section labels, 24px
+     between sections, a 6% ink hover, and a light brand tint for the selected
+     row. The tint lives in the two --app-rail-active tokens. */
+  --app-rail-width: 320px;
+  --app-rail-header-height: 48px;
+  --app-rail-row-height: 28px;
+  --app-rail-row-radius: 6px;
+  --app-rail-nav-size: var(--fs-ui);
+  --app-rail-label-size: calc(var(--fs-ui) * 0.9);
+  --app-rail-section-gap: 24px;
+  --app-rail-ink: var(--ast-ink);
+  --app-rail-muted: #68686f;                  /* section labels and header icons: 5:1 on the rail, 4.7:1 on a hovered row */
+  --app-rail-hover: rgb(0 0 0 / 6%);
+  --app-rail-active: color-mix(in srgb, var(--ast-brand) 10%, transparent);
+  --app-rail-active-ink: var(--ast-brand-deep);
+  --app-rail-edge-shadow: inset -8px 0 12px -8px rgb(0 0 0 / 5%);
+  /* A neutral step below the page, never an accent tint: the rail is chrome,
+     and a tinted rail turns warm or blue with the accent. One fill for the
+     whole column, mixed from the ink as the Mac's sidebar mixes its own, so
+     both themes keep the rail one step from the canvas on both sides. */
+  --app-nav-rail-bg: color-mix(in srgb, var(--ast-ink) 4.5%, var(--ast-canvas));
+  /* Fixed light marketing sky and its paired ink stay legible in either theme. */
+  --ast-brand-sky: #e7f4fe;
+  --ast-sky-ink: #0d0d0d;
+  /* The middle of the Playground's three panes: below the reading column,
+     above the nav rail on its left, so the two rail columns are not one slab.
+     Its own token rather than --app-rail-bg: that one is the shared sub-rail
+     the hub shell and the settings rail paint with, and this is a Playground
+     surface, not a change to those. */
+  --app-workspace-bg: #f3f3f3;
+  --app-session-rail-bg: #f3f3f3;             /* Codex --color-brand-gray-75 */
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+  --radius: 0.5rem;
+  --sidebar: var(--ast-panel);
+  --sidebar-foreground: var(--ast-ink);
+  --sidebar-primary: var(--ast-action);
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: var(--ast-surface);
+  --sidebar-accent-foreground: var(--ast-ink);
+  --sidebar-border: var(--ast-line);
+  --sidebar-ring: var(--ast-brand);
+}
+
+.dark {
+  --background: var(--ast-canvas);
+  --foreground: var(--ast-ink);
+  /* The same ladder in dark, and the same source. Before this it was two
+     ladders: the rails were cool (250°) while the canvas, panel and surface
+     were warm (60–66°), so panes that sit side by side on one screen carried
+     different hues. Both are now the Codex ramp, which is r=g=b throughout —
+     the inconsistency cannot recur by picking a value. */
+  --app-rail-ink: var(--ast-ink);
+  --app-rail-muted: #a1a1aa;
+  --app-rail-hover: rgb(255 255 255 / 8%);
+  --app-rail-active: color-mix(in srgb, var(--ast-brand) 22%, transparent);
+  --app-rail-active-ink: var(--ast-ink);
+  --app-rail-edge-shadow: inset -8px 0 12px -8px rgb(0 0 0 / 40%);
+  --app-workspace-bg: #131313;
+  --app-session-rail-bg: #131313;             /* interpolated: Codex publishes no step
+                                                 between gray-1000 and gray-900 */
+  --card: var(--ast-panel);
+  --card-foreground: var(--ast-ink);
+  --popover: var(--ast-panel);
+  --popover-foreground: var(--ast-ink);
+  /* primary = near-white in dark → white button with dark text */
+  --primary: var(--ast-ink);
+  --primary-foreground: var(--ast-canvas);
+  --secondary: rgb(255 255 255 / 8%);
+  --secondary-foreground: var(--ast-ink);
+  --muted: rgb(255 255 255 / 8%);
+  --muted-foreground: var(--ast-muted-ink);
+  --accent: rgb(255 255 255 / 8%);
+  --accent-foreground: var(--ast-ink);
+  --destructive: var(--ast-danger);
+  --border: var(--ast-line);
+  --input: var(--ast-line-strong);
+  --ring: var(--ast-brand);
+  --shadow-overlay: 0 20px 56px -16px oklch(0 0 0 / 0.72), 0 0 0 1px oklch(1 0 0 / 0.08);
+  --glass-bar: rgb(255 255 255 / 8%);
+  --glass-fill: rgb(255 255 255 / 10%);
+  --glass-fill-hover: rgb(255 255 255 / 16%);
+  --shadow-glass: inset 0 1px 0 rgb(255 255 255 / 18%), inset 0 -1px 0 color-mix(in srgb, var(--ast-canvas) 40%, transparent), 0 0 0 0.5px var(--ast-line-strong), 0 8px 20px -10px color-mix(in srgb, var(--ast-canvas) 90%, transparent);
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+  --sidebar: var(--ast-panel);
+  --sidebar-foreground: var(--ast-ink);
+  --sidebar-primary: var(--ast-action);
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: var(--ast-surface);
+  --sidebar-accent-foreground: var(--ast-ink);
+  --sidebar-border: var(--ast-line);
+  --sidebar-ring: var(--ast-brand);
+}
+
+/* ── Motion and layering utilities ────────────────────────────────────────
+   Tailwind has no theme namespace for transition-duration or z-index, so the
+   named vocabulary is expressed as utilities here. That matters more than
+   convenience: `duration-200` and `z-[120]` are both writable at any call
+   site and neither can be reviewed, while `duration-snap` and `z-modal` name
+   an intent the system can hold to. */
+@utility duration-fast { transition-duration: var(--dur-fast); }
+@utility duration-snap { transition-duration: var(--dur-snap); }
+@utility duration-base { transition-duration: var(--dur-base); }
+@utility duration-sheet { transition-duration: var(--dur-sheet); }
+@utility duration-slow { transition-duration: var(--dur-slow); }
+
+@utility z-raised { z-index: var(--z-raised); }
+@utility z-sticky { z-index: var(--z-sticky); }
+@utility z-dropdown { z-index: var(--z-dropdown); }
+@utility z-overlay { z-index: var(--z-overlay); }
+@utility z-modal { z-index: var(--z-modal); }
+@utility z-popover { z-index: var(--z-popover); }
+@utility z-tooltip { z-index: var(--z-tooltip); }
+
+@layer utilities {
+  /* The wordmark shares the product face; identity comes from the mark and
+     spacing, not a second decorative type system. */
+  .font-brand {
+    font-family: var(--font-brand), var(--font-ui);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  body:has(> [data-viewport-shell]) {
+    display: flex;
+    height: 100dvh;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  body:has(> [data-viewport-shell]) > * {
+    flex-shrink: 0;
+  }
+  body > [data-viewport-shell] {
+    flex: 1 1 0%;
+    height: auto;
+    min-height: 0;
+    overflow: hidden;
+  }
+  html {
+    @apply font-sans;
+  }
+  /* Chinese breaks between any two characters but never before closing or
+     after opening punctuation, keeps a Latin word or number whole, and is
+     never drawn with faux bold or italic. */
+  :lang(zh) {
+    line-break: strict;
+    word-break: normal;
+    font-synthesis: none;
+  }
+}
+/* ---------------------------------------------------------------------------
+   AgentSky — neutral Codex surfaces with one blue brand accent
+   Restored from the accepted PR29 design authority. Exposed as Tailwind utilities, e.g.
+   text-ink, text-faint, bg-brand, border-line, bg-surface. Theme-aware:
+   utilities map to --ast-* variables that flip under `.dark` (next-themes
+   sets the class; default follows the system, changeable in Settings).
+--------------------------------------------------------------------------- */
+@theme inline {
+  --font-sans: var(--font-ui);
+
+  --color-ink: var(--ast-ink);                    /* headlines, primary text, primary button */
+  --color-secondary-ink: var(--ast-secondary-ink);/* card tagline */
+  --color-muted-ink: var(--ast-muted-ink);        /* hero subcopy, inactive nav links */
+  --color-composer-ink: var(--ast-ink);
+  --color-faint: var(--ast-faint);                /* card meta, inactive tabs, sort */
+  --color-placeholder: var(--ast-placeholder);    /* search placeholder, price unit */
+
+  --color-bubble-user: var(--bubble-user);
+  --color-bubble-assistant: var(--bubble-assistant);
+
+  --color-brand: var(--ast-brand);                /* AgentSky blue — logo, active tab, status dot */
+  --color-brand-hover: var(--ast-brand-hover);
+  --color-brand-deep: var(--ast-brand-deep);      /* gradient endpoint, "Connected" state text */
+  --color-brand-ink: var(--ast-brand-ink);        /* accent text: links, labels, status (text-brand-ink) */
+  --color-brand-ink-hover: var(--ast-brand-ink-hover);
+  --color-brand-foreground: var(--ast-brand-foreground);
+  --color-action-hover: var(--ast-action-hover);
+
+  --color-line: var(--ast-line);                  /* card border, tab bar border */
+  --color-line-strong: var(--ast-line-strong);    /* search pill border */
+  --color-line-hover: var(--ast-line-hover);      /* card hover border */
+  --color-divider: var(--ast-divider);            /* card footer top border */
+  --color-surface: var(--ast-surface);            /* avatar tile, secondary button bg */
+  --color-logo-tile: var(--ast-logo-tile);
+  --color-canvas: var(--ast-canvas);              /* page background */
+  --color-panel: var(--ast-panel);                /* card background */
+  --color-navy: var(--ast-navy);                  /* code and authority surfaces */
+  --color-navy-deep: var(--ast-navy-deep);        /* below the footer horizon */
+  --color-sky: var(--ast-sky);                    /* signature product field */
+  --color-sky-soft: var(--ast-sky-soft);
+  --color-sky-mid: var(--ast-sky-mid);
+  --color-sky-strong: var(--ast-sky-strong);
+  --color-switch-on: var(--ast-switch-on);
+  --color-positive: var(--ast-positive);
+  /* `success` aliases the palette's one green. Several surfaces (comparison
+     winner tint, todo checkmarks, edit-diff additions) write text-success /
+     bg-success; without this registration those classes generate nothing and
+     the tint silently disappears. */
+  --color-success: var(--ast-positive);
+  --color-success-foreground: var(--ast-positive);
+  --color-warning: var(--ast-warning);
+  --color-warning-foreground: var(--ast-warning);
+  --color-info: var(--ast-info);
+  --color-runtime-ink: var(--ast-runtime-ink);
+  --color-runtime-line: var(--ast-runtime-line);
+  --color-band-foreground: var(--ast-band-foreground);
+  --color-band-line: var(--ast-band-line);
+
+  /* Chart series (benchmarks page): one hue per harness, a blue ramp for
+     cost magnitude, violet for time. CVD-validated in both themes. */
+  --color-chart-claude: var(--ast-chart-claude);
+  --color-chart-codex: var(--ast-chart-codex);
+  --color-chart-hermes: var(--ast-chart-hermes);
+  --color-chart-pi: var(--ast-chart-pi);
+  --color-chart-cost-lo: var(--ast-chart-cost-lo);
+  --color-chart-cost-mid: var(--ast-chart-cost-mid);
+  --color-chart-cost-hi: var(--ast-chart-cost-hi);
+  --color-chart-time: var(--ast-chart-time);
+
+  /* Syntax highlighting for code blocks on bg-muted surface.
+     Derived from agent chart tokens mixed toward foreground for AA compliance.
+     Light: raw chart colors reach only 2.4-3.7:1 on bg-muted; keeping 55% of the
+     chart color and mixing the remaining 45% toward the near-black foreground
+     yields 5.51:1 (string), 7.18:1 (number), 5.95:1 (deletion) on bg-muted —
+     all above the 4.5:1 AA mark without custom hex values.
+     Dark: the .dark override block below restores chart-hermes for string
+     (4.70:1) and re-mixes number and deletion, whose raw chart values fall
+     short of 4.5:1 on the dark surface — measured ratios at the overrides. */
+  --ast-syntax-string: color-mix(in oklab, var(--color-chart-hermes) 55%, var(--color-foreground));
+  --ast-syntax-number: color-mix(in oklab, var(--color-chart-codex) 55%, var(--color-foreground));
+  --ast-syntax-deletion: color-mix(in oklab, var(--color-chart-claude) 55%, var(--color-foreground));
+}
+
+:root {
+  color-scheme: light;
+  /* Near-black primary text follows the Codex desktop reference. Secondary
+     text stays solid: callers use roles instead of fading readable labels. */
+  --ast-ink: #0d0d0d;
+  --ast-secondary-ink: #404040;
+  --ast-muted-ink: #595959;
+  --ast-faint: #636363;
+  --ast-placeholder: #636363;
+  --ast-brand: #1683f3;
+  --ast-brand-hover: #0d70d5;
+  --ast-brand-deep: #075eb8;
+  --ast-brand-ink: var(--ast-brand);          /* text in the accent; the Pantone accents override it */
+  --ast-brand-ink-hover: var(--ast-brand-hover);
+  --ast-brand-foreground: #061a2d;
+  --ast-action: #0d70d5;
+  --ast-action-hover: #2c3038; /* ink darkened — #075eb8 brand-blue was incorrect (SoT §App-local foundation) */
+  /* Hairlines are 6% ink: present where they separate, invisible where they
+     only decorate. At 8% every card, table row and rail edge drew its own grey
+     line, and a page built from them read as a grid of boxes. */
+  --ast-line: color-mix(in oklab, #0d0d0d 6%, transparent);
+  --ast-line-strong: color-mix(in oklab, #0d0d0d 10%, transparent);
+  --ast-line-hover: color-mix(in oklab, #0d0d0d 14%, transparent);
+  --ast-divider: color-mix(in oklab, #0d0d0d 4%, transparent);
+  --ast-surface: #f4f4f4;
+  /* The page ground is white, as in ChatGPT, Claude and Grok. An off-white
+     ground under white cards reads as a grey page, not as a light one. */
+  --ast-canvas: #ffffff;
+  --ast-logo-tile: #ffffff;                   /* behind a provider's own mark, which may be dark */
+  --ast-panel: #ffffff;
+  --ast-navy: #061a2d;
+  --ast-navy-deep: #04121f;
+  --ast-sky: #1683f3;
+  --ast-sky-soft: #e7f4fe;
+  --ast-sky-mid: #c7e6fb;
+  /* Sky's own rail row under the pointer, pressed or open: a step past --ast-sky-mid in every accent and mode. */
+  --ast-sky-strong: color-mix(in oklab, var(--ast-sky-mid) 80%, var(--ast-sky));
+  --ast-positive: oklch(0.52 0.14 145);
+  --ast-warning: oklch(0.68 0.14 75);
+  --ast-info: #075eb8;
+  --ast-danger: oklch(0.54 0.23 27.325);
+  --ast-switch-on: var(--ast-brand);
+  --ast-runtime-ink: #dcecff;
+  --ast-runtime-line: rgb(255 255 255 / 0.08);
+  --ast-runtime-hover: #0b2a47;
+  --ast-band-foreground: #ffffff;
+  --ast-band-line: rgb(255 255 255 / 0.25);
+  --ast-shadow-float: var(--shadow-overlay);
+  --ast-shadow-runtime: var(--shadow-overlay);
+  /* Playground reading surface — panel card lift and glass composer ring */
+  --ast-shadow-panel: none;
+  --ast-shadow-composer: var(--shadow-overlay);
+  --ast-composer-surface: rgb(255 255 255 / 0.86);
+  --ast-chart-claude: #eb6834;
+  --ast-chart-codex: #2a78d6;
+  --ast-chart-hermes: #1baf7a;
+  --ast-chart-pi: #8b5cf6;
+  --ast-chart-cost-lo: #86b6ef;
+  --ast-chart-cost-mid: #2a78d6;
+  --ast-chart-cost-hi: #104281;
+  --ast-chart-time: #4a3aa7;
+  /* Identity colours: the tile behind an agent's or person's initials when it has no picture or mark, picked by a
+     stable hash of its id, so one agent keeps one colour on Web and Mac. White (--on-color) initials sit on each. */
+  --ast-identity-1: #3fb8a8;
+  --ast-identity-2: #f29c38;
+  --ast-identity-3: #5b6cf0;
+  --ast-identity-4: #8e5cf0;
+  --ast-identity-5: #2f7df6;
+  --ast-identity-6: #ef6a3a;
+  --ast-identity-7: #2fa66a;
+  --ast-identity-8: #e0559a;
+}
+
+.dark {
+  color-scheme: dark;
+  --ast-ink: #ececec;
+  --ast-secondary-ink: color-mix(in oklab, #ffffff 74%, transparent);
+  --ast-muted-ink: color-mix(in oklab, #ffffff 62%, transparent);
+  --ast-faint: color-mix(in oklab, #ffffff 56%, transparent);
+  --ast-placeholder: #9a9a9a;
+  --ast-brand: #55b8ff;
+  --ast-brand-hover: #78c8ff;
+  --ast-brand-deep: #8ed1ff;
+  --ast-brand-ink: var(--ast-brand);
+  --ast-brand-ink-hover: var(--ast-brand-hover);
+  --ast-brand-foreground: #020e19;
+  --ast-action: #2e9bff;
+  --ast-action-hover: #d8d6cf; /* warm ink darkened — never brand blue */
+  --ast-line: color-mix(in oklab, #ffffff 8%, transparent);
+  --ast-line-strong: color-mix(in oklab, #ffffff 14%, transparent);
+  --ast-line-hover: oklch(1 0 0 / 18%);
+  --ast-divider: color-mix(in oklab, #ffffff 4%, transparent);
+  --ast-surface: #303030;                     /* Codex --color-brand-gray-700 */
+  --ast-canvas: #181818;
+  --ast-logo-tile: #d8d8d8;                   /* light enough for a dark mark, dim enough not to glare */                      /* Codex --color-brand-gray-900 */
+  --ast-panel: #212121;                       /* Codex --color-brand-gray-800 */
+  --ast-navy: #020e19;
+  --ast-navy-deep: #010810;
+  --ast-sky: #1683f3;
+  --ast-sky-soft: #0d2940;
+  --ast-sky-mid: #153b57;
+  --ast-positive: oklch(0.62 0.15 145);
+  --ast-warning: oklch(0.70 0.16 85);
+  --ast-info: #8ed1ff;
+  --ast-danger: oklch(0.78 0.14 22.216);
+  --ast-switch-on: var(--ast-brand);
+  --ast-runtime-ink: #dcecff;
+  --ast-runtime-line: rgb(255 255 255 / 0.08);
+  --ast-runtime-hover: #0b2a47;
+  --ast-band-foreground: #020e19;
+  --ast-band-line: rgb(2 14 25 / 0.25);
+  --ast-shadow-float: var(--shadow-overlay);
+  --ast-shadow-runtime: var(--shadow-overlay);
+  /* Playground reading surface — dark-mode shadow and glass variants */
+  --ast-shadow-panel: none;
+  --ast-shadow-composer: var(--shadow-overlay);
+  --ast-composer-surface: rgb(26 27 30 / 0.82);
+  --ast-chart-claude: #d95926;
+  --ast-chart-codex: #3987e5;
+  --ast-chart-hermes: #199e70;
+  --ast-chart-pi: #a78bfa;
+  --ast-chart-cost-lo: #6da7ec;
+  --ast-chart-cost-mid: #3987e5;
+  --ast-chart-cost-hi: #184f95;
+  --ast-chart-time: #9085e9;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   Legacy anchor/server-control compatibility.
+
+   The React Button primitive owns the control contract; these two classes
+   project the same shape for callers that render an <a> or a server-side
+   control and cannot mount that component. They live here, beside the
+   primitive that defines them, because they were previously copied verbatim
+   into three apps' globals.css — and three copies of one contract is three
+   chances to drift. They did: by the time the contract moved to Codex's CTA
+   shape, the copies disagreed with each other and with the component, so the
+   same "Get started" rendered one way through <Button> and another through
+   `.btn-primary` on the same page.
+
+   Anything app-specific (a band that inverts the primary, a marketing
+   template override) still belongs in that app's globals.css and layers on
+   top of this.
+   ═══════════════════════════════════════════════════════════════════════ */
+@layer components {
+  .btn-primary,
+  .btn-secondary {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    height: 2.75rem;
+    padding: 0 1.25rem;
+    /* No border. Button's base declares none — only its `outline` variant adds
+       one — so a transparent 1px here would make every shim control 2px wider
+       than the primitive it mirrors and sit its label 21px from the painted
+       edge against the primitive's 20px. */
+    border-radius: var(--radius-control);
+    font-size: var(--fs-cta);
+    line-height: var(--lh-cta);
+    letter-spacing: 0;
+    font-weight: var(--font-weight-medium);
+    white-space: nowrap;
+    cursor: pointer;
+    transition: all var(--dur-snap) var(--ease-standard);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .btn-primary,
+    .btn-secondary {
+      height: 2.25rem;
+    }
+  }
+  .btn-primary {
+    background: var(--primary);
+    color: var(--primary-foreground);
+  }
+  .btn-primary:hover {
+    background: var(--ast-action-hover);
+  }
+  .btn-secondary {
+    background: var(--secondary);
+    color: var(--secondary-foreground);
+  }
+  .btn-secondary:hover {
+    background: var(--muted);
+  }
+  .btn-primary:focus-visible,
+  .btn-secondary:focus-visible {
+    /* Button draws its focus ring at offset 0; an offset ring sits outside the
+       corner and reads as a second border. The shim mirrors the primitive, so
+       the two must not disagree about where focus lands. */
+    outline: 2px solid var(--ring);
+    outline-offset: 0;
+  }
+}
+
+/* ── Accent color ramps ─────────────────────────────────────────────────────
+   Each accent redefines the four brand tokens and the sky tints for both light
+   and dark. Every surface that references --ast-brand* picks up the ramp
+   automatically, including the rail active tint (color-mix of --ast-brand)
+   and any Tailwind utility that maps to --color-brand*. The accents point the
+   focus ring at --ast-brand-deep (below).
+
+   The selector [data-accent="<name>"] is set on <html> by an inline script in
+   each app's layout.tsx (appearanceBootScript, before first paint) from the
+   domain cookie the pickers write, else the app's localStorage, else the
+   default accent (Sky, DEFAULT_ACCENT in accent.ts). The consumer
+   app and the console both run it, so one choice colours both. The base
+   :root / .dark brand ramp above (the old brand blue, #1683F3) is now only
+   the fallback for a page that runs no boot script.
+
+   Design-system change (D1): each accent overrides --ast-brand, -hover, -deep,
+   -ink, -ink-hover, -foreground, --ast-action, --ast-sky / -soft / -mid,
+   --ring and --sidebar-ring. --app-rail-active is a var(--ast-brand)
+   reference and recomputes for free (Cloud Dancer sets its own); the nav rail
+   behind it is neutral in every accent;
+   --forest is var(--ast-brand-ink). Every consumer of those tokens in an app
+   that sets data-accent follows the accent: rail and nav tints, bg-brand
+   badges, sky/action surfaces on product and marketing pages.
+
+   The accents are Pantone Colors of the Year, one per colour family: Classic
+   Blue (stored as "blue"), Ultra Violet, Viva Magenta, Peach Fuzz, Mocha
+   Mousse, Greenery, Emerald and Cloud Dancer. --ast-brand and --ast-sky are
+   the Pantone hex itself in light and dark, so fills, tints and marks show the real colour; --ast-brand-hover
+   is it 12% toward black (light) or white (dark). --ast-brand-foreground is
+   white, ink or black, whichever clears 4.5:1 on it.
+
+   Two roles, two token families. --ast-brand / -hover are the Pantone colour
+   for fills, tints and marks (bg-brand, border-brand, gradients). Text and
+   focus never use them: --ast-brand-ink and -ink-hover (text-brand-ink,
+   text-brand-ink-hover) are the readable shade of the hue for links, labels
+   and status text, and --ring / --sidebar-ring follow --ast-brand-deep so
+   focus stays visible on the pale accents. Components draw focus with
+   ring-ring / outline-ring, never ring-brand / outline-brand. Accents saved under
+   earlier names map to the nearest current one in layout.tsx and
+   readStoredAccent.
+
+   Contrast notes (WCAG AA 4.5:1 for normal text). These bounds are the
+   contract for every accent ramp below. The base :root / .dark fallback
+   ramp above predates them and does not meet them everywhere (light
+   --ast-brand is 3.3-3.8:1 as text on canvas, panel, surface and sky-soft,
+   light --ast-brand-hover and --ast-action are 4.3-4.9:1, and light
+   brand-deep on the layered active row is about 5.5:1), so it is outside
+   this contract.
+   - --ast-brand-foreground on --ast-brand is the bg-brand/text-brand-foreground
+     badge pairing. Every accent clears 4.5:1 in light and dark.
+   - --ast-brand-ink, -ink-hover, -deep and --ast-action carry readable text in
+     the accent. Every accent clears 4.5:1 for all four on the light
+     canvas, panel and surface, the dark canvas, panel and surface, and its own
+     --ast-sky-soft tint. --ast-brand and -hover are the Pantone colour and are
+     not text colours. accent-tokens.test.ts asserts these pairings for every
+     accent.
+   - Light --app-rail-active-ink (brand-deep) sits on the 10% brand tint
+     (--app-rail-active; Cloud Dancer's is a 6% ink wash) over
+     --app-nav-rail-bg, the neutral rail (4.5% ink over the canvas). It is ≥ 7:1 on that
+     layered surface for every accent.
+     accent-tokens.test.ts asserts it. Dark uses --ast-ink on the tint.
+   ─────────────────────────────────────────────────────────────────────────── */
+
+/* Sky, AgentSky's own blue: the default ------------------------------- */
+:root[data-accent="sky"] {
+  --ast-brand:            #1683f3;
+  --ast-brand-hover:      #0d70d5;
+  --ast-brand-deep:       #054a94;
+  --ast-brand-ink:        #0a66c2;
+  --ast-brand-ink-hover:  #085aab;
+  --ast-brand-foreground: #061a2d;
+  --ast-action:           #0a66c2;
+  --ast-sky:              #1683f3;
+  --ast-sky-soft:         #f2f9ff;
+  --ast-sky-mid:          #d9edfe;
+  --app-rail-active:      color-mix(in srgb, #0d0d0d 6%, transparent);
+  --ring:                 var(--ast-brand-deep);
+  --sidebar-ring:         var(--ast-brand-deep);
+}
+.dark[data-accent="sky"] {
+  --ast-brand:            #1683f3;
+  --ast-brand-hover:      #3a97f5;
+  --ast-brand-deep:       #8ed1ff;
+  --ast-brand-ink:        #78c8ff;
+  --ast-brand-ink-hover:  #8ed1ff;
+  --ast-brand-foreground: #020e19;
+  --ast-action:           #78c8ff;
+  --ast-sky:              #1683f3;
+  --ast-sky-soft:         #10202c;
+  --ast-sky-mid:          #1a3346;
+  --app-rail-active:      color-mix(in srgb, #ffffff 10%, transparent);
+  --ring:                 var(--ast-brand-deep);
+  --sidebar-ring:         var(--ast-brand-deep);
+}
+
+/* Classic Blue (Pantone 2020, #0F4C81) -------------------------------- */
+:root[data-accent="blue"] {
+  --ast-brand:            #0f4c81;
+  --ast-brand-hover:      #0d4372;
+  --ast-brand-deep:       #0c3b65;
+  --ast-brand-ink:        #0f4c81;
+  --ast-brand-ink-hover:  #0e4474;
+  --ast-brand-foreground: #ffffff;
+  --ast-action:           #0e4474;
+  --ast-sky:              #0f4c81;
+  --ast-sky-soft:         #f4f8fc;
+  --ast-sky-mid:          #dce8f3;
+  --ring:                 var(--ast-brand-deep);
+  --sidebar-ring:         var(--ast-brand-deep);
+}
+.dark[data-accent="blue"] {
+  --ast-brand:            #0f4c81;
+  --ast-brand-hover:      #2c6190;
+  --ast-brand-deep:       #b3d1ef;
+  --ast-brand-ink:        #7fb0e0;
+  --ast-brand-ink-hover:  #93bde6;
+  --ast-brand-foreground: #ffffff;
+  --ast-action:           #7fb0e0;
+  --ast-sky:              #0f4c81;
+  --ast-sky-soft:         #121c26;
+  --ast-sky-mid:          #1d3044;
+  --ring:                 var(--ast-brand-deep);
+  --sidebar-ring:         var(--ast-brand-deep);
+}
+
+/* Ultra Violet (Pantone 2018, #5F4B8B) -------------------------------- */
+:root[data-accent="ultraviolet"] {
+  --ast-brand:            #5f4b8b;
+  --ast-brand-hover:      #54427a;
+  --ast-brand-deep:       #442f6d;
+  --ast-brand-ink:        #5f4b8b;
+  --ast-brand-ink-hover:  #513d7c;
+  --ast-brand-foreground: #ffffff;
+  --ast-action:           #513d7c;
+  --ast-sky:              #5f4b8b;
+  --ast-sky-soft:         #f7f5fe;
+  --ast-sky-mid:          #e8e2fc;
+  --ring:                 var(--ast-brand-deep);
+  --sidebar-ring:         var(--ast-brand-deep);
+}
+.dark[data-accent="ultraviolet"] {
+  --ast-brand:            #5f4b8b;
+  --ast-brand-hover:      #726199;
+  --ast-brand-deep:       #c0adf5;
+  --ast-brand-ink:        #a591d8;
+  --ast-brand-ink-hover:  #b29ee5;
+  --ast-brand-foreground: #ffffff;
+  --ast-action:           #a591d8;
+  --ast-sky:              #5f4b8b;
+  --ast-sky-soft:         #201a2d;
+  --ast-sky-mid:          #332b47;
+  --ring:                 var(--ast-brand-deep);
+  --sidebar-ring:         var(--ast-brand-deep);
+}
+
+/* Viva Magenta (Pantone 2023, #BB2649) -------------------------------- */
+:root[data-accent="vivamagenta"] {
+  --ast-brand:            #bb2649;
+  --ast-brand-hover:      #a52140;
+  --ast-brand-deep:       #930231;
+  --ast-brand-ink:        #bb2649;
+  --ast-brand-ink-hover:  #a90b3b;
+  --ast-brand-foreground: #ffffff;
+  --ast-action:           #a90b3b;
+  --ast-sky:              #bb2649;
+  --ast-sky-soft:         #fff4f4;
+  --ast-sky-mid:          #ffdddf;
+  --ring:                 var(--ast-brand-deep);
+  --sidebar-ring:         var(--ast-brand-deep);
+}
+.dark[data-accent="vivamagenta"] {
+  --ast-brand:            #bb2649;
+  --ast-brand-hover:      #c3405f;
+  --ast-brand-deep:       #fe9ca6;
+  --ast-brand-ink:        #ff6c82;
+  --ast-brand-ink-hover:  #fe8492;
+  --ast-brand-foreground: #ffffff;
+  --ast-action:           #ff6c82;
+  --ast-sky:              #bb2649;
+  --ast-sky-soft:         #301418;
+  --ast-sky-mid:          #4e1f26;
+  --ring:                 var(--ast-brand-deep);
+  --sidebar-ring:         var(--ast-brand-deep);
+}
+
+/* Peach Fuzz (Pantone 2024, #FFBE98) ---------------------------------- */
+:root[data-accent="peachfuzz"] {
+  --ast-brand:            #ffbe98;
+  --ast-brand-hover:      #e0a786;
+  --ast-brand-deep:       #7e3b03;
+  --ast-brand-ink:        #a85416;
+  --ast-brand-ink-hover:  #964702;
+  --ast-brand-foreground: #1a1c1f;
+  --ast-action:           #964702;
+  --ast-sky:              #ffbe98;
+  --ast-sky-soft:         #fef5f0;
+  --ast-sky-mid:          #fedfce;
+  --ring:                 var(--ast-brand-deep);
+  --sidebar-ring:         var(--ast-brand-deep);
+}
+.dark[data-accent="peachfuzz"] {
+  --ast-brand:            #ffbe98;
+  --ast-brand-hover:      #ffc6a4;
+  --ast-brand-deep:       #fda26a;
+  --ast-brand-ink:        #df864e;
+  --ast-brand-ink-hover:  #ed935b;
+  --ast-brand-foreground: #1a1c1f;
+  --ast-action:           #df864e;
+  --ast-sky:              #ffbe98;
+  --ast-sky-soft:         #2f1708;
+  --ast-sky-mid:          #4a250d;
+  --ring:                 var(--ast-brand-deep);
+  --sidebar-ring:         var(--ast-brand-deep);
+}
+
+/* Mocha Mousse (Pantone 2025, #A47864) -------------------------------- */
+:root[data-accent="mochamousse"] {
+  --ast-brand:            #a47864;
+  --ast-brand-hover:      #906a58;
+  --ast-brand-deep:       #6d4533;
+  --ast-brand-ink:        #8c614e;
+  --ast-brand-ink-hover:  #7c5340;
+  --ast-brand-foreground: #000000;
+  --ast-action:           #7c5340;
+  --ast-sky:              #a47864;
+  --ast-sky-soft:         #fef5f1;
+  --ast-sky-mid:          #f4e2da;
+  --ring:                 var(--ast-brand-deep);
+  --sidebar-ring:         var(--ast-brand-deep);
+}
+.dark[data-accent="mochamousse"] {
+  --ast-brand:            #a47864;
+  --ast-brand-hover:      #af8877;
+  --ast-brand-deep:       #ddae98;
+  --ast-brand-ink:        #c0927d;
+  --ast-brand-ink-hover:  #cd9f8a;
+  --ast-brand-foreground: #000000;
+  --ast-action:           #c0927d;
+  --ast-sky:              #a47864;
+  --ast-sky-soft:         #271b15;
+  --ast-sky-mid:          #3e2b23;
+  --ring:                 var(--ast-brand-deep);
+  --sidebar-ring:         var(--ast-brand-deep);
+}
+
+/* Greenery (Pantone 2017, #88B04B) ------------------------------------ */
+:root[data-accent="greenery"] {
+  --ast-brand:            #88b04b;
+  --ast-brand-hover:      #789b42;
+  --ast-brand-deep:       #3c5702;
+  --ast-brand-ink:        #527603;
+  --ast-brand-ink-hover:  #476601;
+  --ast-brand-foreground: #1a1c1f;
+  --ast-action:           #476601;
+  --ast-sky:              #88b04b;
+  --ast-sky-soft:         #f3faeb;
+  --ast-sky-mid:          #ddedcb;
+  --ring:                 var(--ast-brand-deep);
+  --sidebar-ring:         var(--ast-brand-deep);
+}
+.dark[data-accent="greenery"] {
+  --ast-brand:            #88b04b;
+  --ast-brand-hover:      #96b961;
+  --ast-brand-deep:       #9cc560;
+  --ast-brand-ink:        #81a943;
+  --ast-brand-ink-hover:  #8db651;
+  --ast-brand-foreground: #1a1c1f;
+  --ast-action:           #81a943;
+  --ast-sky:              #88b04b;
+  --ast-sky-soft:         #182209;
+  --ast-sky-mid:          #26360b;
+  --ring:                 var(--ast-brand-deep);
+  --sidebar-ring:         var(--ast-brand-deep);
+}
+
+/* Emerald (Pantone 2013, #009473) ------------------------------------ */
+:root[data-accent="emerald"] {
+  --ast-brand:            #009473;
+  --ast-brand-hover:      #008265;
+  --ast-brand-deep:       #03553f;
+  --ast-brand-ink:        #047a5f;
+  --ast-brand-ink-hover:  #036d54;
+  --ast-brand-foreground: #000000;
+  --ast-action:           #036d54;
+  --ast-sky:              #009473;
+  --ast-sky-soft:         #eafbf5;
+  --ast-sky-mid:          #ccf0e2;
+  --ring:                 var(--ast-brand-deep);
+  --sidebar-ring:         var(--ast-brand-deep);
+}
+.dark[data-accent="emerald"] {
+  --ast-brand:            #009473;
+  --ast-brand-hover:      #1fa184;
+  --ast-brand-deep:       #58cba7;
+  --ast-brand-ink:        #36af8c;
+  --ast-brand-ink-hover:  #47bc99;
+  --ast-brand-foreground: #000000;
+  --ast-action:           #36af8c;
+  --ast-sky:              #009473;
+  --ast-sky-soft:         #05241b;
+  --ast-sky-mid:          #043a2c;
+  --ring:                 var(--ast-brand-deep);
+  --sidebar-ring:         var(--ast-brand-deep);
+}
+
+/* Cloud Dancer (Pantone 2026, #F0EEE9) -------------------------------- */
+/* Sky is the default accent. Cloud Dancer is near-white, so it cannot carry
+   text or a tint. Its readable ramp is the neutral ink ladder rather than a darkened
+   Cloud Dancer: a warm grey beside neutral greys reads as dirty, not as an
+   accent. Its selected rail row is an ink wash, because a 10% tint of a
+   near-white colour is invisible. */
+:root[data-accent="clouddancer"] {
+  --ast-switch-on:        var(--ast-ink);
+  --ast-brand:            #f0eee9;
+  --ast-brand-hover:      #d3d1cd;
+  --ast-brand-deep:       #404040;
+  --ast-brand-ink:        #595959;
+  --ast-brand-ink-hover:  #404040;
+  --ast-brand-foreground: #0d0d0d;
+  --ast-action:           #404040;
+  --ast-sky:              #f0eee9;
+  --ast-sky-soft:         #f7f7f7;
+  --ast-sky-mid:          #e8e8e8;
+  --app-rail-active:      color-mix(in srgb, #0d0d0d 6%, transparent);
+  --ring:                 var(--ast-brand-deep);
+  --sidebar-ring:         var(--ast-brand-deep);
+}
+.dark[data-accent="clouddancer"] {
+  --ast-switch-on:        var(--ast-ink);
+  --ast-brand:            #f0eee9;
+  --ast-brand-hover:      #f2f0ec;
+  --ast-brand-deep:       #bdbdbd;
+  --ast-brand-ink:        #a3a3a3;
+  --ast-brand-ink-hover:  #b0b0b0;
+  --ast-brand-foreground: #0d0d0d;
+  --ast-action:           #a3a3a3;
+  --ast-sky:              #f0eee9;
+  --ast-sky-soft:         #1f1f1f;
+  --ast-sky-mid:          #313131;
+  --app-rail-active:      color-mix(in srgb, #ffffff 10%, transparent);
+  --ring:                 var(--ast-brand-deep);
+  --sidebar-ring:         var(--ast-brand-deep);
+}

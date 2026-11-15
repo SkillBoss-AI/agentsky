@@ -1,0 +1,572 @@
+/* The conversation's header, drawn as the web's session header: a breadcrumb on the left, the panel
+   buttons on the right, on the reading column, with a hairline under the text. */
+
+.conversation .toolbar {
+  display: block;
+  height: auto;
+  padding: 0;
+  border-bottom: 0;
+}
+
+.conversation .toolbar-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  max-width: var(--reading);
+  height: calc(var(--rail-header-height) + 1px);
+  margin: 0 auto;
+  padding: 0 var(--space-5);
+  background: linear-gradient(var(--line), var(--line)) no-repeat 24px 100% / calc(100% - 48px) 1px;
+  container-type: inline-size;
+  -webkit-app-region: drag;
+}
+
+.conversation .toolbar-row > :not(.toolbar-space) {
+  -webkit-app-region: no-drag;
+}
+
+.crumb {
+  display: flex;
+  flex: 0 1 auto;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+  color: var(--muted-ink);
+}
+
+.toolbar .crumb-title {
+  display: flex;
+  min-width: 0;
+  margin: calc(-1 * var(--space-1));
+  overflow: hidden;
+  color: var(--ink);
+  font-size: var(--text-ui);
+  font-weight: 400;
+  line-height: 20px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.crumb-title button {
+  min-width: 0;
+  max-width: 100%;
+  margin: 0;
+  padding: var(--space-1);
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--radius-tiny);
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: text;
+}
+
+.crumb-title button:hover,
+.crumb-title button:focus-visible {
+  background: var(--rail-hover);
+}
+
+.thread-place {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--muted-ink);
+  font-size: var(--text-meta);
+  white-space: nowrap;
+}
+
+.thread-place-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: var(--radius-pill);
+  background: currentColor;
+  opacity: 0.6;
+}
+
+.crumb .rename-field {
+  width: 240px;
+  flex: 0 1 240px;
+}
+
+.crumb .ui-button .glyph {
+  stroke-width: 3.4;
+}
+
+.toolbar-actions {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+/* Narrow windows. Only the person folds the left rail away. The chat keeps a column its composer fits in, and where
+   the rail, the panel at its minimum and the chat no longer fit side by side (320 + 360 + 420), the panel takes the
+   chat's whole column, with its close in reach, and closing it returns to the chat: no sliver of the chat or its
+   composer shows beside it. */
+
+.conversation .messages-column {
+  min-width: 420px;
+}
+
+.conversation .inspector-wide {
+  flex: 0 1 auto;
+  min-width: 360px;
+}
+
+/* Each tab opens at its own width until the person drags the edge: the Summary narrow, Background tasks a little
+   wider, a page (the browser, code, a document) wide. A width the person dragged is kept for every tab. */
+.conversation .inspector-wide[data-dock-size="narrow"] {
+  width: 320px;
+  min-width: 300px;
+}
+
+.conversation .inspector-wide[data-dock-size="medium"] {
+  width: 520px;
+}
+
+@media (max-width: 1099px) {
+  .shell:not(.is-rail-collapsed) .conversation .dock-panel:not(.is-fullscreen) {
+    position: absolute;
+    inset: 0;
+    z-index: var(--z-sticky);
+    width: 100% !important;
+    min-width: 0;
+    max-width: none;
+    border-left: 0;
+  }
+
+  .shell:not(.is-rail-collapsed) .conversation .dock-panel:not(.is-fullscreen) > .dock-resize {
+    display: none;
+  }
+}
+
+/* The sidebar folded away by the person (⌘⌥[ or the button in its header), kept across runs under the web's key.
+   The content takes the window, and the button that brings the sidebar back sits beside the traffic lights, where
+   macOS leaves room for it (the web's gutter button sits at the top-left of its page). The palette keeps its place
+   over the window. */
+
+.shell.is-rail-collapsed {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.shell.is-rail-collapsed > .sidebar {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 0;
+  overflow: visible;
+  border-right: 0;
+}
+
+.shell.is-rail-collapsed:not(.is-rail-peek) > .sidebar > :not(.palette-backdrop) {
+  display: none;
+}
+
+.shell.is-rail-collapsed.is-rail-peek > .sidebar {
+  z-index: var(--z-dropdown);
+  width: var(--sidebar-width);
+  border-right: 1px solid var(--line);
+  background: var(--rail-bg);
+  box-shadow: var(--shadow-overlay);
+}
+
+.shell.is-rail-collapsed .dock-panel.is-fullscreen > .dock-strip:first-of-type,
+.shell.is-rail-collapsed .dock-panel.is-fullscreen .preview-head {
+  padding-left: 120px;
+}
+
+.rail-expand {
+  position: fixed;
+  top: var(--space-2);
+  left: 78px;
+  z-index: var(--z-overlay);
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-control);
+  color: var(--muted-ink);
+}
+
+.rail-expand:hover {
+  background: var(--rail-hover);
+  color: var(--ink);
+}
+
+
+.shell.is-rail-collapsed .conversation .toolbar-row {
+  max-width: none;
+  padding-left: 160px;
+  background-position: 160px 100%;
+  background-size: calc(100% - 184px) 1px;
+}
+
+/* A section column or a comparison's seat rail starts under the traffic lights once the sidebar is gone. */
+.shell.is-rail-collapsed .settings-nav,
+.shell.is-rail-collapsed .seat-rail {
+  padding-top: var(--rail-header-height);
+}
+
+/* Settings is a hub: at every width its section list takes the sidebar's place, so the window is two columns,
+   headed by Back beside the traffic lights. The palette keeps its place over the window. */
+.shell.is-settings-hub {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.shell.is-settings-hub > .sidebar {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 0;
+  overflow: visible;
+  border-right: 0;
+}
+
+.shell.is-settings-hub > .sidebar > :not(.palette-backdrop) {
+  display: none;
+}
+
+.settings.is-hub {
+  grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
+}
+
+.shell .settings.is-hub .settings-nav {
+  padding-top: 0;
+  background: var(--rail-bg);
+}
+
+.shell.is-settings-hub .rail-expand {
+  display: none;
+}
+
+/* The one status surface. The root places it and the row draws it, so a container query can reshape the surface.
+   Tone fills the whole bar; only a bare neutral toast stays on the panel colour. Every bar has the composer's corner,
+   and what sits inside is concentric with it: its radius is that corner less its gap from the edge. */
+.status-bar {
+  --status-tone: var(--muted-ink);
+  --status-fill: var(--panel);
+  --status-edge: var(--line);
+  --status-detail: var(--muted-ink);
+  --status-radius: var(--radius-composer);
+  --status-inset: var(--pad-sm);
+  --status-mark-inset: var(--pad-md);
+  min-width: 0;
+  font-size: var(--text-meta);
+  text-align: left;
+}
+
+.status-bar:not([data-tone="default"]) {
+  --status-edge: color-mix(in srgb, var(--status-tone) 35%, var(--status-fill));
+  --status-detail: color-mix(in srgb, var(--status-tone) 28%, var(--ink));
+}
+
+.status-bar[data-tone="info"] {
+  --status-tone: var(--ast-info);
+  --status-fill: var(--info-soft);
+}
+
+.status-bar[data-tone="success"] {
+  --status-tone: var(--success);
+  --status-fill: var(--success-soft);
+}
+
+.status-bar[data-tone="warning"] {
+  --status-tone: var(--ast-warning);
+  --status-fill: var(--warning-soft);
+}
+
+.status-bar[data-tone="danger"] {
+  --status-tone: var(--danger);
+  --status-fill: var(--danger-soft);
+}
+
+.status-bar[data-placement="float"] {
+  --status-fill: var(--panel);
+  --status-edge: var(--line);
+  --status-detail: var(--muted-ink);
+  width: max-content;
+  max-width: 100%;
+  animation: status-bar-in var(--dur-snap) var(--ease-standard);
+}
+
+.status-bar[data-placement="float"][data-shape="pill"] .status-bar-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.status-bar[data-placement="composer"] {
+  width: 100%;
+  margin-top: var(--space-2);
+  container: status-bar / inline-size;
+}
+
+.status-bar[data-placement="rail"] {
+  flex: none;
+  margin: 0 var(--space-2) var(--space-2);
+}
+
+.status-bar-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--pad-md);
+  min-height: var(--h-control-lg);
+  padding: var(--status-inset) var(--status-inset) var(--status-inset) var(--status-mark-inset);
+  border: 1px solid var(--status-edge);
+  border-radius: var(--status-radius);
+  background: var(--status-fill);
+  color: var(--ink);
+}
+
+/* A card's button sits as far from the right edge as its words do from the left. */
+.status-bar[data-shape="card"] .status-bar-bar {
+  padding: var(--status-mark-inset);
+}
+
+.status-bar[data-placement="float"] .status-bar-bar {
+  box-shadow: var(--shadow-overlay);
+}
+
+.status-bar-head {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--pad-sm);
+  min-width: 0;
+}
+
+.status-bar[data-shape="card"] .status-bar-head {
+  align-items: flex-start;
+}
+
+.status-bar-head.is-pressable {
+  padding: 0;
+  border: 0;
+  border-radius: calc(var(--status-radius) - var(--status-mark-inset));
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.status-bar-bar:has(> .status-bar-head.is-pressable:hover) {
+  background: color-mix(in srgb, var(--status-tone) 10%, var(--status-fill));
+}
+
+.status-bar-head.is-pressable:focus-visible {
+  outline: 2px solid var(--status-edge);
+  outline-offset: 2px;
+}
+
+.status-bar-dot {
+  width: 8px;
+  height: 8px;
+  margin: 0 var(--space-1);
+  border-radius: var(--radius-pill);
+  background: var(--status-tone);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--status-tone) 25%, transparent);
+  flex: none;
+}
+
+.status-bar[data-shape="card"] .status-bar-dot {
+  margin-block: calc((1lh - 8px) / 2);
+}
+
+.status-bar-dot.is-pulsing {
+  animation: status-bar-pulse 2s var(--ease-standard) infinite;
+}
+
+.status-bar-mark {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--pad-xl);
+  height: var(--pad-xl);
+  border-radius: calc(var(--status-radius) - var(--status-mark-inset));
+  background: color-mix(in srgb, var(--status-tone) 28%, var(--status-fill));
+  color: color-mix(in srgb, var(--status-tone) 70%, var(--ink));
+}
+
+.status-bar[data-quiet] {
+  --status-fill: var(--panel);
+  --status-edge: var(--line);
+  --status-detail: var(--muted-ink);
+}
+
+.status-bar[data-placement="float"] .status-bar-mark,
+.status-bar[data-quiet] .status-bar-mark {
+  background: none;
+  color: var(--status-tone);
+}
+
+.status-bar-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-micro);
+  min-width: 0;
+}
+
+.status-bar-label {
+  min-width: 0;
+  font-size: var(--text-ui);
+  font-weight: var(--font-weight-medium);
+  overflow-wrap: anywhere;
+}
+
+.status-bar-detail {
+  color: var(--status-detail);
+  overflow-wrap: anywhere;
+}
+
+.status-bar-detail code {
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 0.95em;
+  color: var(--ink);
+}
+
+.status-bar-actions {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.status-bar-actions .ui-button {
+  border-radius: calc(var(--status-radius) - var(--status-inset));
+}
+
+.status-bar-actions .ui-button[data-variant="ghost"] {
+  color: var(--ink);
+}
+
+.status-bar-actions .ui-button[data-variant="ghost"]:hover {
+  background: color-mix(in srgb, var(--ink) 8%, transparent);
+}
+
+.status-bar-actions .ui-button.status-bar-dismiss {
+  width: var(--pad-xl);
+  height: var(--pad-xl);
+  color: var(--status-detail);
+}
+
+.status-bar-actions .ui-button.status-bar-stop {
+  border-color: color-mix(in srgb, var(--danger) 40%, var(--panel));
+  background: color-mix(in srgb, var(--danger) 16%, var(--panel));
+  color: var(--danger);
+}
+
+.status-bar-actions .ui-button.status-bar-stop:hover {
+  background: color-mix(in srgb, var(--danger) 26%, var(--panel));
+}
+
+@container status-bar (max-width: 400px) {
+  .status-bar-bar:has(> .status-bar-actions > .ui-button) {
+    flex-wrap: wrap;
+  }
+
+  .status-bar-bar:has(> .status-bar-actions > .ui-button) > .status-bar-head {
+    flex-basis: 100%;
+  }
+
+  .status-bar-actions:has(> .ui-button) {
+    flex: 1;
+    justify-content: flex-end;
+  }
+}
+
+@keyframes status-bar-in {
+  from { opacity: 0; transform: translateY(4px); }
+}
+
+@keyframes status-bar-pulse {
+  50% { box-shadow: 0 0 0 5px color-mix(in srgb, var(--status-tone) 10%, transparent); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .status-bar-dot.is-pulsing {
+    animation: none;
+  }
+}
+
+/* A page beside the window's one panel. The page keeps its own column; the panel opens at its right edge with
+   the same strip, close, full-screen and resize as beside a chat. As the window narrows the panel floats over the
+   page as a sheet, its ✕ (and Esc) always in reach, so nothing is stranded behind it. */
+
+.place {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  container: place / inline-size;
+}
+
+.place[hidden] {
+  display: none;
+}
+
+.place > .page {
+  flex: 1;
+}
+
+.place > .dock-panel {
+  flex: 0 1 auto;
+}
+
+/* The existing notification stack takes its own footer space while visible.
+   Keeping it in flow leaves both the composer and document controls reachable. */
+/* The one floating layer: the live call and every toast stack here, under the title bar and clear of the composer.
+   Nothing in it takes layout space from the window. */
+.status-layer {
+  position: fixed;
+  top: 52px;
+  right: var(--space-6);
+  z-index: var(--z-tooltip);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--space-2);
+  width: min(560px, calc(100vw - 32px));
+  pointer-events: none;
+}
+
+.status-layer > div {
+  display: contents;
+}
+
+.status-layer > div > * {
+  pointer-events: auto;
+}
+
+.toast-stack {
+  display: contents;
+}
+
+/* A document on a page takes that page's reading space, beside its section column if it has one. */
+.place:has(> .page .library.has-sections) { --library-section-width: 192px; }
+.place:has(> .page .settings) { --library-section-width: var(--sidebar-width); }
+
+/* Reading uses the list's existing space. The browser remains mounted underneath, so returning restores it. */
+.place:has(> .page .library:not([data-in-settings])):has(> .dock-panel:not([hidden])) :is(.library-pane, .library-topbar) {
+  visibility: hidden;
+  pointer-events: none;
+}
+.place > .dock-panel:not(.is-fullscreen) {
+  position: absolute;
+  inset: 0 0 0 var(--library-section-width, 0px);
+  width: auto !important;
+  min-width: 0;
+  max-width: none;
+  box-shadow: none;
+}
+.place > .dock-panel > .dock-resize { display: none; }
+@container place (max-width: 759px) {
+  .place > .dock-panel:not(.is-fullscreen) { inset: 0; }
+}
+@container place (max-width: 699px) {
+  .shell.is-rail-collapsed .place > .dock-panel .preview-head { padding-left: 120px; }
+}
+
+.dock-panel[hidden] { display: none; }

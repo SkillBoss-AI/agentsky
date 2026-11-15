@@ -1,0 +1,56 @@
+{
+  "name": "@agentsky/sky",
+  "version": "3.41.0",
+  "description": "sky \u2014 the AgentSky developer CLI: launch and talk to long-lived agents from your terminal.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "bin": {
+    "sky": "./dist/index.js"
+  },
+  "files": [
+    "dist",
+    "vendor",
+    "agent-plugins",
+    "LICENSE",
+    "NOTICE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "tsx src/index.ts",
+    "build": "tsup src/index.ts --format esm --target node20 --clean",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "commander": "^14.0.0",
+    "smol-toml": "^1.4.2",
+    "ws": "^8.18.0",
+    "yaml": "^2.9.1",
+    "zod": "4.5.4"
+  },
+  "devDependencies": {
+    "@agent/spec": "*",
+    "@types/node": "^20",
+    "tsup": "^8.5.0",
+    "tsx": "^4.22.4",
+    "typescript": "^5",
+    "vitest": "^3.0.0"
+  },
+  "tsup": {
+    "noExternal": [
+      "@agent/spec",
+      "zod"
+    ],
+    "dts": {
+      "compilerOptions": {
+        "ignoreDeprecations": "6.0"
+      },
+      "resolve": [
+        "@agent/spec"
+      ]
+    }
+  },
+  "exports": {}
+}

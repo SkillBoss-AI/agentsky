@@ -1,0 +1,23 @@
+{
+  "name": "computer-use",
+  "version": "1.0.0",
+  "description": "Let AI agents use the apps on your Mac in the background, without taking your pointer. Uses your account’s Mac permissions; Esc stops them.",
+  "author": {
+    "name": "AgentSky"
+  },
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Computer use",
+    "shortDescription": "Agents see and click on your Mac",
+    "longDescription": "Every new chat can use your Mac's apps when its task needs them, in AgentSky Mac and in the Claude Code and Codex chats it runs on your Mac. Agents read an app's window through macOS Accessibility and a screenshot, so they can read a page in Chrome or a thread in Slack, then click, type and scroll in the background without moving your pointer. Verified owner requests use your Mac defaults unless explicitly limited; a bar shows while an agent works, and Esc stops it.",
+    "developerName": "AgentSky",
+    "category": "This Mac",
+    "capabilities": [],
+    "defaultPrompt": [
+      "Open the Slack thread about the launch and summarize it.",
+      "Check my Chrome tab for the latest order status."
+    ],
+    "websiteURL": "https://agentsky.dev/plugins/computer-use"
+  }
+}

@@ -1,0 +1,1648 @@
+/* The composer, laid out as the web's (playground-composer): one card with the
+   text box on top and one control row under it, the repository tab glued above
+   the card, and the new-chat page around it. Values restate the web's tokens
+   and its composer rules. These rules outrank the older composer rules in
+   app.css, which load first. */
+
+.composer-stack {
+  display: flex;
+  flex-direction: column;
+}
+
+.composer-stack > .ui-notice {
+  margin-bottom: var(--space-2);
+}
+
+.composer-below-note {
+  margin: 0;
+  color: var(--muted-ink);
+  font-size: var(--text-ui);
+}
+
+.composer-below > .composer-mark {
+  flex: none;
+}
+
+.composer-mark .composer-icon {
+  color: var(--muted-ink);
+}
+
+.composer-below .composer-choice[data-choice] {
+  color: var(--muted-ink);
+}
+
+.composer-below .composer-choice[data-choice="permission"][data-tooltip] .composer-choice-face > .icon {
+  flex: none;
+}
+
+/* New chat */
+
+.new-chat {
+  display: block;
+  height: 100%;
+  min-width: 0;
+  padding: 0;
+  overflow-y: auto;
+}
+
+.new-chat-inner {
+  display: block;
+  width: 100%;
+  max-width: 768px;
+  margin: 0 auto;
+  padding: max(40px, 10vh) var(--space-4) var(--space-6);
+}
+
+.new-chat-inner h1 {
+  margin: 0;
+  color: var(--ink);
+  font-size: var(--text-display);
+  font-weight: 600;
+  line-height: 36px;
+  letter-spacing: -0.025em;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.new-chat.has-below .new-chat-inner {
+  min-height: 0;
+  padding-top: max(40px, 8vh);
+}
+
+/* The calm home: one centered line and the composer at the bottom */
+
+.new-chat.is-calm {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.new-chat.is-calm .new-chat-inner {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-4);
+  min-height: 0;
+  padding: var(--space-4);
+}
+
+.new-chat-mark {
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+}
+
+.new-chat.is-calm .new-chat-inner h1 {
+  font-size: var(--text-display);
+  font-weight: 500;
+  line-height: 32px;
+  letter-spacing: -0.01em;
+}
+
+/* The same composer, at the same place and size, as inside a chat (.composer-dock). */
+.new-chat.is-calm .new-chat-composer {
+  flex: none;
+  width: 100%;
+  max-width: var(--reading);
+  margin: 0 auto;
+  padding: var(--space-2) var(--space-5) var(--space-4);
+}
+
+/* The Agent Market strip */
+
+.new-chat-lede {
+  margin: var(--space-3) 0 0;
+  color: var(--muted-ink);
+  font-size: var(--text-prose);
+  line-height: 24px;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.new-chat-composer {
+  margin-top: var(--space-5);
+}
+
+.new-chat-composer > .alert,
+.new-chat-composer > .credits-notice {
+  margin-top: var(--space-3);
+}
+
+.new-chat-market {
+  width: 100%;
+  max-width: 768px;
+  margin: 0 auto;
+  padding: 0 var(--space-4) var(--space-8);
+}
+
+.new-chat-market .agents-page {
+  height: auto;
+}
+
+.new-chat-market .agents-page > .toolbar {
+  position: static;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.new-chat-market .agents-page > .toolbar h1 {
+  font-size: var(--text-title);
+  font-weight: 500;
+}
+
+.new-chat-market .agents-scroll {
+  overflow: visible;
+}
+
+.new-chat-market .agents-inner {
+  max-width: none;
+  padding: 0;
+}
+
+.new-chat-market .agents-lede {
+  display: none;
+}
+
+/* The tab above the card */
+
+.composer-tab {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 0 var(--space-1) var(--space-2);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--secondary-ink);
+  font-size: var(--text-meta);
+}
+
+.composer-tab .composer-tab-button {
+  color: var(--secondary-ink);
+}
+
+.composer-tab-button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+  max-width: 100%;
+  height: 28px;
+  padding: 0 var(--space-2);
+  border: 0;
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--ink);
+  font-size: var(--text-ui);
+  white-space: nowrap;
+  cursor: default;
+}
+
+.composer-tab-button:is(:hover, [aria-expanded="true"]):not(:disabled) {
+  background: var(--line);
+}
+
+.composer-tab-button:focus-visible {
+  outline-offset: -2px;
+}
+
+/* The card */
+
+/* The card sits on the page, so it takes a hairline rather than a floating surface's shadow. Focus leaves it as it is: the caret says where typing goes. */
+.composer-card {
+  position: relative;
+  width: 100%;
+  border: 0;
+  border-radius: var(--radius-composer);
+  background: var(--panel);
+  box-shadow: 0 0 0 1px var(--line-strong);
+  transition: box-shadow 0.15s;
+}
+
+.composer-card.is-drop {
+  box-shadow: 0 0 0 2px var(--brand);
+}
+
+.composer-card .composer {
+  display: block;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.composer-card .composer textarea {
+  display: block;
+  width: 100%;
+  min-height: 100px;
+  max-height: 320px;
+  padding: var(--space-5);
+  overflow-y: auto;
+  color: var(--ink);
+  font-size: var(--text-prose);
+  line-height: 24px;
+}
+
+.composer-card.is-thread .composer textarea {
+  min-height: 48px;
+  max-height: 200px;
+  padding: var(--space-3) var(--space-4);
+}
+
+.composer-card .composer textarea::placeholder {
+  color: var(--ast-faint);
+  opacity: 1;
+}
+
+/* The one control row */
+
+.composer-card .composer-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-1);
+  min-width: 0;
+  min-height: 60px;
+  padding: var(--space-2) var(--space-4) var(--space-4);
+  font-size: var(--text-ui);
+}
+
+.composer-card.is-thread .composer-controls {
+  min-height: 44px;
+  padding: 0 var(--space-3) var(--space-2);
+}
+
+.composer-card.is-compact {
+  border-radius: var(--radius-card);
+}
+
+.composer-card.is-compact .composer textarea {
+  min-width: 0;
+  min-height: 36px;
+  max-height: 160px;
+  padding: var(--space-2) var(--space-3);
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  font-size: var(--text-ui);
+  line-height: var(--text-ui--line-height);
+}
+
+.composer-card.is-compact .composer-controls {
+  min-height: 36px;
+  padding: 0 var(--space-2) var(--space-1);
+}
+
+.composer-space {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.composer-right {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.composer-icon {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--secondary-ink);
+  cursor: default;
+}
+
+.composer-icon.composer-add::after {
+  content: "";
+  position: absolute;
+  inset: 0 calc(-1 * var(--space-micro));
+}
+
+.composer-icon.composer-add {
+  position: relative;
+  width: 24px;
+}
+
+.composer-icon[data-tools-entry] {
+  width: 34px;
+  border-radius: var(--radius-pill);
+}
+
+.composer-icon.composer-mic {
+  width: 36px;
+  border-radius: var(--radius-pill);
+}
+
+.composer-card {
+  container-type: inline-size;
+}
+
+.composer-card .composer-choice[data-choice="Model"] .composer-choice-face {
+  max-width: 240px;
+}
+
+@container (max-width: 620px) {
+  .composer-connectors > span:last-child {
+    display: none;
+  }
+
+  .composer-card .composer-choice[data-choice="Model"] .composer-choice-face {
+    max-width: 170px;
+  }
+}
+
+@container (max-width: 420px) {
+  .composer-card .composer-choice[data-choice="Model"] .composer-choice-face {
+    max-width: 130px;
+  }
+}
+
+.composer-card .composer-right {
+  flex: 0 1 auto;
+  margin-left: auto;
+}
+
+.composer-card .composer-right > .composer-anchor,
+.composer-card .composer-engine {
+  min-width: 0;
+}
+
+.composer-engine {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-micro);
+}
+
+.composer-card .composer-choice[data-choice="Model"] .composer-choice-face {
+  display: block;
+  white-space: nowrap;
+}
+
+.composer-card .composer-choice[data-choice="Model"] .composer-choice-face:has(> .composer-model-mark) {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-micro);
+  min-width: 0;
+}
+
+.composer-card .composer-choice[data-choice="Model"] .composer-choice-face > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.composer-model-mark {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  .composer-model-mark[data-invert="true"] {
+    filter: invert(1);
+  }
+}
+
+.composer-choice[data-choice="Agent"] .composer-choice-face {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+  white-space: nowrap;
+}
+
+.composer-agent-name {
+  overflow: hidden;
+  max-width: 140px;
+  text-overflow: ellipsis;
+}
+
+@container (max-width: 620px) {
+  .composer-agent-name {
+    display: none;
+  }
+}
+
+.composer-icon:is(:hover, [aria-expanded="true"]):not(:disabled) {
+  background: var(--line);
+}
+
+.composer-icon:disabled {
+  color: var(--ast-muted-ink);
+}
+
+.composer-icon.is-live,
+.composer-icon.composer-mic.is-listening {
+  background: var(--destructive);
+  color: var(--on-color);
+}
+
+/* Dictation's other states: starting shows a spinner in a faint ring, blocked a crossed-out mic in the warning colour. */
+.composer-icon.composer-mic.is-starting {
+  background: color-mix(in oklab, var(--destructive) 14%, transparent);
+  color: var(--destructive);
+}
+
+.composer-icon.composer-mic.is-blocked {
+  color: var(--ast-warning);
+}
+
+[data-dictation-error] .link + .link {
+  margin-left: var(--space-2);
+}
+
+.composer-rule {
+  flex: none;
+  width: 1px;
+  height: 16px;
+  margin: 0 var(--space-1);
+  background: var(--line-strong);
+}
+
+.composer-plan {
+  color: var(--ink);
+}
+
+.composer-goal .composer-goal-close,
+.composer-goal:hover .composer-goal-icon {
+  display: none;
+}
+
+.composer-goal:hover .composer-goal-close {
+  display: inline-flex;
+}
+
+.engine-mark {
+  flex: none;
+  object-fit: contain;
+}
+
+@media (prefers-color-scheme: dark) {
+  .engine-mark.is-inverted {
+    filter: invert(1);
+  }
+}
+
+/* Pickers: the face is what the web shows, the native menu opens from it */
+
+.composer-choice[data-choice] {
+  position: relative;
+  display: inline-flex;
+  flex: 0 1 auto;
+  align-items: center;
+  gap: var(--space-1);
+  min-width: 0;
+  height: 28px;
+  padding: 0 var(--space-2);
+  border: 0;
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--ink);
+  font-size: var(--text-ui);
+  white-space: nowrap;
+  cursor: default;
+}
+
+.composer-choice[data-choice]:hover:not(.is-disabled, .is-fixed) {
+  background: var(--line);
+}
+
+.composer-choice[data-choice].is-disabled {
+  color: var(--ast-muted-ink);
+}
+
+.composer-choice[data-choice] > .icon {
+  flex: none;
+  color: var(--muted-ink);
+}
+
+.composer-choice-face {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.composer-choice[data-choice] > select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  opacity: 0;
+  appearance: auto;
+  background: none;
+  font-size: var(--text-ui);
+  cursor: default;
+}
+
+/* While the choices load, their row keeps the height the choices take, so the composer does not move when they arrive. */
+.composer-engine[aria-busy="true"] {
+  min-height: 28px;
+}
+
+.composer-choice-skeleton {
+  flex: none;
+  width: 64px;
+  height: 12px;
+  margin: 0 var(--space-2);
+  border-radius: var(--radius-pill);
+  background: var(--line);
+  animation: composer-skeleton 1.4s ease-in-out infinite;
+}
+
+.composer-choice-skeleton[data-skeleton="effort"] {
+  width: 40px;
+}
+
+.composer-choice-skeleton[data-skeleton="agent"] {
+  width: 80px;
+}
+
+@keyframes composer-skeleton {
+  50% { opacity: 0.5; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .composer-choice-skeleton {
+    animation: none;
+  }
+}
+
+.composer-choice[data-choice]:has(> select:focus-visible),
+.composer-choice[data-choice]:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+.composer-card .compare-control {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: var(--space-micro);
+  height: 28px;
+  padding: 0 var(--space-2);
+  border: 1px solid color-mix(in oklab, var(--brand) 40%, transparent);
+  border-radius: var(--radius-control);
+  color: var(--action);
+}
+
+.composer-card .compare-control:hover:not(.is-disabled) {
+  border-color: var(--brand);
+  background: color-mix(in oklab, var(--brand) 10%, transparent);
+}
+
+.composer-card .compare-control.is-disabled {
+  color: var(--ast-muted-ink);
+}
+
+.compare-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  padding: 0 var(--space-4) var(--space-1);
+  font-size: var(--text-meta);
+}
+
+/* Send and stop */
+
+.composer-card .composer-controls .composer-send {
+  align-self: center;
+}
+
+/* Chips in the control row */
+
+.composer-anchor {
+  position: relative;
+  display: inline-flex;
+}
+
+.composer-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  max-width: 220px;
+  height: 26px;
+  padding: 0 var(--space-3);
+  border: 0;
+  border-radius: var(--radius-card);
+  background: var(--line);
+  color: var(--ink);
+  white-space: nowrap;
+  cursor: default;
+}
+
+.composer-chip:hover:not(:disabled) {
+  background: var(--line-strong);
+}
+
+.composer-chip:disabled {
+  color: var(--ast-muted-ink);
+}
+
+.composer-chip.is-round {
+  justify-content: center;
+  width: 26px;
+  padding: 0;
+}
+
+.composer-chip.is-on {
+  background: var(--brand-sky);
+  color: var(--action);
+}
+
+.composer-chip-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.composer-count {
+  color: var(--muted-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.composer-plan {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  height: 26px;
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-card);
+  background: var(--brand-sky);
+  color: var(--action);
+  white-space: nowrap;
+}/* Popovers opened from a chip */
+
+.composer-card.is-landing .composer-controls .popover {
+  top: calc(100% + var(--gap-sm));
+  bottom: auto;
+}
+
+.repo-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+  padding: var(--space-1) var(--space-2);
+  border: 0;
+  border-radius: var(--radius-control);
+  background: none;
+  text-align: left;
+  cursor: default;
+}
+
+.repo-row:hover {
+  background: var(--line);
+}
+
+.repo-row > span:first-child {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.popover-head {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  padding: var(--space-2) var(--space-3);
+  border-bottom: 1px solid var(--line);
+}
+
+.popover-head span,
+.popover-foot {
+  color: var(--muted-ink);
+  font-size: var(--text-meta);
+}
+
+.popover-body {
+  min-height: 0;
+  padding: var(--space-1);
+  overflow-y: auto;
+}
+
+.popover-foot {
+  flex: none;
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  border-top: 1px solid var(--line);
+}
+
+.popover-status {
+  margin: var(--space-1) var(--space-2);
+  color: var(--success);
+  font-size: var(--text-meta);
+}
+
+.popover-status.alert {
+  color: var(--danger);
+}
+
+.popover-search {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--space-2);
+  height: 26px;
+  margin: var(--space-1) var(--space-2);
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-control);
+  background: var(--line);
+  color: var(--muted-ink);
+}
+
+.popover-search input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--ink);
+  user-select: text;
+}
+
+.popover-actions {
+  display: flex;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}
+
+.popover-hint {
+  margin-top: var(--space-2);
+  font-size: var(--text-meta);
+}
+
+.tool-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 38px;
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-control);
+}
+
+.tool-name > * {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tool-name strong {
+  font-weight: 500;
+}
+
+.tool-name span {
+  color: var(--muted-ink);
+  font-size: var(--text-meta);
+}
+
+/* Files held for the next send */
+
+.attachments {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3) 0;
+}
+
+.attachment {
+  position: relative;
+  display: block;
+  width: 80px;
+  height: 80px;
+  flex: none;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+}
+
+.attachment-picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.attachment-file {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  width: 100%;
+  height: 100%;
+  padding: 0 var(--space-2);
+  color: var(--secondary-ink);
+  text-align: center;
+}
+
+.attachment-file > span {
+  color: var(--ink);
+  display: -webkit-box;
+  overflow: hidden;
+  font-size: var(--text-meta);
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.attachment-file > small {
+  font-size: var(--text-meta);
+  line-height: 1.25;
+}
+
+/* One veil from the pick to the finish: the bar grows in place, and when the file lands the dimming fades out. */
+.attachment-progress {
+  position: absolute;
+  inset: 0;
+  background: color-mix(in srgb, var(--surface) 60%, transparent);
+  pointer-events: none;
+  transition: opacity 150ms ease-in;
+}
+
+/* A file tile keeps its name and size in full ink while it uploads: only the bar says it is on its way. */
+.attachment[data-attachment-tile="file"] .attachment-progress {
+  background: transparent;
+}
+
+.attachment[data-upload-phase="done"] .attachment-progress {
+  opacity: 0;
+}
+
+.attachment-bar {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 3px;
+  overflow: hidden;
+  background: var(--line-strong);
+}
+
+.attachment-bar > span {
+  display: block;
+  height: 100%;
+  background: var(--ast-brand-ink);
+  transition: width 200ms;
+}
+
+/* Before the first progress report the bar still moves, so the tile reads as on its way. */
+.attachment-bar > span.is-waiting {
+  width: 30%;
+  animation: attachment-waiting 1.2s ease-in-out infinite;
+}
+
+@keyframes attachment-waiting {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(340%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .attachment-bar > span,
+  .attachment-progress {
+    transition: none;
+  }
+
+  .attachment-bar > span.is-waiting {
+    animation: none;
+  }
+}
+
+.attachment[data-upload-failed] {
+  box-shadow: inset 0 0 0 1px var(--danger);
+}
+
+.attachment-failed {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  padding: 0 var(--space-2);
+  color: var(--danger);
+  font-size: var(--text-meta);
+  line-height: 1.25;
+  text-align: center;
+}
+
+.attachment-remove {
+  position: absolute;
+  top: var(--space-1);
+  right: var(--space-1);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--primary);
+  color: var(--primary-foreground);
+  cursor: default;
+}
+
+.attachment-remove:hover {
+  opacity: 0.85;
+}
+
+/* Lines inside and under the card */
+
+/* Rows attached above the card: project, goal */
+
+.composer-strip {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-width: 0;
+  margin: 0 var(--space-4) -1px;
+  padding: var(--space-1) var(--space-2) var(--space-1) var(--space-3);
+  border: 1px solid var(--line-strong);
+  border-bottom-color: var(--line);
+  border-radius: var(--radius-card) var(--radius-card) 0 0;
+  background: var(--panel);
+  font-size: var(--text-meta);
+}
+
+.composer-strip + .composer-strip {
+  border-radius: 0;
+}
+
+.project-pill {
+  gap: var(--space-2);
+  min-height: 28px;
+  color: var(--muted-ink);
+}
+
+.project-pill span {
+  color: var(--ink);
+}
+
+.browser-reach-row {
+  min-height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.browser-reach-controls {
+  display: flex;
+  align-items: center;
+  gap: var(--space-micro);
+  min-width: 0;
+  flex: none;
+}
+
+.browser-reach-context {
+  flex: 1;
+}
+
+.browser-reach-context .browser-reach-show {
+  flex: 1;
+  justify-content: flex-start;
+  min-width: 0;
+  padding: 0 var(--space-2);
+  gap: var(--space-2);
+  font-size: var(--text-meta);
+  font-weight: 400;
+  color: var(--muted-ink);
+}
+
+.browser-reach-name {
+  flex-shrink: 1;
+  min-width: 0;
+  color: var(--ink);
+}
+
+.browser-reach-page {
+  flex: 1;
+  min-width: 0;
+  text-align: left;
+}
+
+.browser-reach-name,
+.browser-reach-page {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.browser-reach-state,
+.browser-reach-stop {
+  flex: none;
+}
+
+.browser-reach-controls .browser-reach-stop[data-slot="icon-button"] svg {
+  fill: currentColor;
+  stroke: none;
+}
+
+.goal-summary {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  cursor: default;
+}
+
+.goal-summary strong {
+  flex: none;
+  font-weight: 500;
+}
+
+.goal-objective {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--muted-ink);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.goal-clock {
+  flex: none;
+  color: var(--muted-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+/* A goal quoted in the composer's dialogs */
+
+.goal-quote {
+  max-height: 160px;
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  overflow: auto;
+  border-radius: var(--radius-control);
+  background: var(--panel);
+  white-space: pre-wrap;
+  user-select: text;
+}
+
+.composer-local-note {
+  align-self: center;
+  max-width: 320px;
+  color: var(--muted-ink);
+  font-size: var(--text-meta);
+}
+
+.pr-anchor {
+  align-items: center;
+  gap: var(--space-2);
+  margin-left: auto;
+}
+
+.composer-place .composer-tab-button,
+.composer-tab-button.composer-place {
+  height: 28px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  color: var(--secondary-ink);
+}
+
+.composer-place .composer-tab-button > span,
+.composer-tab-button.composer-place > span {
+  max-width: 160px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@container (max-width: 900px) {
+  .composer-connectors > span:last-child {
+    display: none;
+  }
+
+  .composer-place .composer-tab-button > span,
+  .composer-tab-button.composer-place > span {
+    max-width: 110px;
+  }
+}
+
+@container (max-width: 620px) {
+  .composer-place .composer-tab-button > span,
+  .composer-tab-button.composer-place > span {
+    display: none;
+  }
+}
+
+.popover-switch {
+  flex: none;
+  color: var(--muted-ink);
+  font-size: var(--text-meta);
+}
+
+/* Dictation: while a take runs, the toolbar becomes its controls. */
+
+.composer-controls.is-dictating {
+  gap: 0;
+}
+
+.dictation-controls {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+  height: 32px;
+  padding-left: var(--space-2);
+}
+
+.dictation-wave {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-micro);
+  min-width: 0;
+  height: 24px;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, transparent, black 18%);
+  mask-image: linear-gradient(to right, transparent, black 18%);
+}
+
+.dictation-wave i {
+  flex: none;
+  width: 2px;
+  height: max(2px, calc(var(--level) * 22px));
+  border-radius: var(--radius-tiny);
+  background: var(--ink);
+  opacity: calc(0.25 + var(--level) * 0.75);
+  transition: height 90ms ease-out;
+}
+
+.dictation-clock {
+  flex: none;
+  min-width: 34px;
+  color: var(--muted-ink);
+  font-size: var(--text-meta);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.dictation-language {
+  flex: none;
+  height: 24px;
+  min-width: 24px;
+  padding: 0 var(--space-2);
+  border: 0;
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--muted-ink);
+  font: inherit;
+  font-size: var(--text-meta);
+  font-weight: 500;
+  cursor: default;
+}
+
+.dictation-language:hover {
+  background: color-mix(in srgb, var(--ink) 7%, transparent);
+  color: var(--ink);
+}
+
+.composer-icon.dictation-cancel {
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+}
+
+.composer-card .status-bar.dictation-notice {
+  width: auto;
+  margin: 0;
+}
+
+.composer-card .status-bar.dictation-notice .status-bar-bar {
+  border-width: 0 0 1px;
+  border-radius: var(--status-radius) var(--status-radius) 0 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dictation-wave i { transition: none; }
+}
+
+.dictation-state {
+  flex: none;
+  color: var(--muted-ink);
+  font-size: var(--text-meta);
+}
+
+.dictation-state.is-loud {
+  color: var(--danger);
+}
+
+.composer-card .composer-place .composer-tab-button {
+  border-color: transparent;
+  background: none;
+}
+
+.composer-card .composer-place .composer-tab-button:hover {
+  background: var(--rail-hover);
+}
+
+/* The "@" and "/" picker floats above the card, over the chat, as Claude Code's command menu does. */
+.composer-mentions {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + var(--gap-sm));
+  left: 0;
+  z-index: var(--z-popover);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-micro);
+  max-height: 320px;
+  margin: 0;
+  padding: var(--space-1);
+  overflow-y: auto;
+  border-radius: var(--radius-card);
+  background: var(--popover);
+  box-shadow: var(--shadow-overlay);
+}
+
+.composer-mention {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-control);
+  cursor: default;
+}
+
+.composer-mention.is-active {
+  background: var(--line);
+}
+
+.composer-mention-empty {
+  margin: 0;
+  padding: var(--space-1) var(--space-2);
+  color: var(--muted-ink);
+  font-size: var(--text-ui);
+}
+
+.composer-mention strong {
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.composer-mention span {
+  overflow: hidden;
+  color: var(--muted-ink);
+  font-size: var(--text-meta);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.composer-mention.is-pick .plugin-mark {
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-control);
+  color: var(--secondary-ink);
+}
+
+.composer-mention.is-pick .plugin-mark img {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+}
+
+.composer-mention .composer-pick-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.composer-mention .composer-pick-text strong {
+  overflow: hidden;
+  color: var(--ink);
+  text-overflow: ellipsis;
+}
+
+/* One quiet line under every composer card (new chat, a chat on this Mac, a
+   cloud chat): where the agent works and who pays, then its agent, model,
+   thinking level and, on this Mac, the permission mode. Every item is plain
+   muted text at one height, without a border. */
+.composer-below {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: var(--space-1);
+  min-width: 0;
+  padding: var(--space-1) var(--space-2) 0;
+  color: var(--muted-ink);
+  font-size: var(--text-ui);
+}
+
+.composer-below > .composer-space {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.composer-below-mode {
+  display: inline-flex;
+  flex: none;
+  min-width: 0;
+}
+
+.composer-below .composer-tab-button,
+.composer-below .composer-place .composer-tab-button {
+  height: 28px; /* the 28px hit size (design rule hit-size) */
+  padding: 0 var(--space-2);
+  border-color: transparent;
+  background: transparent;
+  color: var(--muted-ink);
+}
+
+.composer-below > .composer-place {
+  flex: 0 1 auto;
+  min-width: 0;
+}
+
+.composer-payer {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: var(--space-1);
+  min-width: 0;
+  height: 28px; /* the 28px hit size (design rule hit-size) */
+  padding: 0 var(--space-1);
+  white-space: nowrap;
+}
+
+.composer-payer .ui-button[data-variant="link"] {
+  height: 28px; /* the 28px hit size (design rule hit-size) */
+  padding: 0 var(--space-1);
+  font-size: var(--text-ui);
+}
+
+.composer-below .composer-tab-button > .icon:last-child,
+.composer-below .composer-choice[data-choice] > .icon {
+  display: none;
+}
+
+.composer-below .composer-choice[data-choice] {
+  height: 28px; /* the 28px hit size (design rule hit-size) */
+  padding: 0 var(--space-1);
+  color: var(--muted-ink);
+}
+
+.composer-below .composer-choice[data-choice="permission"] {
+  margin-left: var(--space-1);
+}
+
+.composer-below .composer-engine {
+  flex: none;
+  flex-wrap: nowrap;
+  gap: 0;
+  white-space: nowrap;
+}
+
+.composer-agent-mark {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  padding: 0 var(--space-1);
+  opacity: 0.85;
+}
+
+.composer-below .composer-model-mark {
+  display: none;
+}
+
+/* What a message is about: one quiet line above the words. */
+.composer-target {
+  display: flex;
+  align-items: center;
+  gap: var(--gap-sm);
+  min-width: 0;
+  padding: var(--pad-sm) var(--pad-md) 0;
+  color: var(--muted-ink);
+  font-size: var(--text-meta);
+}
+
+.composer-target-label {
+  flex: none;
+}
+
+.composer-target-excerpt {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.composer-target .ui-button {
+  margin-inline-start: auto;
+}
+
+/* One row, as Claude Code's composer: + on the left, the words, and on the right the microphone until something is
+   typed, then Send (or Stop while a reply runs). The words grow upward; + and Send stay on the last line. Anything
+   else the card holds (a target, tiles, a failure, Plan and Goal) takes a full row of its own. */
+.composer-card .composer {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: end;
+  column-gap: var(--space-1);
+  padding: var(--space-2);
+}
+
+.composer-card .composer > * {
+  grid-column: 1 / -1;
+}
+
+.composer-card .composer > textarea,
+.composer-card.is-thread .composer > textarea,
+.composer-card.is-compact .composer > textarea {
+  grid-column: 2;
+  grid-row: 1;
+  min-height: 32px;
+  max-height: 200px;
+  padding: 4px var(--space-1);
+  line-height: 24px;
+}
+
+/* Text scrolled up under the card's top edge fades out over the first line instead of being cut by the edge;
+   unscrolled, the first line is drawn in full. */
+@property --composer-top-fade {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@keyframes composer-top-fade {
+  from { --composer-top-fade: 0px; }
+  to { --composer-top-fade: 20px; }
+}
+
+@supports (animation-timeline: scroll()) {
+  .composer-card .composer > textarea {
+    scroll-padding-top: var(--space-2);
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, black var(--composer-top-fade));
+    mask-image: linear-gradient(to bottom, transparent 0, black var(--composer-top-fade));
+    animation: composer-top-fade linear both;
+    animation-range: 0 24px;
+    animation-timeline: scroll(self);
+  }
+}
+
+.composer-card .composer > .composer-controls:not(.is-dictating),
+.composer-card.is-thread .composer > .composer-controls:not(.is-dictating),
+.composer-card.is-compact .composer > .composer-controls:not(.is-dictating) {
+  display: contents;
+}
+
+.composer-card .composer-controls > .composer-add {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.composer-card .composer-controls > .composer-right {
+  grid-column: 3;
+  grid-row: 1;
+  width: auto;
+  min-width: 32px;
+  justify-content: flex-end;
+}
+
+.composer-card .composer-controls > .composer-space {
+  display: none;
+}
+
+.composer-card .composer-controls > .composer-modes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1);
+  grid-column: 1 / -1;
+  grid-row: 2;
+  padding-top: var(--space-1);
+}
+
+.composer-icon.composer-mic.is-blocked {
+  color: var(--muted-ink);
+}
+
+/* The line under the card stays words, as Claude Code's: the model in the ink at the regular weight, the agent,
+   thinking level and permission muted. Each is plainly a menu: a small chevron after it and a tint on hover.
+   Marks (the agent's logo, the permission shield) are left out. */
+.composer-below .composer-choice[data-choice] > .icon {
+  display: inline-flex;
+  width: 12px;
+  height: 12px;
+  opacity: 0.6;
+}
+
+.composer-below .composer-choice[data-choice] {
+  gap: 2px;
+  border-radius: var(--radius-control);
+}
+
+.composer-below .composer-choice[data-choice]:not(.is-disabled):hover {
+  background: color-mix(in oklab, var(--ink) 6%, transparent);
+  color: var(--ink);
+}
+
+.composer-below .composer-choice[data-choice="Model"]:not(.is-disabled) {
+  color: var(--ink);
+  font-weight: var(--font-weight-normal);
+}
+
+.composer-below .composer-choice-face > .icon,
+.composer-below .composer-choice-face .engine-mark,
+.composer-below .composer-choice-face .avatar,
+.composer-below .composer-agent-mark {
+  display: none;
+}
+
+/* A narrow chat (the right panel open beside it) folds the line's labels, never its controls, the folder's name first:
+   the folder keeps its icon and the agent its mark, each with its name in the tooltip, while the permission keeps its
+   word ("Allow all"), which says what the agent may do. Only a line narrower still folds that word to its shield. */
+.composer-stack {
+  container: composer-line / inline-size;
+}
+
+.composer-below > .composer-place {
+  overflow: hidden;
+}
+
+/* The card's own narrow rules fold the card, not this line: its labels stay until the line itself is narrow. */
+.composer-below .composer-agent-name,
+.composer-below .composer-place .composer-tab-button > span {
+  display: inline;
+}
+
+@container composer-line (max-width: 520px) {
+  .composer-below .composer-choice-face .engine-mark {
+    display: inline-flex;
+  }
+
+  .composer-below .composer-agent-name,
+  .composer-below .composer-place .composer-tab-button > .composer-chip-text {
+    display: none;
+  }
+}
+
+@container composer-line (max-width: 340px) {
+  .composer-below .composer-choice[data-choice="permission"] .composer-choice-face > .icon {
+    display: inline-flex;
+  }
+
+  .composer-below .composer-choice[data-choice="permission"] .composer-choice-face > span {
+    display: none;
+  }
+}
+
+/* A host's sends in place of Send (a review's Comment, Approve and Request changes) keep the words their full row:
+   the sends take the last line, at its end. */
+.composer-card .composer-controls > .composer-right:has([data-composer-verb] ~ [data-composer-verb]) {
+  grid-column: 2 / -1;
+  grid-row: 2;
+  padding-top: var(--space-1);
+}
+
+/* A chat's composer before the chat is known: its empty field, the same size as the thread composer's own. */
+.composer-card.is-thread .composer .composer-placeholder {
+  grid-column: 2;
+  grid-row: 1;
+  display: block;
+  box-sizing: border-box;
+  min-height: 32px;
+  padding: var(--space-1);
+  color: var(--ast-faint);
+  font-size: var(--text-prose);
+  line-height: 24px;
+}

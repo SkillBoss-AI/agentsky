@@ -1,0 +1,8 @@
+{
+  "name": "apps",
+  "version": "1.0.0",
+  "description": "Let your agents read and add to Mail, Calendar, Contacts, Notes and Reminders on your Mac. Mail is drafts only: agents never send.",
+  "author": {
+    "name": "AgentSky"
+  }
+}

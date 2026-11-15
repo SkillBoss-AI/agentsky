@@ -1,0 +1,22 @@
+{"timestamp":"2026-11-07T09:00:22.000Z","type":"session_meta","payload":{"id":"019a5c10-0002-7000-8000-000000000002","timestamp":"2026-11-07T09:00:21.000Z","cwd":"/Users/dev/acme-web","originator":"codex_cli_rs","cli_version":"0.61.0","instructions":null,"git":{"commit_hash":"4f1c2a9","branch":"main","repository_url":"git@github.com:acme/acme-web.git"}}}
+{"timestamp":"2026-11-07T09:00:23.000Z","type":"response_item","payload":{"type":"message","role":"user","content":[{"type":"input_text","text":"<environment_context>\n  <cwd>/Users/dev/acme-web</cwd>\n  <approval_policy>on-request</approval_policy>\n</environment_context>"}]}}
+{"timestamp":"2026-11-07T09:00:24.000Z","type":"turn_context","payload":{"cwd":"/Users/dev/acme-web","approval_policy":"on-request","sandbox_policy":{"mode":"workspace-write"},"model":"gpt-5.5","effort":"high","summary":"auto"}}
+{"timestamp":"2026-11-07T09:00:25.000Z","type":"event_msg","payload":{"type":"task_started"}}
+{"timestamp":"2026-11-07T09:00:26.000Z","type":"response_item","payload":{"type":"message","role":"user","content":[{"type":"input_text","text":"List the routes under app/api"}]}}
+{"timestamp":"2026-11-07T09:00:27.000Z","type":"event_msg","payload":{"type":"user_message","message":"List the routes under app/api","images":[]}}
+{"timestamp":"2026-11-07T09:00:28.000Z","type":"response_item","payload":{"type":"function_call","name":"shell","arguments":"{\"command\":[\"bash\",\"-lc\",\"ls app/api\"],\"workdir\":\"/Users/dev/acme-web\"}","call_id":"call_a"}}
+{"timestamp":"2026-11-07T09:00:29.000Z","type":"response_item","payload":{"type":"function_call_output","call_id":"call_a","output":"{\"output\":\"auth\\nbilling\\nchat\",\"metadata\":{\"exit_code\":0,\"duration_seconds\":0.4}}"}}
+{"timestamp":"2026-11-07T09:00:30.000Z","type":"event_msg","payload":{"type":"agent_message","message":"Three route groups: auth, billing and chat."}}
+{"timestamp":"2026-11-07T09:00:31.000Z","type":"response_item","payload":{"type":"message","role":"assistant","content":[{"type":"output_text","text":"Three route groups: auth, billing and chat."}]}}
+{"timestamp":"2026-11-07T09:00:32.000Z","type":"event_msg","payload":{"type":"task_complete"}}
+{"timestamp":"2026-11-07T09:00:33.000Z","type":"turn_context","payload":{"cwd":"/Users/dev/acme-web","approval_policy":"on-request","sandbox_policy":{"mode":"workspace-write"},"model":"gpt-5.5","effort":"high","summary":"auto"}}
+{"timestamp":"2026-11-07T09:00:34.000Z","type":"event_msg","payload":{"type":"task_started"}}
+{"timestamp":"2026-11-07T09:00:35.000Z","type":"response_item","payload":{"type":"message","role":"user","content":[{"type":"input_text","text":"Add a health route that returns ok"}]}}
+{"timestamp":"2026-11-07T09:00:36.000Z","type":"event_msg","payload":{"type":"user_message","message":"Add a health route that returns ok","images":[]}}
+{"timestamp":"2026-11-07T09:00:37.000Z","type":"response_item","payload":{"type":"reasoning","summary":[{"type":"summary_text","text":"**Adding route**"}],"content":null,"encrypted_content":"gAAAAABfixture"}}
+{"timestamp":"2026-11-07T09:00:38.000Z","type":"response_item","payload":{"type":"custom_tool_call","status":"completed","call_id":"call_b","name":"apply_patch","input":"*** Begin Patch\n*** Add File: app/api/health/route.ts\n+export const GET = () => Response.json({ ok: true })\n*** End Patch"}}
+{"timestamp":"2026-11-07T09:00:39.000Z","type":"response_item","payload":{"type":"custom_tool_call_output","call_id":"call_b","output":"Success."}}
+{"timestamp":"2026-11-07T09:00:40.000Z","type":"event_msg","payload":{"type":"agent_message","message":"Added GET /api/health."}}
+{"timestamp":"2026-11-07T09:00:41.000Z","type":"response_item","payload":{"type":"message","role":"assistant","content":[{"type":"output_text","text":"Added GET /api/health."}]}}
+{"timestamp":"2026-11-07T09:00:42.000Z","type":"event_msg","payload":{"type":"token_count","info":{"total_token_usage":{"input_tokens":12034,"cached_input_tokens":9000,"output_tokens":812,"reasoning_output_tokens":256,"total_tokens":12846}}}}
+{"timestamp":"2026-11-07T09:00:43.000Z","type":"event_msg","payload":{"type":"task_complete"}}

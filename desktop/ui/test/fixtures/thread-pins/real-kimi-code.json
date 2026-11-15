@@ -1,0 +1,182 @@
+{
+ "live": {
+  "items": [
+   {
+    "key": "user:user-local-kimi-code-0",
+    "kind": "user",
+    "text": "FIXTURE CAPTURE SESSION — no external operations, do not open PRs or modify any repositories.\n\nComplete these steps in order, each as its own separate tool call:\n1. Run the shell command: echo 'fixture-kimi_code' && date +%s\n2. Use your file READ tool (not the shell) to read the path /nonexistent/fixture-missing-kimi_code.txt — the tool call FAILS because the file does not exist. That failure is EXPECTED and part of the test; observe the error and continue to step 3.\n3. Create a file named trace-kimi_code.txt in your working directory containing exactly this one line: kimi_code fixture\n4. Read trace-kimi_code.txt back and quote its content.\n5. Finish with the single line: FIXTURE COMPLETE",
+    "media": []
+   },
+   {
+    "key": "reasoning:undefined",
+    "kind": "reasoning",
+    "text": "I need to work through these steps methodically, executing each one as a separate action."
+   },
+   {
+    "key": "tool:0:toolu_bdrk_01J7sUopkteKMT47kon3XAcS",
+    "kind": "tool",
+    "callId": "0:toolu_bdrk_01J7sUopkteKMT47kon3XAcS",
+    "name": "Bash",
+    "args": {},
+    "outcome": "ok",
+    "result": {
+     "text": "fixture-kimi_code\n1788524257\n"
+    }
+   },
+   {
+    "key": "tool:0:toolu_bdrk_01SVcfihacTYxXWmBUYvCTvb",
+    "kind": "tool",
+    "callId": "0:toolu_bdrk_01SVcfihacTYxXWmBUYvCTvb",
+    "name": "Read",
+    "args": {},
+    "outcome": "error",
+    "failure": "Error: \"/nonexistent/fixture-missing-kimi_code.txt\" does not exist.",
+    "result": {
+     "text": "\"/nonexistent/fixture-missing-kimi_code.txt\" does not exist."
+    }
+   },
+   {
+    "key": "agent:28607b37b02649e5b94978327ec9b4db",
+    "kind": "agent",
+    "messageId": "28607b37b02649e5b94978327ec9b4db",
+    "text": "Step 1 done. Now attempting the expected-fail read.",
+    "media": []
+   },
+   {
+    "key": "tool:0:toolu_bdrk_01C7bqKJwSC7Y9Bqj7gLVxYo",
+    "kind": "tool",
+    "callId": "0:toolu_bdrk_01C7bqKJwSC7Y9Bqj7gLVxYo",
+    "name": "Write",
+    "args": {},
+    "outcome": "ok",
+    "result": {
+     "text": "Wrote 17 bytes to trace-kimi_code.txt"
+    }
+   },
+   {
+    "key": "agent:5d766225794f41078eeec2d348a11624",
+    "kind": "agent",
+    "messageId": "5d766225794f41078eeec2d348a11624",
+    "text": "Expected failure confirmed. Now creating the trace file.",
+    "media": []
+   },
+   {
+    "key": "tool:0:toolu_bdrk_01CyuFvrjpcvQNVqt2SFFjqL",
+    "kind": "tool",
+    "callId": "0:toolu_bdrk_01CyuFvrjpcvQNVqt2SFFjqL",
+    "name": "Read",
+    "args": {},
+    "outcome": "ok",
+    "result": {
+     "text": "1\tkimi_code fixture"
+    }
+   },
+   {
+    "key": "agent:965e255f25764f55a792abd2b7da5daf",
+    "kind": "agent",
+    "messageId": "965e255f25764f55a792abd2b7da5daf",
+    "text": "Content of `trace-kimi_code.txt`: \"kimi_code fixture\"",
+    "media": []
+   },
+   {
+    "key": "agent:8b89e91ef2214942a5700fbcf842e81a",
+    "kind": "agent",
+    "messageId": "8b89e91ef2214942a5700fbcf842e81a",
+    "text": "FIXTURE COMPLETE",
+    "media": []
+   }
+  ],
+  "status": "idle",
+  "activity": "",
+  "runs": []
+ },
+ "history": {
+  "items": [
+   {
+    "key": "user:user-local-kimi-code-0",
+    "kind": "user",
+    "text": "FIXTURE CAPTURE SESSION — no external operations, do not open PRs or modify any repositories.\n\nComplete these steps in order, each as its own separate tool call:\n1. Run the shell command: echo 'fixture-kimi_code' && date +%s\n2. Use your file READ tool (not the shell) to read the path /nonexistent/fixture-missing-kimi_code.txt — the tool call FAILS because the file does not exist. That failure is EXPECTED and part of the test; observe the error and continue to step 3.\n3. Create a file named trace-kimi_code.txt in your working directory containing exactly this one line: kimi_code fixture\n4. Read trace-kimi_code.txt back and quote its content.\n5. Finish with the single line: FIXTURE COMPLETE",
+    "media": []
+   },
+   {
+    "key": "reasoning:undefined",
+    "kind": "reasoning",
+    "text": "I need to work through these steps methodically, executing each one as a separate action."
+   },
+   {
+    "key": "tool:0:toolu_bdrk_01J7sUopkteKMT47kon3XAcS",
+    "kind": "tool",
+    "callId": "0:toolu_bdrk_01J7sUopkteKMT47kon3XAcS",
+    "name": "Bash",
+    "args": {},
+    "outcome": "ok",
+    "result": {
+     "text": "fixture-kimi_code\n1788524257\n"
+    }
+   },
+   {
+    "key": "tool:0:toolu_bdrk_01SVcfihacTYxXWmBUYvCTvb",
+    "kind": "tool",
+    "callId": "0:toolu_bdrk_01SVcfihacTYxXWmBUYvCTvb",
+    "name": "Read",
+    "args": {},
+    "outcome": "error",
+    "failure": "Error: \"/nonexistent/fixture-missing-kimi_code.txt\" does not exist.",
+    "result": {
+     "text": "\"/nonexistent/fixture-missing-kimi_code.txt\" does not exist."
+    }
+   },
+   {
+    "key": "agent:28607b37b02649e5b94978327ec9b4db",
+    "kind": "agent",
+    "messageId": "28607b37b02649e5b94978327ec9b4db",
+    "text": "Step 1 done. Now attempting the expected-fail read.",
+    "media": []
+   },
+   {
+    "key": "tool:0:toolu_bdrk_01C7bqKJwSC7Y9Bqj7gLVxYo",
+    "kind": "tool",
+    "callId": "0:toolu_bdrk_01C7bqKJwSC7Y9Bqj7gLVxYo",
+    "name": "Write",
+    "args": {},
+    "outcome": "ok",
+    "result": {
+     "text": "Wrote 17 bytes to trace-kimi_code.txt"
+    }
+   },
+   {
+    "key": "agent:5d766225794f41078eeec2d348a11624",
+    "kind": "agent",
+    "messageId": "5d766225794f41078eeec2d348a11624",
+    "text": "Expected failure confirmed. Now creating the trace file.",
+    "media": []
+   },
+   {
+    "key": "tool:0:toolu_bdrk_01CyuFvrjpcvQNVqt2SFFjqL",
+    "kind": "tool",
+    "callId": "0:toolu_bdrk_01CyuFvrjpcvQNVqt2SFFjqL",
+    "name": "Read",
+    "args": {},
+    "outcome": "ok",
+    "result": {
+     "text": "1\tkimi_code fixture"
+    }
+   },
+   {
+    "key": "agent:965e255f25764f55a792abd2b7da5daf",
+    "kind": "agent",
+    "messageId": "965e255f25764f55a792abd2b7da5daf",
+    "text": "Content of `trace-kimi_code.txt`: \"kimi_code fixture\"",
+    "media": []
+   },
+   {
+    "key": "agent:8b89e91ef2214942a5700fbcf842e81a",
+    "kind": "agent",
+    "messageId": "8b89e91ef2214942a5700fbcf842e81a",
+    "text": "FIXTURE COMPLETE",
+    "media": []
+   }
+  ],
+  "status": "idle"
+ }
+}

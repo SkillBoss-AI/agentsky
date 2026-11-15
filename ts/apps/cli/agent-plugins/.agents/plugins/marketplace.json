@@ -1,0 +1,68 @@
+{
+  "name": "agentsky",
+  "interface": {
+    "displayName": "AgentSky"
+  },
+  "plugins": [
+    {
+      "name": "meetings",
+      "source": {
+        "source": "local",
+        "path": "./plugins/meetings"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Meetings & calls"
+    },
+    {
+      "name": "wechat",
+      "source": {
+        "source": "local",
+        "path": "./plugins/wechat"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Messages"
+    },
+    {
+      "name": "computer-use",
+      "source": {
+        "source": "local",
+        "path": "./plugins/computer-use"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "This Mac"
+    },
+    {
+      "name": "apps",
+      "source": {
+        "source": "local",
+        "path": "./plugins/apps"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "This Mac"
+    },
+    {
+      "name": "crm",
+      "source": {
+        "source": "local",
+        "path": "./plugins/crm"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Workspace"
+    }
+  ]
+}

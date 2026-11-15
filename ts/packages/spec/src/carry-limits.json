@@ -1,0 +1,8 @@
+{
+  "nativeCheckpointBytes": 268435456,
+  "nativeCheckpointExpandedBytes": 268435456,
+  "nativeCheckpointManifestBytes": 2097152,
+  "nativeCheckpointFiles": 20000,
+  "transcriptFileBytes": 268435456,
+  "workspaceBytes": 2147483648
+}

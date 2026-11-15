@@ -1,0 +1,9 @@
+{
+  "repository": "xiaoyinqu/agentgold",
+  "path": "skill/trace-market/scripts/lib",
+  "commit": "73cd14fe234439c1a81cb44e82f05577ad1ec2ce",
+  "dirty": false,
+  "local_patches": [
+    "Full per-session native source references, Hermes state.db (including profiles) and DSH/Cursor sidecars; lossless normalization of tool outputs; include small sessions. Upstream repository was unavailable during takeover."
+  ]
+}

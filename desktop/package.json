@@ -1,0 +1,36 @@
+{
+  "name": "agentsky-desktop",
+  "productName": "AgentSky",
+  "version": "0.4.219",
+  "description": "AgentSky for Mac: start tasks with agents, watch them work and reply, with Quick Ask, dictation and notifications.",
+  "private": true,
+  "license": "Apache-2.0",
+  "main": "src/main/index.js",
+  "workspaces": [
+    "ui"
+  ],
+  "scripts": {
+    "build:helper": "node scripts/build-helper.js",
+    "build:ui": "npm run sync:web && npm run build --workspace ui",
+    "start": "npm run build:ui && npm run build:helper && node scripts/start.js",
+    "pack": "npm run build:ui && npm run build:helper && electron-builder --mac dir -c.extraMetadata.localBuild=true -c.appId=dev.agentsky.desktop.local -c.productName=\"AgentSky Local\"",
+    "dist": "npm run build:ui && npm run build:helper && electron-builder --mac dmg",
+    "stage:plugins": "node scripts/stage-device-plugins.js",
+    "package:chrome-extension": "node ../device-plugins/browser-use/scripts/package-chrome-extension.js",
+    "test": "install-electron && node scripts/build-helper.js --if-supported && npm run build:ui && npm test --workspace ui && node scripts/node-test.js \"test/*.test.js\"",
+    "test:core": "node scripts/core-suite.js",
+    "sync:web": "node scripts/sync-usage-kind.js && node scripts/sync-subscription-adapter.js && node scripts/sync-browser-contract.js && node scripts/sync-link-places.js && node scripts/sync-import-redact.js && node scripts/sync-import-files.js && node scripts/sync-web-picker.js && npm run sync:web --workspace ui"
+  },
+  "dependencies": {
+    "@agentsky/desktop-ui": "0.4.251",
+    "@agentsky/sky": "3.25.0",
+    "electron-updater": "6.8.9"
+  },
+  "devDependencies": {
+    "electron": "44.5.1",
+    "electron-builder": "26.15.3"
+  },
+  "allowScripts": {
+    "esbuild@0.28.1": true
+  }
+}

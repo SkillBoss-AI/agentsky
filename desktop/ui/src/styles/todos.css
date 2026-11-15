@@ -1,0 +1,84 @@
+.todo-check {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin-left: var(--space-3);
+}
+
+.todo-row .library-row-open {
+  padding-left: 0;
+}
+
+.todo-row.is-done .library-text strong {
+  color: var(--muted-ink);
+  text-decoration: line-through;
+}
+
+.todo-overdue {
+  color: var(--danger);
+}
+
+.action-items {
+  display: grid;
+  gap: var(--pad-sm);
+  margin-bottom: var(--pad-md);
+}
+
+.action-items-list {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.action-items-list .resource-item.ask-compact {
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--gap-sm);
+  min-height: 0;
+}
+
+.ask-compact-text {
+  display: grid;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.ask-compact-who,
+.ask-compact-why {
+  overflow: hidden;
+  color: var(--muted-ink);
+  font-size: var(--text-meta);
+  line-height: var(--text-meta--line-height);
+  text-overflow: ellipsis;
+}
+
+.ask-compact-who {
+  white-space: nowrap;
+}
+
+.ask-compact-need {
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.ask-compact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gap-sm);
+}
+
+/* Once something waits on the person, the checklist below it has its own heading. */
+.library-subhead {
+  margin: var(--pad-md) 0 var(--pad-sm);
+  font-size: var(--text-ui);
+  font-weight: 500;
+  color: var(--muted-ink);
+}
+
+/* The example checklist line reads as one piece of code, never broken mid-date. */
+.todo-example {
+  white-space: nowrap;
+}

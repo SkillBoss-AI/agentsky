@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "agentsky-computer-use": {
+      "command": "sh",
+      "args": [
+        "-c",
+        "command -v sky >/dev/null 2>&1 && exec sky mac plugin-mcp computer-use || exec npx -y @agentsky/sky mac plugin-mcp computer-use"
+      ]
+    }
+  }
+}

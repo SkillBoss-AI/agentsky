@@ -1,0 +1,208 @@
+{
+ "real-claude-code.jsonl": [
+  {
+   "k": "user",
+   "text": "FIXTURE CAPTURE TEST — do not open PRs or modify any repositories.\n\nSteps:\n1. Say: \"Fixture capture started.\"\n2. Run: echo 'fixture-cc' && date +%s\n3. Write /tmp/trace-cc.txt: \"claude-code fixture\"\n4. Read it back.\n5. Output:\n   ```python\n   print(\"claude-code fixture\")\n   ```\n6. Chinese text: CAPTURE COMPLETE\n7. End with: FIXTURE COMPLETE"
+  },
+  {
+   "k": "agent",
+   "text": "I'll run through the fixture steps.\n\nFixture capture started."
+  },
+  {
+   "k": "tool",
+   "name": "Bash",
+   "done": true,
+   "outcome": "ok"
+  },
+  {
+   "k": "tool",
+   "name": "Write",
+   "done": true,
+   "outcome": "ok"
+  },
+  {
+   "k": "tool",
+   "name": "Read",
+   "done": true,
+   "outcome": "ok"
+  },
+  {
+   "k": "agent",
+   "text": "Steps complete. Results:\n\n1. **Bash output:** `fixture-cc` / `1787962517`\n2. **File written:** `/tmp/trace-cc.txt`\n3. **Read back:** `claude-code fixture`\n\n```python\nprint(\"claude-code fixture\")\n```\n\nCAPTURE COMPLETE\n\nFIXTURE COMPLETE"
+  }
+ ],
+ "real-hermes.jsonl": [
+  {
+   "k": "reasoning",
+   "text": "Checking tools."
+  },
+  {
+   "k": "tool",
+   "name": "terminal",
+   "done": true,
+   "outcome": "ok"
+  },
+  {
+   "k": "tool",
+   "name": "terminal",
+   "done": true,
+   "outcome": "ok"
+  },
+  {
+   "k": "agent",
+   "text": "\n\nBoth tools "
+  },
+  {
+   "k": "agent",
+   "text": "completed."
+  }
+ ],
+ "real-kimi-code.jsonl": [
+  {
+   "k": "user",
+   "text": "FIXTURE CAPTURE SESSION — no external operations, do not open PRs or modify any repositories.\n\nComplete these steps in order, each as its own separate tool call:\n1. Run the shell command: echo 'fixture-kimi_code' && date +%s\n2. Use your file READ tool (not the shell) to read the path /nonexistent/fixture-missing-kimi_code.txt — the tool call FAILS because the file does not exist. That failure is EXPECTED and part of the test; observe the error and continue to step 3.\n3. Create a file named trace-kimi_code.txt in your working directory containing exactly this one line: kimi_code fixture\n4. Read trace-kimi_code.txt back and quote its content.\n5. Finish with the single line: FIXTURE COMPLETE"
+  },
+  {
+   "k": "reasoning",
+   "text": "I need to work through these steps methodically, executing each one as a separate action."
+  },
+  {
+   "k": "tool",
+   "name": "Bash",
+   "done": true,
+   "outcome": "ok"
+  },
+  {
+   "k": "tool",
+   "name": "Read",
+   "done": true,
+   "outcome": "error"
+  },
+  {
+   "k": "agent",
+   "text": "Step 1 done. Now attempting the expected-fail read."
+  },
+  {
+   "k": "tool",
+   "name": "Write",
+   "done": true,
+   "outcome": "ok"
+  },
+  {
+   "k": "agent",
+   "text": "Expected failure confirmed. Now creating the trace file."
+  },
+  {
+   "k": "tool",
+   "name": "Read",
+   "done": true,
+   "outcome": "ok"
+  },
+  {
+   "k": "agent",
+   "text": "Content of `trace-kimi_code.txt`: \"kimi_code fixture\""
+  },
+  {
+   "k": "agent",
+   "text": "FIXTURE COMPLETE"
+  }
+ ],
+ "real-openclaw.jsonl": [
+  {
+   "k": "user",
+   "text": "FIXTURE CAPTURE SESSION — no external operations, do not open PRs or modify any repositories.\n\nComplete these steps in order:\n1. Run the shell command: echo 'fixture-openclaw' && date +%s\n2. Try to read the path /nonexistent/fixture-missing-openclaw.txt — this FAILS because the file does not exist. That failure is EXPECTED; observe the error and continue to step 3.\n3. Create a file named trace-openclaw.txt in your working directory containing exactly this one line: openclaw fixture\n4. Read trace-openclaw.txt back and quote its content.\n5. Finish with the single line: FIXTURE COMPLETE"
+  },
+  {
+   "k": "agent",
+   "text": "Content of trace-openclaw.txt: \"openclaw fixture\"\n\nFIXTURE COMPLETE"
+  },
+  {
+   "k": "user",
+   "text": "Attach the file trace-openclaw.txt from your working directory to your reply as a media attachment, with the caption: openclaw fixture attachment."
+  },
+  {
+   "k": "agent",
+   "text": "openclaw fixture attachment"
+  }
+ ],
+ "real-opencode.jsonl": [
+  {
+   "k": "user",
+   "text": "FIXTURE CAPTURE SESSION — no external operations, do not open PRs or modify any repositories.\n\nComplete these steps in order, each as its own separate tool call:\n1. Run the shell command: echo 'fixture-opencode' && date +%s\n2. Use your file READ tool (not the shell) to read the path /nonexistent/fixture-missing-opencode.txt — the tool call FAILS because the file does not exist. That failure is EXPECTED and part of the test; observe the error and continue to step 3.\n3. Create a file named trace-opencode.txt in your working directory containing exactly this one line: opencode fixture\n4. Read trace-opencode.txt back and quote its content.\n5. Finish with the single line: FIXTURE COMPLETE"
+  },
+  {
+   "k": "tool",
+   "name": "bash",
+   "done": true,
+   "outcome": "ok"
+  },
+  {
+   "k": "tool",
+   "name": "read",
+   "done": true,
+   "outcome": "error"
+  },
+  {
+   "k": "agent",
+   "text": "Step 2 completed as expected — the read attempt failed with \"File not found\" since the path does not exist. Continuing to step 3."
+  },
+  {
+   "k": "tool",
+   "name": "write",
+   "done": true,
+   "outcome": "ok"
+  },
+  {
+   "k": "tool",
+   "name": "read",
+   "done": true,
+   "outcome": "ok"
+  },
+  {
+   "k": "agent",
+   "text": "Content of trace-opencode.txt: \"opencode fixture\"\n\nFIXTURE COMPLETE"
+  }
+ ],
+ "real-pi.jsonl": [
+  {
+   "k": "user",
+   "text": "FIXTURE CAPTURE SESSION — no external operations, do not open PRs or modify any repositories.\n\nComplete these steps in order, each as its own separate tool call:\n1. Run the shell command: echo 'fixture-pi' && date +%s\n2. Use your file READ tool (not the shell) to read the path /nonexistent/fixture-missing-pi.txt — the tool call FAILS because the file does not exist. That failure is EXPECTED and part of the test; observe the error and continue to step 3.\n3. Create a file named trace-pi.txt in your working directory containing exactly this one line: pi fixture\n4. Read trace-pi.txt back and quote its content.\n5. Finish with the single line: FIXTURE COMPLETE"
+  },
+  {
+   "k": "reasoning",
+   "text": "I should execute these steps in order, one tool call per step, since they're explicitly sequential and step 4 depends on step 3."
+  },
+  {
+   "k": "tool",
+   "name": "bash",
+   "done": true,
+   "outcome": "ok"
+  },
+  {
+   "k": "tool",
+   "name": "read",
+   "done": true,
+   "outcome": "error"
+  },
+  {
+   "k": "tool",
+   "name": "write",
+   "done": true,
+   "outcome": "ok"
+  },
+  {
+   "k": "agent",
+   "text": "As expected, the read failed with ENOENT since the file does not exist. Continuing to step 3."
+  },
+  {
+   "k": "tool",
+   "name": "read",
+   "done": true,
+   "outcome": "ok"
+  },
+  {
+   "k": "agent",
+   "text": "Content of trace-pi.txt: \"pi fixture\"\n\nFIXTURE COMPLETE"
+  }
+ ]
+}

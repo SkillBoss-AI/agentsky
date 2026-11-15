@@ -1,0 +1,190 @@
+{
+ "live": {
+  "items": [
+   {
+    "key": "user:msg_u1",
+    "kind": "user",
+    "text": "Analyze the project and generate a video summary.",
+    "media": []
+   },
+   {
+    "key": "reasoning:msg_r1",
+    "kind": "reasoning",
+    "text": "I need to first read the project files, then synthesize findings into a video brief."
+   },
+   {
+    "key": "tool:call_1",
+    "kind": "tool",
+    "callId": "call_1",
+    "name": "computer",
+    "args": {
+     "action": "screenshot"
+    },
+    "outcome": "ok",
+    "result": {
+     "output": "Screenshot captured",
+     "path": "/tmp/screen.png"
+    }
+   },
+   {
+    "key": "agent:msg_a1",
+    "kind": "agent",
+    "messageId": "msg_a1",
+    "text": "I have analyzed the project. Here is the image capture and the output file.",
+    "media": [
+     {
+      "type": "image",
+      "name": "Project workspace screenshot",
+      "mediaType": "image/png",
+      "sizeBytes": null,
+      "source": {
+       "url": "https://cdn.example.com/screenshots/screen-001.png",
+       "name": "Project workspace screenshot",
+       "mediaType": "image/png"
+      }
+     },
+     {
+      "type": "file",
+      "name": "analysis-report.txt",
+      "mediaType": "text/plain",
+      "sizeBytes": 4096,
+      "source": {
+       "url": "https://cdn.example.com/files/analysis-report.txt",
+       "name": "analysis-report.txt",
+       "mediaType": "text/plain"
+      }
+     }
+    ]
+   },
+   {
+    "key": "agent:msg_a2",
+    "kind": "agent",
+    "messageId": "msg_a2",
+    "text": "Here is the video summary. Note: audio track is unavailable.",
+    "media": [
+     {
+      "type": "video",
+      "name": "Project summary video",
+      "mediaType": "video/mp4",
+      "sizeBytes": 15728640,
+      "source": {
+       "url": "https://cdn.example.com/videos/summary-001.mp4",
+       "name": "Project summary video",
+       "mediaType": "video/mp4"
+      }
+     }
+    ]
+   },
+   {
+    "key": "error:msg_a2#3",
+    "kind": "error",
+    "text": "Audio track could not be generated — TTS quota exceeded",
+    "code": "AUDIO_UNAVAILABLE"
+   },
+   {
+    "key": "stop:undefined",
+    "kind": "note",
+    "text": "The agent ran into an error and stopped. Send a message to try again."
+   },
+   {
+    "key": "error:undefined",
+    "kind": "error",
+    "text": "Connection reset by peer",
+    "code": "ECONNRESET"
+   }
+  ],
+  "status": "terminated",
+  "activity": "",
+  "runs": []
+ },
+ "history": {
+  "items": [
+   {
+    "key": "user:msg_u1",
+    "kind": "user",
+    "text": "Analyze the project and generate a video summary.",
+    "media": []
+   },
+   {
+    "key": "reasoning:msg_r1",
+    "kind": "reasoning",
+    "text": "I need to first read the project files, then synthesize findings into a video brief."
+   },
+   {
+    "key": "tool:call_1",
+    "kind": "tool",
+    "callId": "call_1",
+    "name": "computer",
+    "args": {
+     "action": "screenshot"
+    },
+    "outcome": "ok",
+    "result": {
+     "output": "Screenshot captured",
+     "path": "/tmp/screen.png"
+    }
+   },
+   {
+    "key": "agent:msg_a1",
+    "kind": "agent",
+    "messageId": "msg_a1",
+    "text": "I have analyzed the project. Here is the image capture and the output file.",
+    "media": [
+     {
+      "type": "image",
+      "name": "Project workspace screenshot",
+      "mediaType": "image/png",
+      "sizeBytes": null,
+      "source": {
+       "url": "https://cdn.example.com/screenshots/screen-001.png",
+       "name": "Project workspace screenshot",
+       "mediaType": "image/png"
+      }
+     },
+     {
+      "type": "file",
+      "name": "analysis-report.txt",
+      "mediaType": "text/plain",
+      "sizeBytes": 4096,
+      "source": {
+       "url": "https://cdn.example.com/files/analysis-report.txt",
+       "name": "analysis-report.txt",
+       "mediaType": "text/plain"
+      }
+     }
+    ]
+   },
+   {
+    "key": "agent:msg_a2",
+    "kind": "agent",
+    "messageId": "msg_a2",
+    "text": "Here is the video summary. Note: audio track is unavailable.",
+    "media": [
+     {
+      "type": "video",
+      "name": "Project summary video",
+      "mediaType": "video/mp4",
+      "sizeBytes": 15728640,
+      "source": {
+       "url": "https://cdn.example.com/videos/summary-001.mp4",
+       "name": "Project summary video",
+       "mediaType": "video/mp4"
+      }
+     }
+    ]
+   },
+   {
+    "key": "error:msg_a2#3",
+    "kind": "error",
+    "text": "Audio track could not be generated — TTS quota exceeded",
+    "code": "AUDIO_UNAVAILABLE"
+   },
+   {
+    "key": "stop:undefined",
+    "kind": "note",
+    "text": "The agent ran into an error and stopped. Send a message to try again."
+   }
+  ],
+  "status": "terminated"
+ }
+}

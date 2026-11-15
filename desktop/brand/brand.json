@@ -1,0 +1,47 @@
+{
+  "productName": "AgentSky",
+  "displayName": "AgentSky for Mac",
+  "devProductName": "AgentSky Dev",
+  "localProductName": "AgentSky Local",
+  "qaProductName": "AgentSky QA",
+  "copyright": "Copyright © 2026 SkillBoss AI",
+  "bundleId": "dev.agentsky.desktop",
+  "localBundleId": "dev.agentsky.desktop.local",
+  "helperBundleId": "dev.agentsky.desktop.helper",
+  "helperName": "AgentSky Helper",
+  "identifierPrefix": "dev.agentsky",
+  "urlScheme": "agentsky",
+  "appHost": "agentsky",
+  "fileActivityId": "dev.agentsky.file-activity",
+  "keychain": {
+    "wechat": "dev.agentsky.wechat",
+    "wechatUnsigned": "dev.agentsky.wechat.unsigned"
+  },
+  "chrome": {
+    "nativeHost": "dev.agentsky.chrome",
+    "extensionName": "AgentSky",
+    "extensionDescription": "Share a Chrome tab with AgentSky agents. Optional Computer History records allowed normal tabs only after you opt in.",
+    "extensionKey": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAnXN6otyglaemz2wA+HrIQOX7Ywgp4yza3+vOH4toxPvcjJvS3bs0Oov6HOqozdLDKi3lWT2+gpRa25sXvyMdItXAleqYZ3oVt7R+WAZgk/y/LKRQFnfB2P54715BcFalT1LJBl/3WiIGYiBeF++akEvWS+RFbR67iAkgyyA/8vSzGun5H1++uxSZPBj1jKmtOIT5vwZsVAdxhXZR2DvsPxOcsJ/ZPOlAZOePJfR7cgTz06xcwuvXh+Mecw7PFmqZ5L5Xau5wKBqEI+w2y4EP0UaBWR5QoTOupk+JZ2Dn/GSW3jAFY0aF/2Bp1K2Darzlk3fbYJntzwm/vdyTbxXwXwIDAQAB",
+    "extensionId": "ajkhneijmekofhealnjdklijilmegled",
+    "storeExtensionId": "epkjcadcagongjijiijloekjaakegmnh"
+  },
+  "updateFeed": "https://agentsky.dev/downloads/mac/",
+  "endpoints": {
+    "api": "https://api.agentsky.dev/v1",
+    "console": "https://platform.agentsky.dev",
+    "app": "https://agentsky.dev",
+    "gateway": "https://gateway.agentsky.dev",
+    "overrideHosts": []
+  },
+  "macUsageDescriptions": {
+    "NSAppleEventsUsageDescription": "AgentSky reads Mail and Notes only when you allow each app, and asks before creating a draft or note.",
+    "NSCalendarsUsageDescription": "AgentSky reads your calendar when you allow it and asks before creating events.",
+    "NSCalendarsFullAccessUsageDescription": "AgentSky reads your calendar when you allow it and asks before creating events.",
+    "NSRemindersUsageDescription": "AgentSky reads reminders when you allow it and asks before creating one.",
+    "NSRemindersFullAccessUsageDescription": "AgentSky reads reminders when you allow it and asks before creating one.",
+    "NSContactsUsageDescription": "AgentSky reads only the contacts an agent requests after you allow Contacts.",
+    "NSMicrophoneUsageDescription": "AgentSky uses the microphone for dictation, and to record your side of a call for its notes.",
+    "NSAudioCaptureUsageDescription": "AgentSky records what the other side of a call says, so its notes are written while you talk.",
+    "NSSpeechRecognitionUsageDescription": "AgentSky turns speech into text on this Mac, for dictation and for call notes."
+  }
+}

@@ -1,0 +1,162 @@
+{
+ "live": {
+  "items": [
+   {
+    "key": "user:user-local-opencode-0",
+    "kind": "user",
+    "text": "FIXTURE CAPTURE SESSION — no external operations, do not open PRs or modify any repositories.\n\nComplete these steps in order, each as its own separate tool call:\n1. Run the shell command: echo 'fixture-opencode' && date +%s\n2. Use your file READ tool (not the shell) to read the path /nonexistent/fixture-missing-opencode.txt — the tool call FAILS because the file does not exist. That failure is EXPECTED and part of the test; observe the error and continue to step 3.\n3. Create a file named trace-opencode.txt in your working directory containing exactly this one line: opencode fixture\n4. Read trace-opencode.txt back and quote its content.\n5. Finish with the single line: FIXTURE COMPLETE",
+    "media": []
+   },
+   {
+    "key": "tool:toolu_bdrk_01EUANhSSZBFL1gWWQUCtmER",
+    "kind": "tool",
+    "callId": "toolu_bdrk_01EUANhSSZBFL1gWWQUCtmER",
+    "name": "bash",
+    "args": {
+     "command": "echo 'fixture-opencode' && date +%s"
+    },
+    "outcome": "ok",
+    "result": {
+     "text": "fixture-opencode\n1788524108\n"
+    }
+   },
+   {
+    "key": "tool:toolu_bdrk_01UkDqSbp3QZ1sFJ8mAbt6zW",
+    "kind": "tool",
+    "callId": "toolu_bdrk_01UkDqSbp3QZ1sFJ8mAbt6zW",
+    "name": "read",
+    "args": {
+     "filePath": "/nonexistent/fixture-missing-opencode.txt"
+    },
+    "outcome": "error",
+    "failure": "Error: File not found: /nonexistent/fixture-missing-opencode.txt",
+    "result": {
+     "text": "File not found: /nonexistent/fixture-missing-opencode.txt"
+    }
+   },
+   {
+    "key": "agent:cda55005d79541a9a1ffaaf4797b2585",
+    "kind": "agent",
+    "messageId": "cda55005d79541a9a1ffaaf4797b2585",
+    "text": "Step 2 completed as expected — the read attempt failed with \"File not found\" since the path does not exist. Continuing to step 3.",
+    "media": []
+   },
+   {
+    "key": "tool:toolu_bdrk_01QJ9EVrs5j7AB7XWWo7SaUo",
+    "kind": "tool",
+    "callId": "toolu_bdrk_01QJ9EVrs5j7AB7XWWo7SaUo",
+    "name": "write",
+    "args": {
+     "filePath": "/data/workspace/capture/runs/opencode/workspace/trace-opencode.txt",
+     "content": "opencode fixture\n"
+    },
+    "outcome": "ok",
+    "result": {
+     "text": "Wrote file successfully."
+    }
+   },
+   {
+    "key": "tool:toolu_bdrk_01U2Eq7bYPSoB2GqnFyaTQ5W",
+    "kind": "tool",
+    "callId": "toolu_bdrk_01U2Eq7bYPSoB2GqnFyaTQ5W",
+    "name": "read",
+    "args": {
+     "filePath": "/data/workspace/capture/runs/opencode/workspace/trace-opencode.txt"
+    },
+    "outcome": "ok",
+    "result": {
+     "text": "<path>/data/workspace/capture/runs/opencode/workspace/trace-opencode.txt</path>\n<type>file</type>\n<content>\n1: opencode fixture\n\n(End of file - total 1 lines)\n</content>"
+    }
+   },
+   {
+    "key": "agent:8ec7c587dab546c1adcef20bd252bcf4",
+    "kind": "agent",
+    "messageId": "8ec7c587dab546c1adcef20bd252bcf4",
+    "text": "Content of trace-opencode.txt: \"opencode fixture\"\n\nFIXTURE COMPLETE",
+    "media": []
+   }
+  ],
+  "status": "idle",
+  "activity": "",
+  "runs": []
+ },
+ "history": {
+  "items": [
+   {
+    "key": "user:user-local-opencode-0",
+    "kind": "user",
+    "text": "FIXTURE CAPTURE SESSION — no external operations, do not open PRs or modify any repositories.\n\nComplete these steps in order, each as its own separate tool call:\n1. Run the shell command: echo 'fixture-opencode' && date +%s\n2. Use your file READ tool (not the shell) to read the path /nonexistent/fixture-missing-opencode.txt — the tool call FAILS because the file does not exist. That failure is EXPECTED and part of the test; observe the error and continue to step 3.\n3. Create a file named trace-opencode.txt in your working directory containing exactly this one line: opencode fixture\n4. Read trace-opencode.txt back and quote its content.\n5. Finish with the single line: FIXTURE COMPLETE",
+    "media": []
+   },
+   {
+    "key": "tool:toolu_bdrk_01EUANhSSZBFL1gWWQUCtmER",
+    "kind": "tool",
+    "callId": "toolu_bdrk_01EUANhSSZBFL1gWWQUCtmER",
+    "name": "bash",
+    "args": {
+     "command": "echo 'fixture-opencode' && date +%s"
+    },
+    "outcome": "ok",
+    "result": {
+     "text": "fixture-opencode\n1788524108\n"
+    }
+   },
+   {
+    "key": "tool:toolu_bdrk_01UkDqSbp3QZ1sFJ8mAbt6zW",
+    "kind": "tool",
+    "callId": "toolu_bdrk_01UkDqSbp3QZ1sFJ8mAbt6zW",
+    "name": "read",
+    "args": {
+     "filePath": "/nonexistent/fixture-missing-opencode.txt"
+    },
+    "outcome": "error",
+    "failure": "Error: File not found: /nonexistent/fixture-missing-opencode.txt",
+    "result": {
+     "text": "File not found: /nonexistent/fixture-missing-opencode.txt"
+    }
+   },
+   {
+    "key": "agent:cda55005d79541a9a1ffaaf4797b2585",
+    "kind": "agent",
+    "messageId": "cda55005d79541a9a1ffaaf4797b2585",
+    "text": "Step 2 completed as expected — the read attempt failed with \"File not found\" since the path does not exist. Continuing to step 3.",
+    "media": []
+   },
+   {
+    "key": "tool:toolu_bdrk_01QJ9EVrs5j7AB7XWWo7SaUo",
+    "kind": "tool",
+    "callId": "toolu_bdrk_01QJ9EVrs5j7AB7XWWo7SaUo",
+    "name": "write",
+    "args": {
+     "filePath": "/data/workspace/capture/runs/opencode/workspace/trace-opencode.txt",
+     "content": "opencode fixture\n"
+    },
+    "outcome": "ok",
+    "result": {
+     "text": "Wrote file successfully."
+    }
+   },
+   {
+    "key": "tool:toolu_bdrk_01U2Eq7bYPSoB2GqnFyaTQ5W",
+    "kind": "tool",
+    "callId": "toolu_bdrk_01U2Eq7bYPSoB2GqnFyaTQ5W",
+    "name": "read",
+    "args": {
+     "filePath": "/data/workspace/capture/runs/opencode/workspace/trace-opencode.txt"
+    },
+    "outcome": "ok",
+    "result": {
+     "text": "<path>/data/workspace/capture/runs/opencode/workspace/trace-opencode.txt</path>\n<type>file</type>\n<content>\n1: opencode fixture\n\n(End of file - total 1 lines)\n</content>"
+    }
+   },
+   {
+    "key": "agent:8ec7c587dab546c1adcef20bd252bcf4",
+    "kind": "agent",
+    "messageId": "8ec7c587dab546c1adcef20bd252bcf4",
+    "text": "Content of trace-opencode.txt: \"opencode fixture\"\n\nFIXTURE COMPLETE",
+    "media": []
+   }
+  ],
+  "status": "idle"
+ }
+}

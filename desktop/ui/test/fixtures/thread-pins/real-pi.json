@@ -1,0 +1,172 @@
+{
+ "live": {
+  "items": [
+   {
+    "key": "user:user-local-pi-0",
+    "kind": "user",
+    "text": "FIXTURE CAPTURE SESSION — no external operations, do not open PRs or modify any repositories.\n\nComplete these steps in order, each as its own separate tool call:\n1. Run the shell command: echo 'fixture-pi' && date +%s\n2. Use your file READ tool (not the shell) to read the path /nonexistent/fixture-missing-pi.txt — the tool call FAILS because the file does not exist. That failure is EXPECTED and part of the test; observe the error and continue to step 3.\n3. Create a file named trace-pi.txt in your working directory containing exactly this one line: pi fixture\n4. Read trace-pi.txt back and quote its content.\n5. Finish with the single line: FIXTURE COMPLETE",
+    "media": []
+   },
+   {
+    "key": "reasoning:undefined",
+    "kind": "reasoning",
+    "text": "I should execute these steps in order, one tool call per step, since they're explicitly sequential and step 4 depends on step 3."
+   },
+   {
+    "key": "tool:toolu_01JG2j4v89XieymwFo6CEiro",
+    "kind": "tool",
+    "callId": "toolu_01JG2j4v89XieymwFo6CEiro",
+    "name": "bash",
+    "args": {
+     "command": "echo 'fixture-pi' && date +%s"
+    },
+    "outcome": "ok",
+    "result": {
+     "text": "fixture-pi\n1788524191\n"
+    }
+   },
+   {
+    "key": "tool:toolu_01BTpQZZD6p7K96t2VGoPgRH",
+    "kind": "tool",
+    "callId": "toolu_01BTpQZZD6p7K96t2VGoPgRH",
+    "name": "read",
+    "args": {
+     "path": "/nonexistent/fixture-missing-pi.txt"
+    },
+    "outcome": "error",
+    "failure": "Error: ENOENT: no such file or directory, access '/nonexistent/fixture-missing-pi.txt'",
+    "result": {
+     "text": "ENOENT: no such file or directory, access '/nonexistent/fixture-missing-pi.txt'"
+    }
+   },
+   {
+    "key": "tool:toolu_017h3st3nh58QosC28nXA85w",
+    "kind": "tool",
+    "callId": "toolu_017h3st3nh58QosC28nXA85w",
+    "name": "write",
+    "args": {
+     "path": "trace-pi.txt",
+     "content": "pi fixture\n"
+    },
+    "outcome": "ok",
+    "result": {
+     "text": "Successfully wrote 11 bytes to trace-pi.txt"
+    }
+   },
+   {
+    "key": "agent:4d5b3947dfac45df8c626d851ba86c21",
+    "kind": "agent",
+    "messageId": "4d5b3947dfac45df8c626d851ba86c21",
+    "text": "As expected, the read failed with ENOENT since the file does not exist. Continuing to step 3.",
+    "media": []
+   },
+   {
+    "key": "tool:toolu_01RxZxeMRTD4kPsXm7mYbETL",
+    "kind": "tool",
+    "callId": "toolu_01RxZxeMRTD4kPsXm7mYbETL",
+    "name": "read",
+    "args": {
+     "path": "trace-pi.txt"
+    },
+    "outcome": "ok",
+    "result": {
+     "text": "pi fixture\n"
+    }
+   },
+   {
+    "key": "agent:36e0cc0d859846f488e8bcc50e61f86e",
+    "kind": "agent",
+    "messageId": "36e0cc0d859846f488e8bcc50e61f86e",
+    "text": "Content of trace-pi.txt: \"pi fixture\"\n\nFIXTURE COMPLETE",
+    "media": []
+   }
+  ],
+  "status": "idle",
+  "activity": "",
+  "runs": []
+ },
+ "history": {
+  "items": [
+   {
+    "key": "user:user-local-pi-0",
+    "kind": "user",
+    "text": "FIXTURE CAPTURE SESSION — no external operations, do not open PRs or modify any repositories.\n\nComplete these steps in order, each as its own separate tool call:\n1. Run the shell command: echo 'fixture-pi' && date +%s\n2. Use your file READ tool (not the shell) to read the path /nonexistent/fixture-missing-pi.txt — the tool call FAILS because the file does not exist. That failure is EXPECTED and part of the test; observe the error and continue to step 3.\n3. Create a file named trace-pi.txt in your working directory containing exactly this one line: pi fixture\n4. Read trace-pi.txt back and quote its content.\n5. Finish with the single line: FIXTURE COMPLETE",
+    "media": []
+   },
+   {
+    "key": "reasoning:undefined",
+    "kind": "reasoning",
+    "text": "I should execute these steps in order, one tool call per step, since they're explicitly sequential and step 4 depends on step 3."
+   },
+   {
+    "key": "tool:toolu_01JG2j4v89XieymwFo6CEiro",
+    "kind": "tool",
+    "callId": "toolu_01JG2j4v89XieymwFo6CEiro",
+    "name": "bash",
+    "args": {
+     "command": "echo 'fixture-pi' && date +%s"
+    },
+    "outcome": "ok",
+    "result": {
+     "text": "fixture-pi\n1788524191\n"
+    }
+   },
+   {
+    "key": "tool:toolu_01BTpQZZD6p7K96t2VGoPgRH",
+    "kind": "tool",
+    "callId": "toolu_01BTpQZZD6p7K96t2VGoPgRH",
+    "name": "read",
+    "args": {
+     "path": "/nonexistent/fixture-missing-pi.txt"
+    },
+    "outcome": "error",
+    "failure": "Error: ENOENT: no such file or directory, access '/nonexistent/fixture-missing-pi.txt'",
+    "result": {
+     "text": "ENOENT: no such file or directory, access '/nonexistent/fixture-missing-pi.txt'"
+    }
+   },
+   {
+    "key": "tool:toolu_017h3st3nh58QosC28nXA85w",
+    "kind": "tool",
+    "callId": "toolu_017h3st3nh58QosC28nXA85w",
+    "name": "write",
+    "args": {
+     "path": "trace-pi.txt",
+     "content": "pi fixture\n"
+    },
+    "outcome": "ok",
+    "result": {
+     "text": "Successfully wrote 11 bytes to trace-pi.txt"
+    }
+   },
+   {
+    "key": "agent:4d5b3947dfac45df8c626d851ba86c21",
+    "kind": "agent",
+    "messageId": "4d5b3947dfac45df8c626d851ba86c21",
+    "text": "As expected, the read failed with ENOENT since the file does not exist. Continuing to step 3.",
+    "media": []
+   },
+   {
+    "key": "tool:toolu_01RxZxeMRTD4kPsXm7mYbETL",
+    "kind": "tool",
+    "callId": "toolu_01RxZxeMRTD4kPsXm7mYbETL",
+    "name": "read",
+    "args": {
+     "path": "trace-pi.txt"
+    },
+    "outcome": "ok",
+    "result": {
+     "text": "pi fixture\n"
+    }
+   },
+   {
+    "key": "agent:36e0cc0d859846f488e8bcc50e61f86e",
+    "kind": "agent",
+    "messageId": "36e0cc0d859846f488e8bcc50e61f86e",
+    "text": "Content of trace-pi.txt: \"pi fixture\"\n\nFIXTURE COMPLETE",
+    "media": []
+   }
+  ],
+  "status": "idle"
+ }
+}

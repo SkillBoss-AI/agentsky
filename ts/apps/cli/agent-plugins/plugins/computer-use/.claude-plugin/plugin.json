@@ -1,0 +1,8 @@
+{
+  "name": "computer-use",
+  "version": "1.0.0",
+  "description": "Let AI agents use the apps on your Mac in the background, without taking your pointer. Uses your account’s Mac permissions; Esc stops them.",
+  "author": {
+    "name": "AgentSky"
+  }
+}

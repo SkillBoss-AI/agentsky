@@ -1,0 +1,9 @@
+{"timestamp":"2026-11-07T09:00:45.000Z","type":"session_meta","payload":{"id":"019a5c10-0003-7000-8000-000000000003","timestamp":"2026-11-07T09:00:44.000Z","cwd":"/Users/dev/acme-web","originator":"codex_cli_rs","cli_version":"0.61.0","instructions":null,"git":{"commit_hash":"4f1c2a9","branch":"main","repository_url":"git@github.com:acme/acme-web.git"}}}
+{"timestamp":"2026-11-07T09:00:46.000Z","type":"response_item","payload":{"type":"message","role":"user","content":[{"type":"input_text","text":"<environment_context>\n  <cwd>/Users/dev/acme-web</cwd>\n  <approval_policy>on-request</approval_policy>\n</environment_context>"}]}}
+{"timestamp":"2026-11-07T09:00:47.000Z","type":"turn_context","payload":{"cwd":"/Users/dev/acme-web","approval_policy":"on-request","sandbox_policy":{"mode":"workspace-write"},"model":"gpt-5.5","effort":"medium","summary":"auto"}}
+{"timestamp":"2026-11-07T09:00:48.000Z","type":"event_msg","payload":{"type":"task_started"}}
+{"timestamp":"2026-11-07T09:00:49.000Z","type":"response_item","payload":{"type":"message","role":"user","content":[{"type":"input_text","text":"Run the full e2e suite"}]}}
+{"timestamp":"2026-11-07T09:00:50.000Z","type":"event_msg","payload":{"type":"user_message","message":"Run the full e2e suite","images":[]}}
+{"timestamp":"2026-11-07T09:00:51.000Z","type":"response_item","payload":{"type":"function_call","name":"shell","arguments":"{\"command\":[\"bash\",\"-lc\",\"npm run e2e\"],\"workdir\":\"/Users/dev/acme-web\"}","call_id":"call_e2e"}}
+{"timestamp":"2026-11-07T09:00:52.000Z","type":"response_item","payload":{"type":"function_call_output","call_id":"call_e2e","output":"{\"output\":\"Running 412 tests using 4 workers\",\"metadata\":{\"exit_code\":0,\"duration_seconds\":0.4}}"}}
+{"timestamp":"2026-11-07T09:00:53.000Z","type":"event_msg","payload":{"type":"turn_aborted","reason":"interrupted"}}

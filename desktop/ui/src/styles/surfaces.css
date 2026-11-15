@@ -1,0 +1,288 @@
+/* The diff reader of the Changes tab */
+
+.diff {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+
+.diff .file-head {
+  flex: none;
+}
+
+.diff-file {
+  flex: 1;
+  min-width: 0;
+}
+
+.diff-views {
+  flex: none;
+  align-self: flex-start;
+  margin: var(--space-2) var(--space-3);
+}
+
+.diff-body {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+}
+
+.diff-hunk {
+  border-bottom: 1px solid var(--line);
+}
+
+.diff-hunk-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+  padding: var(--space-1) var(--space-4);
+  border: 0;
+  background: var(--surface);
+  color: var(--muted-ink);
+  font-size: var(--text-meta);
+  text-align: left;
+}
+
+.diff-hunk-head[aria-expanded="true"] .icon {
+  transform: rotate(90deg);
+}
+
+.diff .file-head strong {
+  direction: ltr;
+}
+
+.diff-views button {
+  white-space: nowrap;
+}
+
+.diff-hunk-head .counts {
+  margin-left: auto;
+}
+
+.diff-lines {
+  max-height: 360px;
+  margin: 0;
+  padding: var(--space-1) 0;
+  overflow: auto;
+  font: var(--text-meta) / 1.55 var(--font-code);
+  user-select: text;
+  cursor: text;
+}
+
+/* The code starts clear of the gutter bar, on the hunk header's edge, never against the panel's. */
+.diff-line {
+  display: flex;
+  min-width: max-content;
+  padding-right: var(--space-4);
+  padding-left: var(--space-4);
+  border-left: 2px solid transparent;
+  white-space: pre;
+}
+
+/* A changed line is marked in its gutter and washed faintly, so the code stays the loudest thing: the added in
+   green, the removed in red, both in the ink. */
+.diff-line.is-add {
+  border-left-color: var(--success);
+  background: color-mix(in srgb, var(--success) 6%, transparent);
+}
+
+.diff-line.is-del {
+  border-left-color: var(--danger);
+  background: color-mix(in srgb, var(--danger) 5%, transparent);
+}
+
+.diff-line.is-ctx {
+  color: var(--muted-ink);
+}
+
+.diff-line.is-note {
+  padding-left: var(--space-4);
+  color: var(--placeholder);
+  font-family: var(--font-ui);
+}
+
+.diff-line.is-absent {
+  background: var(--surface);
+}
+
+.diff-mark {
+  flex: none;
+  width: 14px;
+  font-weight: 500;
+  user-select: none;
+}
+
+.diff-line.is-add .diff-mark {
+  color: var(--success);
+}
+
+.diff-gutter {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border: 0;
+  background: none;
+  user-select: none;
+}
+
+.diff-comment {
+  border-radius: var(--radius-tiny);
+  color: transparent;
+  font: 600 var(--text-meta) / var(--text-meta--line-height) var(--font-ui);
+  cursor: default;
+}
+
+.diff-line:hover .diff-comment,
+.diff-comment:focus-visible {
+  background: var(--action);
+  color: var(--primary-ink);
+}
+
+.diff-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+
+.diff-side + .diff-side {
+  border-left: 1px solid var(--line);
+}
+
+.diff-comment-box,
+.diff-review {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-4);
+  border-top: 1px solid var(--line);
+  background: var(--panel);
+}
+
+.diff-comment-box code {
+  overflow: hidden;
+  font: var(--text-meta) var(--font-code);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.diff-comment-box textarea {
+  width: 100%;
+  padding: var(--space-1) var(--space-2);
+  border: 1px solid var(--line-hover);
+  border-radius: var(--radius-control);
+  background: var(--canvas, transparent);
+  color: var(--ink);
+  font: inherit;
+  resize: none;
+}
+
+.diff-review ul {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  max-height: 120px;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.diff-review li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.diff-review li.is-stale {
+  opacity: 0.55;
+}
+
+.diff-review-text {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.diff-comment-box .sheet-buttons,
+.diff-review .sheet-buttons {
+  align-items: center;
+  margin-top: 0;
+}
+
+/* Comments on a page of the Browser tab */
+
+.page-comments {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border-bottom: 1px solid var(--line);
+  background: var(--panel);
+}
+
+.page-comments ol {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  max-height: 96px;
+  margin: 0;
+  padding: 0 0 0 20px;
+  overflow-y: auto;
+}
+
+.page-comments li {
+  padding-left: var(--space-micro);
+}
+
+.page-comments li > * {
+  vertical-align: middle;
+}
+
+.page-comment-target {
+  display: inline-block;
+  max-width: 180px;
+  margin-right: var(--space-2);
+  padding: 1px var(--space-2);
+  overflow: hidden;
+  border-radius: var(--radius-control);
+  background: var(--brand-sky);
+  font-size: var(--text-meta);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.page-comment-text {
+  margin-right: var(--space-2);
+}
+
+.page-comment-form {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.page-comment-form .browser-address {
+  flex: 1;
+  min-width: 0;
+}
+
+.page-comment-form .page-comment-target {
+  flex: none;
+  margin-right: 0;
+}
+
+/* A maker's own listing */
+
+.listing-checks {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin: 0;
+  padding-left: 20px;
+}

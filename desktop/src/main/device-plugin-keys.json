@@ -1,0 +1,6 @@
+{
+  "comment": "Ed25519 public keys (PEM, by key id) whose signatures make a downloaded device plugin trusted. A bundled plugin is sealed by the app's own code signature instead. Empty until the release owner pins the signing key, so downloads fail closed.",
+  "keys": {
+    "release-1": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAzkzgaoCloZfY7F0hqqHJvRM5KZP2+YF9o88CYtn/EHM=\n-----END PUBLIC KEY-----"
+  }
+}

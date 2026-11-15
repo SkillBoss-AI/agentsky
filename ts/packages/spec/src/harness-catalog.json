@@ -1,0 +1,14 @@
+{
+  "source": "agentsky",
+  "contract": 1,
+  "harnesses": [
+    {"agent_type": "pi", "id": "pi", "name": "pi", "description": "Minimal, fast coding agent with live steering. Works with any model.", "adapter": "py/agent/pi"},
+    {"agent_type": "hermes", "id": "hermes", "name": "Hermes", "description": "Nous Research's general-purpose agent. Works with any model. Start here if unsure.", "adapter": "py/agent/hermes"},
+    {"agent_type": "openclaw", "id": "openclaw", "name": "OpenClaw", "description": "Always-on, autonomous agent for long-running goals.", "adapter": "py/agent/openclaw"},
+    {"agent_type": "opencode", "id": "opencode", "name": "opencode", "description": "The open-source coding agent with live steering. Works with any model.", "adapter": "py/agent/opencode"},
+    {"agent_type": "claude_code", "id": "claude-code", "name": "Claude Code", "description": "Great for coding and file work. Uses Claude models.", "adapter": "py/agent/claude_code"},
+    {"agent_type": "codex", "id": "codex", "name": "Codex", "description": "OpenAI's coding agent. Works with GPT, Claude, DeepSeek, Kimi, GLM and Grok.", "adapter": "py/agent/codex"},
+    {"agent_type": "dsh", "id": "dsh", "name": "DeepSeek Harness", "description": "DeepSeek's first-party coding agent. Uses DeepSeek models.", "adapter": "py/agent/dsh"},
+    {"agent_type": "kimi_code", "id": "kimi-code", "name": "Kimi Code", "description": "Moonshot's first-party coding agent. Works with any model.", "adapter": "py/agent/kimi_code"}
+  ]
+}

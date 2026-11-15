@@ -1,0 +1,43 @@
+{
+  "name": "@agentsky/sdk",
+  "version": "0.1.0",
+  "description": "Typed TypeScript client for every operation of the AgentSky /v1 API.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./openapi.json": "./openapi.json"
+  },
+  "files": [
+    "dist",
+    "openapi.json",
+    "LICENSE",
+    "README.md",
+    "examples",
+    "NOTICE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "generate": "node scripts/generate.mjs",
+    "build": "tsup src/index.ts --format esm --target node20 --clean && tsc -p tsconfig.build.json",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "openapi-fetch": "0.17.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20",
+    "openapi-typescript": "7.13.0",
+    "tsup": "^8.5.0",
+    "typescript": "^5",
+    "vitest": "^3.0.0"
+  }
+}

@@ -1,0 +1,1197 @@
+/* The web's uikit primitives (ts/packages/uikit-components), drawn with the
+   synced tokens. The Mac's secondary-action fill is owned here; field borders
+   and the web's own variants remain separate. parts.mjs renders them (Button, IconButton, Badge, Input, Textarea, Card, Dialog,
+   Tabs, Switch, Chip, Spinner, StatePanel, Notice, Table).
+   Screens reach for these instead of a bespoke button or field; the legacy
+   .field name is the same rule under an older name.
+   Geometry is the web's fine-pointer size: the Mac never has a coarse one. */
+
+/* Focus: buttons draw a 2px ring at offset 0, fields deepen their border and
+   add a soft 3px halo, as the web's Button and Input do. */
+:is(button, summary):focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 0;
+}
+
+:is(input, textarea, select):focus-visible {
+  outline: 3px solid color-mix(in oklab, var(--ring) 24%, transparent);
+  outline-offset: 0;
+}
+
+/* Button ──────────────────────────────────────────────────────────────── */
+
+/* The Mac's one button. Every clickable control that looks like a button is
+   `.ui-button` (parts.mjs Button / IconButton, or the class with its data
+   attributes on a plain <button>), so a feature never draws its own.
+     data-variant  default (primary: ink fill) · secondary (neutral fill)
+                   · outline (panel fill, hairline edge: a quiet action in a
+                   list row) · ghost (no fill until hovered) · link (text only)
+                   · destructive (the danger tone, for a delete or remove)
+     data-size     sm (32px) · default (36px) — text buttons, all capsules
+                   icon-sm (28px) · icon (36px) — icon-only, always round
+   A pressed or open toggle carries aria-pressed="true" or .is-on. */
+.ui-button {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: var(--gap-sm);
+  height: var(--h-control);
+  padding: 0 var(--pad-lg);
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--foreground);
+  font: var(--font-weight-medium) var(--text-cta) / var(--text-cta--line-height) var(--font-ui);
+  letter-spacing: var(--text-cta--letter-spacing);
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: default;
+  user-select: none;
+  transition: background-color var(--dur-snap) var(--ease-standard), color var(--dur-snap) var(--ease-standard), opacity var(--dur-snap) var(--ease-standard);
+}
+
+.ui-button svg {
+  width: var(--icon);
+  height: var(--icon);
+  flex: none;
+  pointer-events: none;
+}
+
+.ui-button:active:not(:disabled, [aria-haspopup]) {
+  transform: translateY(1px);
+}
+
+.ui-button:disabled {
+  pointer-events: none;
+}
+
+/* Sizes */
+.ui-button[data-size="sm"] {
+  height: var(--h-control-sm);
+  gap: var(--gap-xs);
+  padding: 0 var(--pad-md);
+}
+
+.ui-button[data-size="sm"] svg {
+  width: var(--icon-sm);
+  height: var(--icon-sm);
+}
+
+.ui-button:is([data-size="icon"], [data-size="icon-sm"]) {
+  width: var(--h-control);
+  height: var(--h-control);
+  padding: 0;
+  border-radius: var(--radius-pill);
+}
+
+.ui-button[data-size="icon-sm"] {
+  width: var(--h-control-xs);
+  height: var(--h-control-xs);
+}
+
+.ui-button[data-size="icon-sm"] svg {
+  width: var(--icon-sm);
+  height: var(--icon-sm);
+}
+
+/* Variants */
+.ui-button[data-variant="default"] {
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+
+.ui-button[data-variant="default"]:hover {
+  background: var(--ast-action-hover);
+}
+
+.ui-button[data-variant="secondary"] {
+  background: var(--secondary);
+  color: var(--secondary-foreground);
+}
+
+.ui-button[data-variant="secondary"]:hover {
+  background: var(--muted);
+}
+
+.ui-button[data-variant="outline"] {
+  border: 1px solid var(--input);
+  background: var(--card);
+  color: var(--foreground);
+}
+
+.ui-button[data-variant="outline"]:hover {
+  background: var(--accent);
+  color: var(--accent-foreground);
+}
+
+/* Ghost: icon-only buttons are muted until hovered, text ghosts keep the ink. */
+.ui-button[data-variant="ghost"]:is([data-size="icon"], [data-size="icon-sm"]) {
+  color: var(--ast-muted-ink);
+}
+
+.ui-button[data-variant="ghost"]:is(:hover, [aria-expanded="true"]) {
+  background: var(--muted);
+  color: var(--foreground);
+}
+
+.ui-button:is([data-variant="ghost"], [data-variant="secondary"]):is(.is-on, [aria-pressed="true"]) {
+  background: var(--muted);
+  color: var(--foreground);
+}
+
+.ui-button[data-variant="ghost"].is-done {
+  color: var(--success);
+}
+
+.ui-button[data-variant="destructive"] {
+  background: color-mix(in oklab, var(--destructive) 10%, transparent);
+  color: var(--destructive);
+}
+
+.ui-button[data-variant="destructive"]:hover {
+  background: color-mix(in oklab, var(--destructive) 20%, transparent);
+}
+
+.ui-button[data-variant="destructive"]:focus-visible {
+  outline-color: var(--destructive);
+}
+
+.ui-button[data-variant="link"] {
+  color: var(--primary);
+  text-underline-offset: 4px;
+}
+
+.ui-button[data-variant="link"]:hover {
+  text-decoration: underline;
+}
+
+@media (prefers-color-scheme: dark) {
+  .ui-button[data-variant="ghost"]:hover {
+    background: color-mix(in oklab, var(--muted) 50%, transparent);
+  }
+
+  .ui-button[data-variant="destructive"] {
+    background: color-mix(in oklab, var(--destructive) 20%, transparent);
+  }
+
+  .ui-button[data-variant="destructive"]:hover {
+    background: color-mix(in oklab, var(--destructive) 30%, transparent);
+  }
+}
+
+/* Chip ────────────────────────────────────────────────────────────────── */
+
+/* The one static label: a status, a count, a tag, a price note. A 20px pill
+   in meta type; colour only when it means something (design-system.md):
+     data-tone  neutral (default) · brand · warning · danger · success · strong
+   A chip a person can press is a .ui-chip (Selection Chip), not this. */
+.chip {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: var(--gap-xs);
+  width: fit-content;
+  max-width: 100%;
+  height: 20px;
+  padding: 0 var(--pad-sm);
+  overflow: hidden;
+  border-radius: var(--radius-pill);
+  background: var(--secondary);
+  color: var(--muted-foreground);
+  font: var(--font-weight-medium) var(--text-meta) / var(--text-meta--line-height) var(--font-ui);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  vertical-align: middle;
+}
+
+.chip svg {
+  width: var(--icon-xs);
+  height: var(--icon-xs);
+}
+
+/* A removable chip (a compared agent, a pasted credential) ends in a small round ×. */
+.chip:has(> button) {
+  padding-right: var(--space-micro);
+}
+
+.chip > button {
+  display: grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: inherit;
+  cursor: default;
+}
+
+.chip > button:hover {
+  background: var(--muted);
+  color: var(--foreground);
+}
+
+.chip[data-tone="brand"] {
+  background: color-mix(in oklab, var(--ast-brand) 12%, transparent);
+  color: var(--ast-brand-deep);
+}
+
+.chip[data-tone="warning"] {
+  background: color-mix(in oklab, var(--ast-warning) 14%, transparent);
+  color: var(--ast-warning);
+}
+
+.chip[data-tone="danger"] {
+  background: color-mix(in oklab, var(--destructive) 10%, transparent);
+  color: var(--destructive);
+}
+
+.chip[data-tone="success"] {
+  background: color-mix(in oklab, var(--ast-positive) 12%, transparent);
+  color: var(--ast-positive);
+}
+
+.chip[data-tone="strong"] {
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+
+/* NumberBadge: a count that changes (parts.mjs), the web's outline badge —
+   a 20px pill, at least as wide as it is tall, semibold tabular figures. */
+.number-badge {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 var(--pad-sm);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  color: var(--foreground);
+  font: var(--font-weight-semibold) var(--text-meta) / 1 var(--font-ui);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* DiffCount: lines added and removed, "+12 −3" (parts.mjs). */
+.counts {
+  display: inline-flex;
+  flex: none;
+  gap: var(--space-2);
+  font-size: var(--text-meta);
+  font-variant-numeric: tabular-nums;
+}
+
+.counts .is-added {
+  color: var(--success);
+}
+
+.counts .is-removed {
+  color: var(--danger);
+}
+
+/* Fields ──────────────────────────────────────────────────────────────── */
+
+.ui-input,
+.ui-textarea,
+.field > :is(input, textarea) {
+  width: 100%;
+  min-width: 0;
+  padding: var(--space-1) var(--space-3);
+  border: 1px solid var(--input);
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--foreground);
+  font-size: var(--text-ui);
+  line-height: var(--text-ui--line-height);
+  user-select: text;
+  cursor: text;
+  transition: border-color var(--dur-snap) var(--ease-standard);
+}
+
+.ui-input {
+  height: var(--h-control);
+}
+
+.ui-input[data-size="sm"] {
+  height: var(--h-control-sm);
+}
+
+.ui-input[data-size="xs"] {
+  height: var(--h-control-xs);
+}
+
+.ui-textarea,
+.field > textarea {
+  min-height: 64px;
+  padding: var(--space-2) var(--space-3);
+  resize: none;
+}
+
+.ui-input::placeholder,
+.ui-textarea::placeholder,
+.field > :is(input, textarea)::placeholder {
+  color: var(--ast-placeholder);
+}
+
+.ui-input:focus-visible,
+.ui-textarea:focus-visible,
+.field > :is(input, textarea):focus-visible {
+  border-color: var(--ring);
+}
+
+.ui-input:disabled,
+.ui-textarea:disabled {
+  cursor: not-allowed;
+}
+
+.ui-input[aria-invalid="true"],
+.ui-textarea[aria-invalid="true"] {
+  border-color: var(--destructive);
+}
+
+@media (prefers-color-scheme: dark) {
+  .ui-input,
+  .ui-textarea,
+  .field > :is(input, textarea) {
+    background: color-mix(in oklab, var(--input) 30%, transparent);
+  }
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-xs);
+}
+
+.field > span,
+.ui-label {
+  color: var(--ast-ink);
+  font-size: var(--text-ui);
+  line-height: var(--text-ui--line-height);
+  font-weight: var(--font-weight-medium);
+}
+
+/* Card ────────────────────────────────────────────────────────────────── */
+
+.ui-card {
+  border: 1px solid var(--ast-line);
+  border-radius: var(--radius-card);
+  background: var(--ast-panel);
+}
+
+.ui-card[data-tone="subtle"] {
+  border-color: color-mix(in oklab, var(--ast-line) 70%, transparent);
+  background: var(--ast-canvas);
+  box-shadow: none;
+}
+
+.ui-card[data-tone="quiet"] {
+  border-color: color-mix(in oklab, var(--ast-line) 50%, transparent);
+  box-shadow: none;
+}
+
+.ui-card[data-tone="accent"] {
+  border-color: color-mix(in oklab, var(--ast-brand) 25%, transparent);
+  background: color-mix(in oklab, var(--ast-brand) 4%, transparent);
+  box-shadow: none;
+}
+
+.ui-panel {
+  border: 1px solid var(--ast-line);
+  border-radius: var(--radius-card);
+  background: var(--ast-panel);
+}
+
+/* Dialog ──────────────────────────────────────────────────────────────── */
+
+.ui-scrim,
+.scrim {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal);
+  display: grid;
+  place-items: center;
+  padding: var(--space-4);
+  background: color-mix(in oklab, var(--background) 60%, transparent);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+}
+
+@media (prefers-color-scheme: dark) {
+  .ui-scrim,
+  .scrim {
+    background: color-mix(in oklab, var(--background) 64%, transparent);
+  }
+}
+
+.ui-dialog {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  width: 100%;
+  max-width: 420px;
+  max-height: calc(100% - 2rem);
+  overflow: hidden;
+  border-radius: var(--radius-card);
+  background: var(--ast-panel);
+  color: var(--ast-ink);
+  box-shadow: var(--shadow-overlay);
+  outline: none;
+}
+
+.ui-dialog[data-size="wide"] {
+  max-width: 600px;
+}
+
+.ui-dialog-header {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-xs);
+  padding: var(--pad-xl) var(--space-8) 0 var(--pad-xl);
+}
+
+.ui-dialog-title {
+  margin: 0;
+  font-size: var(--text-title);
+  line-height: var(--text-title--line-height);
+  letter-spacing: var(--text-title--letter-spacing);
+  font-weight: var(--font-weight-medium);
+}
+
+.ui-dialog-description {
+  margin: 0;
+  color: var(--ast-muted-ink);
+  font-size: var(--text-ui);
+  line-height: var(--text-ui--line-height);
+}
+
+.ui-dialog-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-md);
+  min-height: 0;
+  padding: var(--pad-md) var(--pad-xl) 0;
+  overflow-y: auto;
+}
+
+/* Without a footer the body's own last row (a form's .sheet-buttons) ends the panel. */
+.ui-dialog-body:last-child {
+  padding-bottom: var(--pad-xl);
+}
+
+.ui-dialog-footer,
+.sheet-buttons {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--gap-sm);
+}
+
+.ui-dialog-footer {
+  padding: var(--pad-xl);
+}
+
+.ui-dialog-close {
+  position: absolute;
+  top: var(--space-4);
+  right: var(--space-4);
+}
+
+.sheet-buttons {
+  margin-top: var(--gap-sm);
+}
+
+/* Page header ─────────────────────────────────────────────────────────── */
+
+/* The title row at the top of a page (Agents, Plugins, Arena, every Settings
+   section): an optional Back button, the title in the title role, then any
+   actions after a .toolbar-space. One per page; never a second row of tabs. */
+.page-header {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--gap-md);
+  min-height: var(--h-control-sm);
+  margin: 0 0 var(--gap-sm);
+}
+
+.page-header > :is(h1, h2) {
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  color: var(--foreground);
+  font: var(--font-weight-medium) var(--text-title) / var(--text-title--line-height) var(--font-ui);
+  letter-spacing: var(--text-title--letter-spacing);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.page-header > .toolbar-space {
+  flex: 1;
+}
+
+/* Tabs ────────────────────────────────────────────────────────────────── */
+
+.ui-tabs {
+  display: inline-flex;
+  width: fit-content;
+  align-items: center;
+  gap: var(--gap-xs);
+  color: var(--ast-muted-ink);
+}
+
+.ui-tabs[data-variant="line"] {
+  gap: var(--space-6);
+  border-bottom: 1px solid var(--border);
+}
+
+.ui-tab {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: var(--space-1) var(--space-3);
+  border: 1px solid transparent;
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--ast-secondary-ink);
+  font-size: var(--text-ui);
+  line-height: var(--text-ui--line-height);
+  font-weight: var(--font-weight-medium);
+  white-space: nowrap;
+  cursor: default;
+  transition: color var(--dur-snap) var(--ease-standard), background-color var(--dur-snap) var(--ease-standard);
+}
+
+.ui-tab svg {
+  width: var(--icon);
+  height: var(--icon);
+}
+
+.ui-tab:hover {
+  color: var(--foreground);
+}
+
+.ui-tab:is([aria-selected="true"], .is-active) {
+  background: var(--secondary);
+  color: var(--foreground);
+}
+
+.ui-tabs[data-size="sm"] .ui-tab {
+  padding: var(--space-micro) var(--gap-sm);
+  font-size: var(--text-meta);
+  line-height: var(--text-meta--line-height);
+}
+
+.ui-tab:disabled {
+  pointer-events: none;
+}
+
+.ui-tabs[data-variant="line"] .ui-tab {
+  padding: var(--space-1) 0 var(--space-2);
+  border-radius: 0;
+}
+
+.ui-tabs[data-variant="line"] .ui-tab:is([aria-selected="true"], .is-active) {
+  background: transparent;
+}
+
+.ui-tabs[data-variant="line"] .ui-tab::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 1px;
+  background: var(--foreground);
+  opacity: 0;
+  transition: opacity var(--dur-snap) var(--ease-standard);
+}
+
+.ui-tabs[data-variant="line"] .ui-tab:is([aria-selected="true"], .is-active)::after {
+  opacity: 1;
+}
+
+@media (prefers-color-scheme: dark) {
+  .ui-tab {
+    color: var(--muted-foreground);
+  }
+}
+
+/* Checkbox: the web kit's, a 16px rounded square that fills with the primary colour and a check. */
+
+.ui-checkbox {
+  display: inline-grid;
+  flex: none;
+  place-content: center;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-tiny);
+  appearance: none;
+  background: transparent;
+  cursor: default;
+}
+
+.ui-checkbox::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  background: var(--primary-foreground);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center / contain no-repeat;
+  opacity: 0;
+}
+
+.ui-checkbox:checked {
+  border-color: var(--primary);
+  background: var(--primary);
+}
+
+.ui-checkbox:checked::before {
+  opacity: 1;
+}
+
+.ui-checkbox:disabled {
+  border-color: var(--line);
+  cursor: not-allowed;
+}
+
+.ui-checkbox:checked:disabled {
+  border-color: var(--line-strong);
+  background: var(--line-strong);
+}
+
+.ui-checkbox:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+/* Switch ──────────────────────────────────────────────────────────────────
+   One look for both forms the app renders: a button with aria-checked, and a
+   checkbox (the legacy .switch) that is checked. */
+
+.ui-switch,
+.switch {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  width: 32px;
+  height: 18.4px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  margin: 0;
+  appearance: none;
+  background: var(--input);
+  border-color: var(--line-strong);
+  cursor: default;
+  transition: background-color var(--dur-snap) var(--ease-standard);
+}
+
+.switch > span {
+  display: none;
+}
+
+.ui-switch::before,
+.switch::before {
+  content: "";
+  position: absolute;
+  inset: calc(-1 * var(--space-2)) calc(-1 * var(--space-3));
+}
+
+.ui-switch::after,
+.switch::after {
+  content: "";
+  display: block;
+  width: 16px;
+  height: 16px;
+  border-radius: var(--radius-pill);
+  background: var(--background);
+  transition: transform var(--dur-snap) var(--ease-standard);
+}
+
+.ui-switch[aria-checked="true"],
+.switch:is([aria-checked="true"], :checked) {
+  background: var(--ast-switch-on);
+}
+
+.ui-switch[aria-checked="true"]::after,
+.switch:is([aria-checked="true"], :checked)::after {
+  transform: translateX(calc(100% - 2px));
+}
+
+.ui-switch[data-size="sm"] {
+  width: 24px;
+  height: 14px;
+}
+
+.ui-switch[data-size="sm"]::after {
+  width: 12px;
+  height: 12px;
+}
+
+/* Disabled, a switch keeps its on or off look at half opacity, as the kit's: no other fill or knob. */
+.ui-switch:disabled,
+.switch:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.ui-switch:focus-visible,
+.switch:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+@media (prefers-color-scheme: dark) {
+  .ui-switch,
+  .switch {
+    background: color-mix(in oklab, var(--input) 80%, transparent);
+  }
+
+  .ui-switch::after,
+  .switch::after {
+    background: var(--foreground);
+  }
+
+  .ui-switch[aria-checked="true"]::after,
+  .switch:is([aria-checked="true"], :checked)::after {
+    background: var(--primary-foreground);
+  }
+}
+
+/* Selection chip ──────────────────────────────────────────────────────── */
+
+.ui-chip {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: var(--gap-sm);
+  height: var(--h-control-sm);
+  padding: 0 var(--space-4);
+  border: 1px solid var(--ast-line);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--ast-ink);
+  font-size: var(--text-ui);
+  line-height: var(--text-ui--line-height);
+  cursor: default;
+  transition: border-color var(--dur-snap) var(--ease-standard), background-color var(--dur-snap) var(--ease-standard);
+}
+
+.ui-chip:hover {
+  border-color: var(--ast-line-strong);
+}
+
+.ui-chip[aria-pressed="true"] {
+  border-color: var(--ast-ink);
+  background: var(--ast-ink);
+  color: var(--ast-panel);
+}
+
+.ui-chip:disabled {
+  pointer-events: none;
+}
+
+/* Table ─────────────────────────────────────────────────────────────── */
+
+/* Records compared across columns, as the web's Table draws them: a muted
+   meta header, hairline rules between rows, no frame of its own, numbers
+   right-aligned in tabular figures. Cells take .is-number and .is-faint; a
+   screen adds only what is its own (a chosen row, a truncating cell). */
+.ui-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-ui);
+  font-variant-numeric: tabular-nums;
+  text-align: left;
+}
+
+.ui-table th {
+  padding: var(--space-2) var(--space-4);
+  border-bottom: 1px solid var(--line);
+  color: var(--muted-ink);
+  font-size: var(--text-meta);
+  font-weight: 500;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.ui-table td {
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
+}
+
+.ui-table tr:last-child td {
+  border-bottom: 0;
+}
+
+.ui-table .is-number {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.ui-table .is-faint {
+  color: var(--faint);
+}
+
+/* Busy and empty states ──────────────────────────────────────────────── */
+
+.ui-spinner {
+  display: inline-block;
+  width: var(--icon-xs);
+  height: var(--icon-xs);
+  flex: none;
+  border: 1.5px solid color-mix(in oklab, currentColor 30%, transparent);
+  border-top-color: currentColor;
+  border-radius: var(--radius-pill);
+  animation: ui-spin 0.8s linear infinite;
+  vertical-align: -2px;
+}
+
+.ui-spinner[data-size="sm"] {
+  width: var(--icon-sm);
+  height: var(--icon-sm);
+}
+
+.ui-spinner[data-size="md"] {
+  width: var(--icon);
+  height: var(--icon);
+  border-width: 2px;
+}
+
+.ui-spinner[data-size="lg"] {
+  width: var(--icon-lg);
+  height: var(--icon-lg);
+  border-width: 2px;
+}
+
+.ui-spinner[data-size="xl"] {
+  width: var(--icon-xl);
+  height: var(--icon-xl);
+  border-width: 2.5px;
+}
+
+@keyframes ui-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-spinner {
+    animation: none;
+  }
+}
+
+/* LongTextCollapse. The fade is a mask, so it ends in whatever surface is behind the text. */
+.ui-fold {
+  min-width: 0;
+}
+
+.ui-fold-body[data-clipped] {
+  overflow: hidden;
+  mask-image: linear-gradient(to bottom, black calc(100% - 3rem), transparent);
+}
+
+.ui-fold-toggle {
+  margin-top: var(--space-1);
+  color: var(--muted-foreground);
+}
+
+/* Empty ───────────────────────────────────────────────────────────────── */
+
+/* The State block (design-system.md): empty, loading or failed, in a list, a
+   panel or a page. A quiet line or two centred in the space it has, an
+   optional plain glyph above, an optional action below. No box, no dashed
+   border, no tinted tile: the surface around it is enough. StatePanel renders
+   it; a plain element may carry the classes directly:
+     .empty > .empty-icon? > (.empty-title | strong)? > (.empty-body | p)? > .empty-action? */
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--gap-sm);
+  padding: var(--pad-xl);
+  color: var(--muted-foreground);
+  font-size: var(--text-ui);
+  line-height: var(--text-ui--line-height);
+  text-align: center;
+}
+
+.empty-icon {
+  display: grid;
+  place-items: center;
+  color: var(--muted-foreground);
+}
+
+.empty-icon svg {
+  width: var(--icon-lg);
+  height: var(--icon-lg);
+}
+
+.empty :is(.empty-title, strong) {
+  margin: 0;
+  color: var(--foreground);
+  font-weight: var(--font-weight-medium);
+}
+
+.empty :is(.empty-body, p) {
+  max-width: 340px;
+  margin: 0;
+  color: var(--muted-foreground);
+  user-select: text;
+}
+
+.empty-action {
+  margin-top: var(--gap-sm);
+}
+
+.empty[data-mark="danger"] .empty-icon,
+.state-inline[data-mark="danger"] > .icon {
+  color: var(--destructive);
+}
+
+.empty[data-mark="warning"] .empty-icon,
+.state-inline[data-mark="warning"] > .icon {
+  color: var(--warning-ink);
+}
+
+.state-inline {
+  display: flex;
+  align-items: center;
+  gap: var(--gap-sm);
+  min-width: 0;
+  color: var(--foreground);
+  font-size: var(--text-ui);
+  line-height: var(--text-ui--line-height);
+}
+
+.state-inline > .icon {
+  flex: none;
+}
+
+.state-inline-text {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.state-inline-text strong {
+  font-weight: var(--font-weight-medium);
+}
+
+/* A ConfirmDialog's failure line, the inline error State, sits under the question. */
+.ui-dialog-body > .confirm-error {
+  margin-top: var(--space-3);
+}
+
+/* Inline status strip. */
+.ui-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--gap-md);
+  padding: var(--space-3);
+  border: 1px solid color-mix(in oklab, var(--ast-line) 70%, transparent);
+  border-radius: var(--radius-card);
+  background: color-mix(in oklab, var(--muted) 20%, transparent);
+  color: var(--ast-ink);
+  font-size: var(--text-ui);
+  line-height: 20px;
+}
+
+.ui-notice > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.ui-notice p {
+  margin: 0;
+}
+
+.ui-notice > div:has(> .ui-button:last-child) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.ui-notice > svg {
+  width: var(--icon);
+  height: var(--icon);
+  flex: none;
+  margin-top: var(--space-micro);
+}
+
+.ui-notice-title {
+  color: var(--ast-ink);
+  font-weight: var(--font-weight-medium);
+}
+
+.ui-notice[data-tone="success"] {
+  border-color: color-mix(in oklab, var(--ast-positive) 25%, transparent);
+  background: color-mix(in oklab, var(--ast-positive) 8%, transparent);
+}
+
+.ui-notice[data-tone="warning"] {
+  border-color: color-mix(in oklab, var(--ast-warning) 40%, transparent);
+  background: color-mix(in oklab, var(--ast-warning) 8%, transparent);
+}
+
+.ui-notice[data-tone="danger"] {
+  border-color: color-mix(in oklab, var(--destructive) 25%, transparent);
+  background: color-mix(in oklab, var(--destructive) 8%, transparent);
+  color: var(--ast-ink);
+}
+
+.ui-notice[data-tone="danger"] > svg {
+  color: var(--destructive);
+}
+
+/* The error summary above a long form: the danger strip with each field to fix as a link. */
+.form-error-summary:focus-visible {
+  outline: none;
+  box-shadow: var(--shadow-focus);
+}
+
+.form-error-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: var(--space-1) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.form-error-list a {
+  color: var(--ast-ink);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in oklab, var(--destructive) 40%, transparent);
+  text-underline-offset: 2px;
+}
+
+.form-error-list a:hover {
+  text-decoration-color: var(--destructive);
+}
+
+
+/* Disabled state is shared across every primitive variant and both themes. */
+:is(.ui-button, .ui-input, .ui-textarea, .ui-tab, .ui-chip, .field > input, .field > textarea, .field > select):is(:disabled, [aria-disabled="true"], [data-disabled]) {
+  opacity: 1 !important;
+  color: var(--ast-muted-ink) !important;
+  background: var(--ast-surface) !important;
+  border-color: var(--ast-line) !important;
+}
+
+:is(.ui-button, .ui-tab, .ui-chip):is(:disabled, [aria-disabled="true"], [data-disabled]):is([aria-pressed="true"], [aria-selected="true"]) {
+  border-color: var(--ast-muted-ink) !important;
+}
+
+/* A row's one status mark, only when it has one: the spinner while it runs. Every list of chats and every Chat link
+   ends in it. */
+.row-trail {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 16px;
+}
+
+/* A row waiting on the person: a raised hand in the brand colour (it follows the chosen Accent), the row's need in its tooltip. */
+.row-need-hand {
+  display: inline-flex;
+  color: var(--brand);
+}
+
+/* A transcript step waiting on the person: one dot in the brand colour. */
+.row-need-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: var(--radius-pill);
+  background: var(--brand);
+}
+
+/* Chat link: one chat pointed at from anywhere else; its title, its one status mark, and pressing it opens it. */
+.ui-chat-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--gap-xs);
+  min-width: 0;
+  max-width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-tiny);
+  background: none;
+  color: var(--ast-ink);
+  font: inherit;
+  text-align: left;
+  vertical-align: bottom;
+  cursor: default;
+}
+
+.ui-chat-link > .icon {
+  flex: none;
+  color: var(--muted-ink);
+}
+
+.ui-chat-link-title {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-underline-offset: 4px;
+}
+
+.ui-chat-link:hover .ui-chat-link-title {
+  text-decoration: underline;
+}
+
+/* Content still on its way: the kit's SkeletonBar rows, in the shape of what comes. */
+.skeleton-rows {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+}
+
+.skeleton-bar {
+  display: block;
+  width: 83%;
+  height: 12px;
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--ink) 7%, transparent);
+}
+
+.skeleton-bar[data-short] {
+  width: 66%;
+}
+
+/* The kit's Select: a muted control with its chevron, opened through the app's own menu. */
+:where(.ui-select) {
+  max-width: 240px;
+  height: var(--h-control-xs);
+  padding: 0 var(--space-5) 0 var(--space-2);
+  border: 0;
+  border-radius: var(--radius-control);
+  appearance: none;
+  background: var(--panel) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='5' viewBox='0 0 8 5'%3E%3Cpath d='M1 1l3 3 3-3' fill='none' stroke='%23888' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 8px center;
+  box-shadow: 0 0 0 0.5px var(--line-hover);
+  color: var(--ink);
+  font: inherit;
+  text-overflow: ellipsis;
+}
+
+:where(.ui-select):focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 1px;
+}

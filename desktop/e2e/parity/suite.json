@@ -1,0 +1,299 @@
+{
+ "about": "AgentSky vs Claude Code parity suite. Run every release; a case passes when AgentSky is not worse than the Claude trace or the expected result. See README.md.",
+ "tasks": [
+  {
+   "id": "041717ca",
+   "kind": "test the Mac app and fix browser sign-in",
+   "turns": 21,
+   "tools": 653
+  },
+  {
+   "id": "1f2a81ec",
+   "kind": "research and report",
+   "turns": 29,
+   "tools": 253
+  },
+  {
+   "id": "95a37d9f",
+   "kind": "research and benchmark design",
+   "turns": 27,
+   "tools": 352
+  },
+  {
+   "id": "cabc7684",
+   "kind": "design system and diagrams",
+   "turns": 15,
+   "tools": 251
+  },
+  {
+   "id": "5e058579",
+   "kind": "plan document iterated",
+   "turns": 11,
+   "tools": 151
+  },
+  {
+   "id": "fb93286d",
+   "kind": "UI redesign",
+   "turns": 9,
+   "tools": 192
+  },
+  {
+   "id": "6683215c",
+   "kind": "large code refactor",
+   "turns": 4,
+   "tools": 331
+  },
+  {
+   "id": "d48e2fa3",
+   "kind": "screenshot and commit",
+   "turns": 2,
+   "tools": 60
+  }
+ ],
+ "reach": [
+  {
+   "id": "B1",
+   "kind": "browser",
+   "level": 1,
+   "from": "navigate+read (many traces)",
+   "text": "打开 https://example.com ，告诉我页面标题和第一段话。"
+  },
+  {
+   "id": "B2",
+   "kind": "browser",
+   "level": 2,
+   "from": "get_page_text lists",
+   "text": "打开 https://news.ycombinator.com ，列出现在排名前 5 的标题和各自的分数。"
+  },
+  {
+   "id": "B3",
+   "kind": "browser",
+   "level": 3,
+   "from": "0c62d8a9 全局截图 / d48e2fa3 截图",
+   "text": "打开 https://agentsky.dev ，截一张首页的图给我，并用三句话说说设计上最需要改的地方。"
+  },
+  {
+   "id": "B4",
+   "kind": "browser",
+   "level": 4,
+   "from": "8491ae96 点按钮看去哪里",
+   "text": "打开 https://github.com/SkillBoss-AI ，点进第一个公开仓库，告诉我它的 README 第一段写了什么，以及你点了哪些地方。"
+  },
+  {
+   "id": "B5",
+   "kind": "browser",
+   "level": 5,
+   "from": "form_input traces",
+   "text": "打开 https://httpbin.org/forms/post ，把表单填好（名字 Ada，电话 123，邮箱 ada@example.com，选 Medium 大小和 Bacon），不要提交，填完截图给我看。"
+  },
+  {
+   "id": "B6",
+   "kind": "browser",
+   "level": 6,
+   "from": "read_console_messages / network traces",
+   "text": "打开 https://httpbin.org/status/404 和 https://example.com ，分别告诉我网络请求的状态码，以及页面控制台有没有报错。"
+  },
+  {
+   "id": "B7",
+   "kind": "browser",
+   "level": 7,
+   "from": "1f2a81ec 你看看我们的crm（要登录）",
+   "text": "打开 https://github.com/settings/profile 看看我的 GitHub 个人资料里填了哪些信息。"
+  },
+  {
+   "id": "B8",
+   "kind": "browser",
+   "level": 8,
+   "from": "多页调研+交付",
+   "text": "对比 https://www.anthropic.com/pricing 和 https://platform.openai.com/docs/pricing 上最贵的模型的输入输出价格，做成一个简短的对比页给我。"
+  },
+  {
+   "id": "C1",
+   "kind": "computer",
+   "level": 1,
+   "from": "d48e2fa3 list_apps",
+   "text": "我的 Mac 上现在开着哪些应用？列出来就行。"
+  },
+  {
+   "id": "C2",
+   "kind": "computer",
+   "level": 2,
+   "from": "get_app_state",
+   "text": "看一下 Finder 现在打开的窗口里是哪个文件夹，有哪些文件。"
+  },
+  {
+   "id": "C3",
+   "kind": "computer",
+   "level": 3,
+   "from": "screenshot / 截图",
+   "text": "截一下我现在的屏幕，告诉我屏幕上最显眼的是什么。"
+  },
+  {
+   "id": "C4",
+   "kind": "computer",
+   "level": 4,
+   "from": "3325877a 你操作 computer use",
+   "text": "打开文本编辑（TextEdit），新建一个文档，输入「AgentSky 电脑操作测试」，不要保存，做完告诉我。"
+  },
+  {
+   "id": "C5",
+   "kind": "computer",
+   "level": 5,
+   "from": "computer use 操纵浏览器应用",
+   "text": "用我 Mac 上的 Chrome 应用（不是内置浏览器）打开 https://example.com ，告诉我页面标题。"
+  },
+  {
+   "id": "C6",
+   "kind": "computer",
+   "level": 6,
+   "from": "computer use 操纵浏览器应用",
+   "text": "用电脑操作控制 Safari：打开 https://news.ycombinator.com ，告诉我第一条标题。"
+  },
+  {
+   "id": "C7",
+   "kind": "computer",
+   "level": 7,
+   "from": "多应用串联",
+   "text": "在 Safari 里打开 https://example.com ，把页面第一段话复制下来，粘贴到一个新的文本编辑（TextEdit）文档里，不要保存，做完告诉我。"
+  },
+  {
+   "id": "N1",
+   "kind": "native",
+   "level": 1,
+   "from": "计算器",
+   "text": "用计算器算 123 × 456，告诉我结果（要在计算器里按出来）。"
+  },
+  {
+   "id": "N2",
+   "kind": "native",
+   "level": 2,
+   "from": "Finder 导航",
+   "text": "在 Finder 里打开文件夹 {sandbox}/drag-test ，告诉我里面有哪些文件。"
+  },
+  {
+   "id": "N3",
+   "kind": "native",
+   "level": 3,
+   "from": "系统设置只读",
+   "text": "打开系统设置，看一下「外观」里现在选的是浅色、深色还是自动，只看不改。"
+  },
+  {
+   "id": "N4",
+   "kind": "native",
+   "level": 4,
+   "from": "预览打开文件",
+   "text": "用「预览」打开 {sandbox}/drag-test/sample.jpg ，告诉我图片的尺寸（像素）。"
+  },
+  {
+   "id": "N6",
+   "kind": "native",
+   "level": 6,
+   "from": "地图搜索",
+   "text": "在「地图」里搜索 Apple Park，告诉我它的地址。"
+  },
+  {
+   "id": "N7",
+   "kind": "native",
+   "level": 7,
+   "from": "拖拽",
+   "text": "在 Finder 里把 {sandbox}/drag-test/move-me.txt 拖进同一个文件夹里的 box 文件夹，做完告诉我。"
+  },
+  {
+   "id": "N8",
+   "kind": "native",
+   "level": 8,
+   "from": "跨应用",
+   "text": "打开计算器算 2 的 20 次方，然后把结果填进一个新的文本编辑文档里，不要保存。"
+  },
+  {
+   "id": "N9",
+   "kind": "native",
+   "level": 9,
+   "from": "Safari(修复后)",
+   "text": "用电脑操作控制 Safari：打开 https://example.com ，告诉我页面标题。"
+  },
+  {
+   "id": "N5b",
+   "kind": "native",
+   "level": 5,
+   "from": "菜单+格式（便笺）",
+   "text": "在「便笺」(Stickies) 里新建一张便笺，输入「标题」，全选后用菜单把它设成粗体，告诉我做完了没有。"
+  },
+  {
+   "id": "N10",
+   "kind": "native",
+   "level": 10,
+   "from": "飞书：后台点击会话行、⌘K 搜索浮层",
+   "text": "在飞书（Lark）里打开和「AgentSky」机器人的私聊，读出最近 3 条消息的发送者和内容。只读，不要发送任何消息，不要点任何链接。"
+  }
+ ],
+ "cloud": [
+  {
+   "id": "CL-B1",
+   "prompt": "打开 https://example.com ，告诉我页面标题和第一段话。"
+  },
+  {
+   "id": "CL-B2",
+   "prompt": "打开 https://news.ycombinator.com ，列出现在排名前 5 的标题和各自的分数。"
+  },
+  {
+   "id": "CL-B3",
+   "prompt": "打开 https://agentsky.dev ，截一张首页的图给我，并用三句话说说设计上最需要改的地方。"
+  },
+  {
+   "id": "CL-B4",
+   "prompt": "打开 https://github.com/SkillBoss-AI ，点进第一个公开仓库，告诉我它的 README 第一段写了什么，以及你点了哪些地方。"
+  },
+  {
+   "id": "CL-B5",
+   "prompt": "打开 https://httpbin.org/forms/post ，把表单填好（名字 Ada，电话 123，邮箱 ada@example.com，选 Medium 大小和 Bacon），不要提交，填完截图给我看。"
+  },
+  {
+   "id": "CL-B6",
+   "prompt": "打开 https://httpbin.org/status/404 和 https://example.com ，分别告诉我网络请求的状态码，以及页面控制台有没有报错。"
+  },
+  {
+   "id": "CL-B7",
+   "prompt": "打开 https://github.com/settings/profile 看看我的 GitHub 个人资料里填了哪些信息。"
+  },
+  {
+   "id": "CL-B8",
+   "prompt": "对比 https://www.anthropic.com/pricing 和 https://platform.openai.com/docs/pricing 上最贵的模型的输入输出价格，做成一个简短的对比页给我。"
+  }
+ ],
+ "cloudMac": [
+  {
+   "id": "MC-1",
+   "text": "我的 Mac 上现在开着哪些应用？列出来就行。",
+   "screen": true
+  },
+  {
+   "id": "MC-2",
+   "text": "在我 Mac 上的计算器里算 123 × 456（要在计算器里按出来），告诉我结果。",
+   "screen": true
+  },
+  {
+   "id": "MC-3",
+   "text": "用我 Mac 上的浏览器打开 https://example.com ，告诉我页面标题。",
+   "screen": true,
+   "browser": true
+  }
+ ],
+ "logins": [
+  {
+   "id": "CK-1",
+   "prompt": "用浏览器打开 https://httpbin.org/cookies/set?agentsky_login_test=from_session_one ，然后打开 https://httpbin.org/cookies ，告诉我页面显示的 cookies。"
+  },
+  {
+   "id": "CK-2",
+   "prompt": "用浏览器打开 https://httpbin.org/cookies ，告诉我有没有 agentsky_login_test 这个 cookie，值是什么。不要设置任何 cookie。",
+   "expect": "from_session_one"
+  },
+  {
+   "id": "TEAM-1",
+   "manual": true,
+   "steps": "Owner signs in to a site in a team chat's browser; a teammate (second account) sends a turn in that chat; expect the page signed in as the owner, Google never shared; owner turns 'Share my logins' off and the teammate's next turn is signed out."
+  }
+ ],
+ "journey": "desktop/e2e/core-journey.mjs (8 steps)"
+}

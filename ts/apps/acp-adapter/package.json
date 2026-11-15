@@ -1,0 +1,31 @@
+{
+  "name": "@agentsky/acp",
+  "version": "0.2.3",
+  "description": "agentsky-acp — ACP (Agent Client Protocol) adapter: run an AgentSky cloud agent as a local ACP agent over stdio.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "bin": {
+    "agentsky-acp": "./dist/index.js"
+  },
+  "files": [
+    "dist",
+    "LICENSE",
+    "NOTICE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "tsx src/index.ts",
+    "build": "tsup src/index.ts --format esm --target node20 --clean",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^20",
+    "tsup": "^8.5.0",
+    "tsx": "^4.22.4",
+    "typescript": "^5",
+    "vitest": "^3.0.0"
+  }
+}

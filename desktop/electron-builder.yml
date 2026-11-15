@@ -1,0 +1,122 @@
+appId: dev.agentsky.desktop
+productName: AgentSky
+copyright: Copyright © 2026 SkillBoss AI
+directories:
+  output: dist
+  buildResources: resources
+files:
+  - src/**/*
+  - skills/**/*
+  - brand/**/*
+  - package.json
+  # The interface is the @agentsky/desktop-ui package's dist/ (src/main/ui-package.js);
+  # its sources, tests and build tooling do not ship.
+  - "!node_modules/@agentsky/desktop-ui/{src,test,scripts,editors,node_modules}{,/**/*}"
+# The setup command runs as a process of its own, and so does the `sky` the app
+# installs for the person's agents: both need the files on disk, not in the archive.
+asarUnpack:
+  - node_modules/@agentsky/sky/**
+  - node_modules/commander/**
+  - node_modules/smol-toml/**
+  - node_modules/zod/**
+  - node_modules/ws/**
+  - node_modules/yaml/**
+# The binary's own switches, set when the app is packaged. Nothing may run
+# the app's binary as Node or hand it Node options or an inspector, and the
+# app's code loads only from its archive, whose contents are checked against
+# the hash the binary carries. The setup command runs through Electron's
+# utility process (src/main/setup-engine.js), which needs none of them.
+electronFuses:
+  runAsNode: false
+  enableNodeOptionsEnvironmentVariable: false
+  enableNodeCliInspectArguments: false
+  enableEmbeddedAsarIntegrityValidation: true
+  onlyLoadAppFromAsar: true
+extraResources:
+  - from: native/subscription-adapter/LICENSE
+    to: subscription-adapter-LICENSE
+  - from: native/subscription-adapter/${arch}/CLIProxyAPI
+    to: subscription-adapter
+  - from: native/agentsky-helper
+    to: agentsky-helper
+  # The closed plugin helper, beside the open one, which hands it every plugin command; an open-source build has
+  # none, and those commands answer that the plugin is not installed.
+  - from: native
+    to: .
+    filter:
+      - agentsky-private-helper
+  # SQLCipher for the helper's WeChat reader, beside it and signed with the app's
+  # identity like every binary in the bundle (scripts/build-sqlcipher.js).
+  - from: native/sqlcipher/libsqlcipher.dylib
+    to: libsqlcipher.dylib
+  # The runtime for local speech models, for this build's architecture only.
+  - from: native/speech-runtime/${arch}
+    to: speech-runtime
+  # The device plugins this build bundles (computer use, browser use), staged from the closed
+  # ../device-plugins tree by scripts/stage-device-plugins.js; empty in an open-source build.
+  # The app loads them through src/main/device-plugins.js.
+  - from: build/device-plugins
+    to: plugins
+  - from: resources/icon.png
+    to: icon.png
+  - from: resources/tray-icon.png
+    to: tray-icon.png
+  - from: resources/tray-icon@2x.png
+    to: tray-icon@2x.png
+protocols:
+  - name: AgentSky
+    schemes: [agentsky]
+    role: Viewer
+# The update feed: .github/workflows/mac-release.yml uploads the ZIPs and
+# latest-mac.yml here (stamped with the release SHA), and electron-updater
+# reads them back. The URL comes from brand/brand.json (scripts/sync-brand.js).
+publish:
+  provider: generic
+  url: https://agentsky.dev/downloads/mac/
+mac:
+  icon: resources/icon.png
+  category: public.app-category.productivity
+  target:
+    - target: dmg
+      arch: [arm64, x64]
+    - target: zip
+      arch: [arm64, x64]
+  hardenedRuntime: true
+  gatekeeperAssess: false
+  entitlements: resources/entitlements.mac.plist
+  entitlementsInherit: resources/entitlements.mac.plist
+  extendInfo:
+    NSUserNotificationAlertStyle: alert
+    CFBundleDocumentTypes:
+      - CFBundleTypeName: Chat attachments
+        CFBundleTypeRole: Viewer
+        LSHandlerRank: Alternate
+        LSItemContentTypes: [public.data]
+    NSAppleEventsUsageDescription: AgentSky reads Mail and Notes only when you allow each app, and asks before creating a draft or note.
+    NSCalendarsUsageDescription: AgentSky reads your calendar when you allow it and asks before creating events.
+    NSCalendarsFullAccessUsageDescription: AgentSky reads your calendar when you allow it and asks before creating events.
+    NSRemindersUsageDescription: AgentSky reads reminders when you allow it and asks before creating one.
+    NSRemindersFullAccessUsageDescription: AgentSky reads reminders when you allow it and asks before creating one.
+    NSContactsUsageDescription: AgentSky reads only the contacts an agent requests after you allow Contacts.
+    NSMicrophoneUsageDescription: AgentSky uses the microphone for dictation, and to record your side of a call for its notes.
+    NSAudioCaptureUsageDescription: AgentSky records what the other side of a call says, so its notes are written while you talk.
+    NSSpeechRecognitionUsageDescription: AgentSky turns speech into text on this Mac, for dictation and for call notes.
+    ITSAppUsesNonExemptEncryption: false
+# The window shows the app, an arrow and an Applications alias over
+# resources/background.tiff, whose 540×380 size is the window's
+# (scripts/render-dmg-background.swift draws it to these positions).
+dmg:
+  sign: true
+  artifactName: AgentSky-${version}-${arch}.${ext}
+  title: Install AgentSky
+  background: resources/background.tiff
+  iconSize: 96
+  iconTextSize: 13
+  contents:
+    - x: 130
+      y: 190
+      type: file
+    - x: 410
+      y: 190
+      type: link
+      path: /Applications

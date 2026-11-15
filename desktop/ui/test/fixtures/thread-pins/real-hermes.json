@@ -1,0 +1,143 @@
+{
+ "live": {
+  "items": [
+   {
+    "key": "reasoning:69a78841b1c548a5b9417adcece00d56#0",
+    "kind": "reasoning",
+    "text": "Checking tools.",
+    "streamId": "b40cfd18e8b040e385ffdfe33ced8ed6",
+    "streamIndex": 0,
+    "at": "2026-09-10T02:48:50.046385Z"
+   },
+   {
+    "key": "tool:call_fast",
+    "kind": "tool",
+    "callId": "call_fast",
+    "name": "terminal",
+    "args": {
+     "command": "python3 -c \"import urllib.request; print(urllib.request.urlopen('http://host.docker.internal:54578/tool/fast').read().decode())\"",
+     "timeout": 60
+    },
+    "at": "2026-09-10T02:48:50.117786Z",
+    "outcome": "ok",
+    "result": {
+     "text": "{\"output\": \"native-fast-result\", \"exit_code\": 0, \"error\": null, \"approval\": \"Command required approval (Security scan — [HIGH] Inline interpreter with suspicious payload: python3: An inline interpreter invocation runs code that spawns a process, opens a socket, or dynamically executes code. Inline payloads hide from file-based review; write the code to a file and inspect it before running.; script execution via -e/-c flag) and was approved by the user.\"}"
+    },
+    "endedAt": "2026-09-10T02:48:52.646363Z"
+   },
+   {
+    "key": "tool:call_slow",
+    "kind": "tool",
+    "callId": "call_slow",
+    "name": "terminal",
+    "args": {
+     "command": "python3 -c \"import urllib.request; print(urllib.request.urlopen('http://host.docker.internal:54578/tool/slow').read().decode())\"",
+     "timeout": 60
+    },
+    "at": "2026-09-10T02:48:52.648288Z",
+    "outcome": "ok",
+    "result": {
+     "text": "{\"output\": \"native-slow-result\", \"exit_code\": 0, \"error\": null, \"approval\": \"Command required approval (Security scan — [HIGH] Inline interpreter with suspicious payload: python3: An inline interpreter invocation runs code that spawns a process, opens a socket, or dynamically executes code. Inline payloads hide from file-based review; write the code to a file and inspect it before running.; script execution via -e/-c flag) and was approved by the user.\"}"
+    },
+    "endedAt": "2026-09-10T02:48:53.799705Z"
+   },
+   {
+    "key": "agent:3085c5fed4214384a3a51db097440e31",
+    "kind": "agent",
+    "messageId": "3085c5fed4214384a3a51db097440e31",
+    "text": "\n\nBoth tools ",
+    "media": [],
+    "streamId": "d8c5072857974797ac7bdbc2c76da32d",
+    "streamIndex": 0,
+    "streamEnd": 0,
+    "at": "2026-09-10T02:48:53.810253Z"
+   },
+   {
+    "key": "agent:4d4c33e4afdb4a06832428268d3fb81b",
+    "kind": "agent",
+    "messageId": "4d4c33e4afdb4a06832428268d3fb81b",
+    "text": "completed.",
+    "media": [],
+    "streamId": "d8c5072857974797ac7bdbc2c76da32d",
+    "streamIndex": 1,
+    "streamEnd": 1,
+    "at": "2026-09-10T02:48:54.061920Z"
+   }
+  ],
+  "status": "idle",
+  "activity": "",
+  "runs": [
+   {
+    "start": 1789008530046,
+    "end": 1789008534062
+   }
+  ]
+ },
+ "history": {
+  "items": [
+   {
+    "key": "reasoning:69a78841b1c548a5b9417adcece00d56#0",
+    "kind": "reasoning",
+    "text": "Checking tools.",
+    "streamId": "b40cfd18e8b040e385ffdfe33ced8ed6",
+    "streamIndex": 0,
+    "at": "2026-09-10T02:48:50.046385Z"
+   },
+   {
+    "key": "tool:call_fast",
+    "kind": "tool",
+    "callId": "call_fast",
+    "name": "terminal",
+    "args": {
+     "command": "python3 -c \"import urllib.request; print(urllib.request.urlopen('http://host.docker.internal:54578/tool/fast').read().decode())\"",
+     "timeout": 60
+    },
+    "at": "2026-09-10T02:48:50.117786Z",
+    "outcome": "ok",
+    "result": {
+     "text": "{\"output\": \"native-fast-result\", \"exit_code\": 0, \"error\": null, \"approval\": \"Command required approval (Security scan — [HIGH] Inline interpreter with suspicious payload: python3: An inline interpreter invocation runs code that spawns a process, opens a socket, or dynamically executes code. Inline payloads hide from file-based review; write the code to a file and inspect it before running.; script execution via -e/-c flag) and was approved by the user.\"}"
+    },
+    "endedAt": "2026-09-10T02:48:52.646363Z"
+   },
+   {
+    "key": "tool:call_slow",
+    "kind": "tool",
+    "callId": "call_slow",
+    "name": "terminal",
+    "args": {
+     "command": "python3 -c \"import urllib.request; print(urllib.request.urlopen('http://host.docker.internal:54578/tool/slow').read().decode())\"",
+     "timeout": 60
+    },
+    "at": "2026-09-10T02:48:52.648288Z",
+    "outcome": "ok",
+    "result": {
+     "text": "{\"output\": \"native-slow-result\", \"exit_code\": 0, \"error\": null, \"approval\": \"Command required approval (Security scan — [HIGH] Inline interpreter with suspicious payload: python3: An inline interpreter invocation runs code that spawns a process, opens a socket, or dynamically executes code. Inline payloads hide from file-based review; write the code to a file and inspect it before running.; script execution via -e/-c flag) and was approved by the user.\"}"
+    },
+    "endedAt": "2026-09-10T02:48:53.799705Z"
+   },
+   {
+    "key": "agent:3085c5fed4214384a3a51db097440e31",
+    "kind": "agent",
+    "messageId": "3085c5fed4214384a3a51db097440e31",
+    "text": "\n\nBoth tools ",
+    "media": [],
+    "streamId": "d8c5072857974797ac7bdbc2c76da32d",
+    "streamIndex": 0,
+    "streamEnd": 0,
+    "at": "2026-09-10T02:48:53.810253Z"
+   },
+   {
+    "key": "agent:4d4c33e4afdb4a06832428268d3fb81b",
+    "kind": "agent",
+    "messageId": "4d4c33e4afdb4a06832428268d3fb81b",
+    "text": "completed.",
+    "media": [],
+    "streamId": "d8c5072857974797ac7bdbc2c76da32d",
+    "streamIndex": 1,
+    "streamEnd": 1,
+    "at": "2026-09-10T02:48:54.061920Z"
+   }
+  ],
+  "status": "idle"
+ }
+}

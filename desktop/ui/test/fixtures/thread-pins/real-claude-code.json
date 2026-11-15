@@ -1,0 +1,136 @@
+{
+ "live": {
+  "items": [
+   {
+    "key": "user:user-sess-mtdmpfxw-b6870f",
+    "kind": "user",
+    "text": "FIXTURE CAPTURE TEST — do not open PRs or modify any repositories.\n\nSteps:\n1. Say: \"Fixture capture started.\"\n2. Run: echo 'fixture-cc' && date +%s\n3. Write /tmp/trace-cc.txt: \"claude-code fixture\"\n4. Read it back.\n5. Output:\n   ```python\n   print(\"claude-code fixture\")\n   ```\n6. Chinese text: CAPTURE COMPLETE\n7. End with: FIXTURE COMPLETE",
+    "media": []
+   },
+   {
+    "key": "agent:5afc41c308af46c28cccf8c8a6eaeae9",
+    "kind": "agent",
+    "messageId": "5afc41c308af46c28cccf8c8a6eaeae9",
+    "text": "I'll run through the fixture steps.\n\nFixture capture started.",
+    "media": []
+   },
+   {
+    "key": "tool:toolu_01HGdAgekq69Dwis3DoudWgN",
+    "kind": "tool",
+    "callId": "toolu_01HGdAgekq69Dwis3DoudWgN",
+    "name": "Bash",
+    "args": {
+     "command": "echo 'fixture-cc' && date +%s",
+     "description": "Echo fixture marker and unix timestamp"
+    },
+    "outcome": "ok",
+    "result": {
+     "output": "fixture-cc\n1787962517"
+    }
+   },
+   {
+    "key": "tool:toolu_01N5b5jqTenqXcjwErh7tWCv",
+    "kind": "tool",
+    "callId": "toolu_01N5b5jqTenqXcjwErh7tWCv",
+    "name": "Write",
+    "args": {
+     "file_path": "/tmp/trace-cc.txt",
+     "content": "claude-code fixture\n"
+    },
+    "outcome": "ok",
+    "result": {
+     "output": "File created successfully at: /tmp/trace-cc.txt (file state is current in your context ��� no need to Read it back)"
+    }
+   },
+   {
+    "key": "tool:toolu_01TgwVc9BpZ8jFKagXxXRxT1",
+    "kind": "tool",
+    "callId": "toolu_01TgwVc9BpZ8jFKagXxXRxT1",
+    "name": "Read",
+    "args": {
+     "file_path": "/tmp/trace-cc.txt"
+    },
+    "outcome": "ok",
+    "result": {
+     "output": "1\tclaude-code fixture\n2\t"
+    }
+   },
+   {
+    "key": "agent:52096fc0657b4e41a65846e3b9a01f75",
+    "kind": "agent",
+    "messageId": "52096fc0657b4e41a65846e3b9a01f75",
+    "text": "Steps complete. Results:\n\n1. **Bash output:** `fixture-cc` / `1787962517`\n2. **File written:** `/tmp/trace-cc.txt`\n3. **Read back:** `claude-code fixture`\n\n```python\nprint(\"claude-code fixture\")\n```\n\nCAPTURE COMPLETE\n\nFIXTURE COMPLETE",
+    "media": []
+   }
+  ],
+  "status": "idle",
+  "activity": "",
+  "runs": []
+ },
+ "history": {
+  "items": [
+   {
+    "key": "user:user-sess-mtdmpfxw-b6870f",
+    "kind": "user",
+    "text": "FIXTURE CAPTURE TEST — do not open PRs or modify any repositories.\n\nSteps:\n1. Say: \"Fixture capture started.\"\n2. Run: echo 'fixture-cc' && date +%s\n3. Write /tmp/trace-cc.txt: \"claude-code fixture\"\n4. Read it back.\n5. Output:\n   ```python\n   print(\"claude-code fixture\")\n   ```\n6. Chinese text: CAPTURE COMPLETE\n7. End with: FIXTURE COMPLETE",
+    "media": []
+   },
+   {
+    "key": "agent:5afc41c308af46c28cccf8c8a6eaeae9",
+    "kind": "agent",
+    "messageId": "5afc41c308af46c28cccf8c8a6eaeae9",
+    "text": "I'll run through the fixture steps.\n\nFixture capture started.",
+    "media": []
+   },
+   {
+    "key": "tool:toolu_01HGdAgekq69Dwis3DoudWgN",
+    "kind": "tool",
+    "callId": "toolu_01HGdAgekq69Dwis3DoudWgN",
+    "name": "Bash",
+    "args": {
+     "command": "echo 'fixture-cc' && date +%s",
+     "description": "Echo fixture marker and unix timestamp"
+    },
+    "outcome": "ok",
+    "result": {
+     "output": "fixture-cc\n1787962517"
+    }
+   },
+   {
+    "key": "tool:toolu_01N5b5jqTenqXcjwErh7tWCv",
+    "kind": "tool",
+    "callId": "toolu_01N5b5jqTenqXcjwErh7tWCv",
+    "name": "Write",
+    "args": {
+     "file_path": "/tmp/trace-cc.txt",
+     "content": "claude-code fixture\n"
+    },
+    "outcome": "ok",
+    "result": {
+     "output": "File created successfully at: /tmp/trace-cc.txt (file state is current in your context ��� no need to Read it back)"
+    }
+   },
+   {
+    "key": "tool:toolu_01TgwVc9BpZ8jFKagXxXRxT1",
+    "kind": "tool",
+    "callId": "toolu_01TgwVc9BpZ8jFKagXxXRxT1",
+    "name": "Read",
+    "args": {
+     "file_path": "/tmp/trace-cc.txt"
+    },
+    "outcome": "ok",
+    "result": {
+     "output": "1\tclaude-code fixture\n2\t"
+    }
+   },
+   {
+    "key": "agent:52096fc0657b4e41a65846e3b9a01f75",
+    "kind": "agent",
+    "messageId": "52096fc0657b4e41a65846e3b9a01f75",
+    "text": "Steps complete. Results:\n\n1. **Bash output:** `fixture-cc` / `1787962517`\n2. **File written:** `/tmp/trace-cc.txt`\n3. **Read back:** `claude-code fixture`\n\n```python\nprint(\"claude-code fixture\")\n```\n\nCAPTURE COMPLETE\n\nFIXTURE COMPLETE",
+    "media": []
+   }
+  ],
+  "status": "idle"
+ }
+}

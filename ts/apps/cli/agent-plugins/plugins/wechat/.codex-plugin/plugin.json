@@ -1,0 +1,23 @@
+{
+  "name": "wechat",
+  "version": "1.0.0",
+  "description": "Let your AI agents read the WeChat chats you choose, from WeChat on your Mac. Uses your Mac permissions; agents can't send messages.",
+  "author": {
+    "name": "AgentSky"
+  },
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "WeChat",
+    "shortDescription": "Your agents read your WeChat chats",
+    "longDescription": "Reads WeChat on your Mac, so an agent can catch up on a chat, find what was agreed or prepare a reply for you to send. Once it is on, every chat can be read except the ones you turn off and official accounts. An agent sees the list of chats; verified owner reads use your Mac defaults unless explicitly limited. Agents can't send WeChat messages. History starts 30 days back. A plugin of your workspace that reads new messages, such as its own CRM, gets them as they arrive.",
+    "developerName": "AgentSky",
+    "category": "Messages",
+    "capabilities": [],
+    "defaultPrompt": [
+      "Catch me up on my WeChat chat with the supplier.",
+      "What did we agree on WeChat this week, and what still needs a reply?"
+    ],
+    "websiteURL": "https://agentsky.dev/plugins/wechat"
+  }
+}

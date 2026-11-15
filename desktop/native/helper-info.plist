@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <!-- Embedded into the helper binary: macOS kills a process that asks for
+       speech recognition or the microphone without these descriptions in
+       its own Info.plist, bundle or not. -->
+  <key>CFBundleIdentifier</key><string>dev.agentsky.desktop.helper</string>
+  <key>CFBundleName</key><string>AgentSky Helper</string>
+  <key>NSMicrophoneUsageDescription</key><string>AgentSky uses the microphone for dictation, and to record your side of a call for its notes.</string>
+  <key>NSAudioCaptureUsageDescription</key><string>AgentSky records what the other side of a call says, so its notes are written while you talk.</string>
+  <key>NSSpeechRecognitionUsageDescription</key><string>AgentSky turns speech into text on this Mac, for dictation and for call notes.</string>
+  <key>NSAppleEventsUsageDescription</key><string>AgentSky reads Mail and Notes only when you allow each app, and asks before creating a draft or note.</string>
+  <key>NSCalendarsUsageDescription</key><string>AgentSky reads your calendar when you allow it and asks before creating events.</string>
+  <key>NSCalendarsFullAccessUsageDescription</key><string>AgentSky reads your calendar when you allow it and asks before creating events.</string>
+  <key>NSRemindersUsageDescription</key><string>AgentSky reads reminders when you allow it and asks before creating one.</string>
+  <key>NSRemindersFullAccessUsageDescription</key><string>AgentSky reads reminders when you allow it and asks before creating one.</string>
+  <key>NSContactsUsageDescription</key><string>AgentSky reads only the contacts an agent requests after you allow Contacts.</string>
+</dict>
+</plist>

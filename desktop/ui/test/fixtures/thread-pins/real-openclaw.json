@@ -1,0 +1,66 @@
+{
+ "live": {
+  "items": [
+   {
+    "key": "user:user-local-openclaw-0",
+    "kind": "user",
+    "text": "FIXTURE CAPTURE SESSION — no external operations, do not open PRs or modify any repositories.\n\nComplete these steps in order:\n1. Run the shell command: echo 'fixture-openclaw' && date +%s\n2. Try to read the path /nonexistent/fixture-missing-openclaw.txt — this FAILS because the file does not exist. That failure is EXPECTED; observe the error and continue to step 3.\n3. Create a file named trace-openclaw.txt in your working directory containing exactly this one line: openclaw fixture\n4. Read trace-openclaw.txt back and quote its content.\n5. Finish with the single line: FIXTURE COMPLETE",
+    "media": []
+   },
+   {
+    "key": "agent:b1d894dfa34e4962ae3df8e8d66b0eb6",
+    "kind": "agent",
+    "messageId": "b1d894dfa34e4962ae3df8e8d66b0eb6",
+    "text": "Content of trace-openclaw.txt: \"openclaw fixture\"\n\nFIXTURE COMPLETE",
+    "media": []
+   },
+   {
+    "key": "user:user-local-openclaw-1",
+    "kind": "user",
+    "text": "Attach the file trace-openclaw.txt from your working directory to your reply as a media attachment, with the caption: openclaw fixture attachment.",
+    "media": []
+   },
+   {
+    "key": "agent:bb5bf3f706fc49d99b25da0302c95fc1",
+    "kind": "agent",
+    "messageId": "bb5bf3f706fc49d99b25da0302c95fc1",
+    "text": "openclaw fixture attachment",
+    "media": []
+   }
+  ],
+  "status": "idle",
+  "activity": "",
+  "runs": []
+ },
+ "history": {
+  "items": [
+   {
+    "key": "user:user-local-openclaw-0",
+    "kind": "user",
+    "text": "FIXTURE CAPTURE SESSION — no external operations, do not open PRs or modify any repositories.\n\nComplete these steps in order:\n1. Run the shell command: echo 'fixture-openclaw' && date +%s\n2. Try to read the path /nonexistent/fixture-missing-openclaw.txt — this FAILS because the file does not exist. That failure is EXPECTED; observe the error and continue to step 3.\n3. Create a file named trace-openclaw.txt in your working directory containing exactly this one line: openclaw fixture\n4. Read trace-openclaw.txt back and quote its content.\n5. Finish with the single line: FIXTURE COMPLETE",
+    "media": []
+   },
+   {
+    "key": "agent:b1d894dfa34e4962ae3df8e8d66b0eb6",
+    "kind": "agent",
+    "messageId": "b1d894dfa34e4962ae3df8e8d66b0eb6",
+    "text": "Content of trace-openclaw.txt: \"openclaw fixture\"\n\nFIXTURE COMPLETE",
+    "media": []
+   },
+   {
+    "key": "user:user-local-openclaw-1",
+    "kind": "user",
+    "text": "Attach the file trace-openclaw.txt from your working directory to your reply as a media attachment, with the caption: openclaw fixture attachment.",
+    "media": []
+   },
+   {
+    "key": "agent:bb5bf3f706fc49d99b25da0302c95fc1",
+    "kind": "agent",
+    "messageId": "bb5bf3f706fc49d99b25da0302c95fc1",
+    "text": "openclaw fixture attachment",
+    "media": []
+   }
+  ],
+  "status": "idle"
+ }
+}

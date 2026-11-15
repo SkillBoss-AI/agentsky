@@ -1,0 +1,53 @@
+{
+  "options": {
+    "agents": [
+      {
+        "agentType": "codex",
+        "name": "Codex",
+        "acp": false,
+        "ask": true,
+        "defaultModel": "gpt-5.6-sol",
+        "paidBy": null,
+        "paid_by": { "payer": "wallet", "plan": null, "name": null, "account_id": null, "account_label": null, "reason": "auto_default" },
+        "models": [
+          { "id": "gpt-5.6-sol", "name": "GPT-5.6 Sol", "efforts": [{ "value": "medium", "name": "Medium" }], "defaultEffort": "medium", "plan": "chatgpt", "paid_by": { "payer": "wallet", "plan": null, "name": null, "account_id": null, "account_label": null, "reason": "auto_default" }, "maker": null, "group": null, "price": null },
+          { "id": "gpt-5.6-luna", "name": "GPT-5.6 Luna", "efforts": [], "defaultEffort": null, "plan": "chatgpt", "paid_by": { "payer": "wallet", "plan": null, "name": null, "account_id": null, "account_label": null, "reason": "auto_default" }, "maker": null, "group": null, "price": null }
+        ]
+      },
+      {
+        "agentType": "cursor",
+        "name": "Cursor",
+        "acp": true,
+        "ask": false,
+        "defaultModel": "kimi-k2.7-code",
+        "paidBy": null,
+        "paid_by": { "payer": "wallet", "plan": null, "name": null, "account_id": null, "account_label": null, "reason": "auto_default" },
+        "models": [
+          { "id": "kimi-k2.7-code", "name": "Kimi K2.7 Code", "efforts": [], "defaultEffort": null, "plan": null, "paid_by": { "payer": "wallet", "plan": null, "name": null, "account_id": null, "account_label": null, "reason": "auto_default" }, "maker": null, "group": null, "price": null },
+          { "id": "harness-default", "name": "Cursor's own model", "efforts": [], "defaultEffort": null, "plan": "cursor", "paid_by": { "payer": "none", "plan": null, "name": null, "account_id": null, "account_label": null, "reason": "explicit" }, "maker": null, "group": null, "price": null }
+        ]
+      },
+      {
+        "agentType": "opencode",
+        "name": "OpenCode",
+        "acp": false,
+        "ask": false,
+        "defaultModel": "deepseek/deepseek-v4",
+        "paidBy": null,
+        "paid_by": { "payer": "wallet", "plan": null, "name": null, "account_id": null, "account_label": null, "reason": "auto_default" },
+        "models": [
+          { "id": "deepseek/deepseek-v4", "name": "DeepSeek V4", "efforts": [], "defaultEffort": null, "plan": null, "paid_by": { "payer": "wallet", "plan": null, "name": null, "account_id": null, "account_label": null, "reason": "auto_default" }, "maker": "DeepSeek", "group": "DeepSeek · via OpenRouter", "price": { "input": 0.3, "output": 1.2, "text": "$0.30 / $1.20 per M" } }
+        ]
+      }
+    ]
+  },
+  "accounts": {
+    "cursor": { "name": "Cursor", "ownAccountModels": ["harness-default"], "modes": [] },
+    "gemini": { "name": "Gemini CLI", "ownAccountModels": ["harness-default"], "modes": [] }
+  },
+  "offers": [
+    { "agentType": "codex", "models": ["gpt-5.6-sol", "gpt-5.6-luna"], "ownAccount": [] },
+    { "agentType": "cursor", "models": ["kimi-k2.7-code", "harness-default"], "ownAccount": ["harness-default"] },
+    { "agentType": "opencode", "models": ["deepseek/deepseek-v4"], "ownAccount": [] }
+  ]
+}

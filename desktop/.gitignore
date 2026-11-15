@@ -1,0 +1,9 @@
+node_modules/
+dist/
+native/agentsky-helper
+.DS_Store
+native/speech-runtime/
+native/sqlcipher/
+build/
+docs/generated/
+native/agentsky-private-helper

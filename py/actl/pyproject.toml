@@ -1,0 +1,19 @@
+[project]
+name = "actl"
+license = "Apache-2.0"
+version = "0.2.0"
+description = "The agent control CLI: installed in every pod, lets the agent call back into the platform (RFC-0019)."
+requires-python = ">=3.11"
+# Stays dependency-light by design: pure-Python only, vendored into the zipapp
+# artifact at build time (RFC-0019 §3). Stdlib covers the current surface.
+dependencies = []
+
+[project.scripts]
+actl = "actl.cli:entry"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/actl"]

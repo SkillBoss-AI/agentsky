@@ -1,0 +1,212 @@
+/* The app's one floating surface. Every menu (menu.mjs, drawn as the web's
+   uikit Menu and Select: 32px rows with a soft highlight and a check on the
+   chosen row) and every anchored popover (`Popover` in parts.mjs, the
+   composer's pickers, the chat cost readout) is this panel: opaque
+   --popover fill, the overlay shadow, the menu radius, UI type. A feature
+   sets only where it sits and how wide it is. */
+
+.menu,
+.popover {
+  border-radius: var(--radius-card);
+  background: var(--popover);
+  box-shadow: var(--shadow-overlay);
+  color: var(--ink);
+  font-size: var(--text-ui);
+}
+
+/* An anchored popover opens above its trigger by default; .is-below and
+   .is-end place it under the trigger, start- or end-aligned. */
+.popover {
+  position: absolute;
+  bottom: calc(100% + var(--gap-sm));
+  left: 0;
+  z-index: var(--z-popover);
+  display: flex;
+  flex-direction: column;
+  width: 296px;
+  max-height: min(320px, 46vh);
+  overflow: hidden;
+  outline: none;
+}
+
+.popover:is(.is-below, .is-end) {
+  top: calc(100% + var(--gap-sm));
+  bottom: auto;
+}
+
+.popover.is-end {
+  right: 0;
+  left: auto;
+}
+
+.menu-layer {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-popover);
+  pointer-events: none;
+}
+
+.menu {
+  position: fixed;
+  display: flex;
+  flex-direction: column;
+  min-width: 208px;
+  max-width: calc(100vw - 16px);
+  padding: var(--space-1);
+  overflow-y: auto;
+  outline: none;
+  pointer-events: auto;
+  opacity: 0;
+  transform: scale(0.98);
+  transform-origin: top left;
+  transition: opacity var(--dur-snap) var(--ease-standard), transform var(--dur-snap) var(--ease-standard);
+  user-select: none;
+}
+
+.menu.is-open {
+  opacity: 1;
+  transform: none;
+}
+
+.menu-item {
+  display: flex;
+  min-height: 32px;
+  flex: none;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-card);
+  font-weight: 500;
+  cursor: default;
+}
+
+.menu-item.is-indented {
+  padding-left: var(--space-3);
+}
+
+.menu-item.is-active {
+  background: var(--surface);
+}
+
+.menu-item.is-disabled {
+  color: var(--placeholder);
+  background: transparent;
+}
+
+.menu-label {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+}
+
+.menu-label > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.menu-label small {
+  color: var(--muted-ink);
+  font-size: var(--text-meta);
+  font-weight: 400;
+}
+
+.menu-check {
+  width: 14px;
+  height: 14px;
+  flex: none;
+  color: var(--ink);
+}
+
+.menu-heading {
+  flex: none;
+  padding: var(--space-2) var(--space-2) var(--space-1);
+  color: var(--muted-ink);
+  font-size: var(--text-meta);
+  font-weight: 500;
+}
+
+.menu-separator {
+  height: 1px;
+  flex: none;
+  margin: var(--space-1) 0;
+  background: var(--line);
+}
+
+select.is-menu-open {
+  outline: none;
+}
+
+.menu-icon {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  object-fit: contain;
+}
+
+@media (prefers-color-scheme: dark) {
+  .menu-icon.is-inverted {
+    filter: invert(1);
+  }
+}
+
+.menu-item.is-danger {
+  color: var(--danger);
+}
+
+span.menu-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* What a row says at its end (a balance, "Connected", app logos), and the
+   chevron of a row that opens a submenu beside it. */
+.menu-trail {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: var(--space-micro);
+  color: var(--faint);
+  font-size: var(--text-meta);
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+
+.menu-trail img {
+  width: 14px;
+  height: 14px;
+  object-fit: contain;
+}
+
+.menu-trail.is-on,
+.menu-trail .is-on {
+  color: var(--success);
+}
+
+.menu-chevron {
+  flex: none;
+  color: var(--muted-ink);
+}
+
+.menu-item[aria-expanded="true"] {
+  background: var(--surface);
+}
+
+span.menu-icon:has(> .workspace-tile) {
+  width: 20px;
+  height: 20px;
+}
+
+.menu.is-inline-detail .menu-label {
+  flex-direction: row;
+  align-items: baseline;
+  gap: var(--space-2);
+}
+
+.menu.is-inline-detail .menu-label small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

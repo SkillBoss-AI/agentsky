@@ -1,0 +1,258 @@
+/* Chat channel tiles, two per row, and the popup that connects one */
+
+.channels-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-2);
+}
+
+.channel-tile {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  min-width: 0;
+}
+
+.channel-tile-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.channel-tile-logo {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-control);
+  background: var(--panel);
+  flex: none;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.channel-tile-logo img {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+}
+
+.channel-tile-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.channel-tile-blurb {
+  font-size: var(--text-meta);
+  color: var(--muted-ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.channel-tile-name {
+  min-width: 0;
+  font-size: var(--text-ui);
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.channel-tile-state {
+  display: inline-flex;
+  flex: none;
+  align-self: flex-start;
+  align-items: center;
+  gap: var(--gap-xs);
+  color: var(--success);
+  font-size: var(--text-meta);
+  font-weight: 500;
+}
+
+.channel-tile-chats {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-micro);
+  margin: 0;
+  padding: 0 0 0 40px;
+  list-style: none;
+}
+
+.channel-tile-chats li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.channel-tile-chats li > span {
+  flex: 1;
+  min-width: 0;
+  font-size: var(--text-meta);
+  color: var(--secondary-ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* What sits under a tile's text lines up with that text: past the 32px mark and its 8px gap. */
+.channel-tile-action,
+.channel-tile > .state-inline {
+  margin-left: calc(var(--space-6) + var(--space-2));
+}
+
+.channel-tile-action {
+  align-self: flex-start;
+  margin-top: auto;
+}
+
+.channel-tile > .state-inline {
+  font-size: var(--text-meta);
+}
+
+.channel-connect-steps {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.channel-connect-qr {
+  align-self: center;
+  width: 128px;
+  height: 128px;
+  padding: var(--space-1);
+  border-radius: var(--radius-control);
+  background: var(--paper);
+}
+
+.channel-connect-qr svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.channel-connect-code {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-control);
+  background: var(--panel);
+  font-family: var(--font-code);
+  font-size: var(--text-meta);
+  cursor: pointer;
+}
+
+.channel-connect-code svg {
+  flex: none;
+  color: var(--muted-ink);
+}
+
+.channel-connect-code-text {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--ink);
+}
+
+.channel-waiting {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  margin: 0;
+  text-align: center;
+  font-size: var(--text-meta);
+  color: var(--muted-ink);
+}
+
+/* The popup's numbered steps */
+
+.channel-connect-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-md);
+  margin: 0 0 var(--gap-md);
+  padding: 0;
+  list-style: none;
+}
+
+.channel-connect-list li {
+  display: flex;
+  gap: var(--space-3);
+}
+
+.channel-connect-number {
+  display: grid;
+  flex: none;
+  width: 20px;
+  height: 20px;
+  place-items: center;
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  color: var(--secondary-ink);
+  font-size: var(--text-meta);
+  font-weight: 500;
+}
+
+.channel-connect-step {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.channel-connect-step > span {
+  color: var(--muted-ink);
+  font-size: var(--text-meta);
+}
+
+.channel-connect-step .channel-connect-qr {
+  align-self: flex-start;
+  border: 1px solid var(--line);
+}
+
+.channel-connect-step .ui-button {
+  align-self: flex-start;
+}
+
+.channel-connect-step .channel-connect-code {
+  border: 1px solid var(--line);
+  text-align: left;
+  background: var(--surface);
+}
+
+.channel-connect-done {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+
+.channel-connect-done p {
+  margin: 0;
+  color: var(--secondary-ink);
+}
+
+.channel-connect-done strong {
+  color: var(--ink);
+}
+
+.channel-connect-done-mark {
+  display: grid;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  place-items: center;
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--success) 14%, transparent);
+  color: var(--success);
+}

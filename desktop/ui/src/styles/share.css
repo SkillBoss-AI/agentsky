@@ -1,0 +1,483 @@
+/* Thread sharing (the header Share button and dialog) and Preview annotation (the comment card and toolbar). */
+
+.share-dialog .ui-dialog-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.share-dialog-foot {
+  display: flex;
+  flex: 1;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin-left: calc(-1 * var(--space-3));
+}
+
+.share-version {
+  padding-left: 44px;
+}
+
+.share-select.share-select-small {
+  font-size: var(--text-meta);
+  font-weight: 400;
+}
+
+.share-emails {
+  width: 100%;
+  height: 36px;
+  font-size: var(--text-prose);
+}
+
+.share-start {
+  align-self: flex-start;
+}
+
+.share-subject {
+  margin: 0;
+  overflow: hidden;
+  color: var(--secondary-ink);
+  font-size: var(--text-ui);
+  line-height: var(--text-ui--line-height);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.share-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.share-copy {
+  margin-left: auto;
+  border-radius: var(--radius-pill);
+}
+
+.share-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.share-heading {
+  margin: var(--space-2) 0 var(--space-1);
+  font-size: var(--text-prose);
+  font-weight: 500;
+}
+
+.share-people {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-micro);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.share-people li,
+.share-level {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-1) 0;
+}
+
+.share-avatar {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  color: var(--secondary-ink);
+  font-size: var(--text-meta);
+  font-weight: 500;
+}
+
+.share-avatar.is-owner {
+  background: var(--brand);
+  color: var(--primary-ink);
+  font-weight: 500;
+}
+
+.share-person {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  font-size: var(--text-ui);
+}
+
+.share-person > * {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.share-person small,
+.share-role,
+.share-note {
+  color: var(--muted-ink);
+  font-size: var(--text-meta);
+}
+
+.share-role {
+  flex: none;
+}
+
+.share-person .share-notified {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  color: var(--success);
+}
+
+.share-person .share-not-notified {
+  color: var(--ast-warning);
+}
+
+.share-note,
+.share-alert {
+  margin: 0;
+}
+
+.share-alert {
+  color: var(--danger);
+  font-size: var(--text-meta);
+}
+
+.share-level-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-micro);
+  min-width: 0;
+}
+
+/* Every Share picker sizes to its chosen option and keeps a fixed gutter for its chevron; a role picker at the end of a
+   person's or the workspace's row takes one common width with its words and chevron flush to the row's right edge. */
+.share-select {
+  align-self: flex-start;
+  max-width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--text-prose);
+  font-weight: 500;
+}
+
+select.share-select {
+  field-sizing: content;
+  padding-right: var(--space-5);
+  appearance: none;
+  background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='5' viewBox='0 0 8 5'%3E%3Cpath d='M1 1l3 3 3-3' fill='none' stroke='%23888' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right var(--space-1) center;
+  text-overflow: ellipsis;
+}
+
+/* Every row's access (a person's, a guest's, the workspace's or the link's) is one compact kit Select, the web's bare
+   one, at the row's end, whether it offers a choice or holds the only one. */
+select.share-access {
+  flex: none;
+  align-self: center;
+  field-sizing: content;
+  margin-left: auto;
+  box-shadow: none;
+  background-color: transparent;
+  color: var(--muted-ink);
+  font-size: var(--text-meta);
+}
+
+/* Which logins are shared is the same compact picker as a row's access, under its switch. */
+select.share-select[data-share-logins-sites] {
+  box-shadow: none;
+  background-color: transparent;
+  color: var(--muted-ink);
+  font-size: var(--text-meta);
+  font-weight: 400;
+}
+
+/* The level itself ("Everyone in Acme") reads as the row's name with a chevron, not as a second access box. */
+.share-level-text > select.share-select {
+  box-shadow: none;
+  background-color: transparent;
+}
+
+.share-level-name {
+  font-size: var(--text-prose);
+  font-weight: 500;
+}
+
+.share-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.annotation-bar {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: var(--space-2);
+  max-height: 45%;
+  padding: var(--space-2) var(--space-3) 0;
+  overflow-y: auto;
+  border-top: 1px solid var(--line);
+  background: var(--panel);
+}
+
+.annotation-hint,
+.annotation-error {
+  margin: 0;
+  color: var(--muted-ink);
+  font-size: var(--text-meta);
+}
+
+.annotation-error {
+  color: var(--danger);
+}
+
+.annotation-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-2);
+  border-radius: var(--radius-card);
+  background: var(--canvas);
+  box-shadow: var(--shadow-overlay);
+}
+
+.annotation-card:focus-within {
+  box-shadow: var(--shadow-focus), var(--shadow-overlay);
+}
+
+.annotation-card-targets {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.annotation-number {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 var(--space-1);
+  border-radius: var(--radius-pill);
+  background: var(--ast-info);
+  color: var(--on-color);
+  font-size: var(--text-meta);
+  font-weight: 500;
+}
+
+.annotation-field {
+  min-height: 56px;
+  max-height: 200px;
+  padding: var(--space-1) var(--space-2);
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--text-prose);
+  box-shadow: none;
+  resize: none;
+  outline: none;
+}
+
+.annotation-card-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.annotation-commit {
+  border-radius: var(--radius-pill);
+}
+
+.annotation-images {
+  display: flex;
+  gap: var(--space-2);
+  overflow-x: auto;
+}
+
+.annotation-image {
+  position: relative;
+  flex: none;
+}
+
+.annotation-image img {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-control);
+  object-fit: cover;
+}
+
+.annotation-image .ui-button {
+  position: absolute;
+  top: calc(-1 * var(--space-1));
+  right: calc(-1 * var(--space-2));
+  border-radius: var(--radius-pill);
+  background: var(--canvas);
+}
+
+.annotation-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-micro);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.annotation-list-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+  padding: var(--space-1) var(--space-2);
+  border: 0;
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--text-ui);
+  text-align: left;
+  cursor: default;
+}
+
+.annotation-list-item:hover {
+  background: var(--line);
+}
+
+.annotation-list-target {
+  flex: none;
+  max-width: 40%;
+  overflow: hidden;
+  color: var(--muted-ink);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.annotation-list-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.annotation-toolbar {
+  position: sticky;
+  bottom: 0;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-3);
+  height: 40px;
+  margin: 0 calc(-1 * var(--space-3));
+  padding: 0 var(--space-3);
+  border-top: 1px solid var(--line);
+  background: var(--panel);
+}
+
+.annotation-tools {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.annotation-status {
+  overflow: hidden;
+  color: var(--secondary-ink);
+  font-size: var(--text-meta);
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.annotation-send {
+  border-radius: var(--radius-pill);
+  font-weight: 500;
+}
+
+.annotation-thumb {
+  width: 32px;
+  height: 22px;
+  border-radius: var(--radius-tiny);
+  box-shadow: 0 0 0 1px var(--line-strong);
+  object-fit: cover;
+}
+
+.annotation-field:focus-visible {
+  outline: none;
+}
+
+.annotation-sent {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  max-width: 100%;
+}
+
+.annotation-sent summary {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  height: 28px;
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--line);
+  color: var(--secondary-ink);
+  font-size: var(--text-meta);
+  list-style: none;
+  cursor: default;
+}
+
+.annotation-sent summary::-webkit-details-marker {
+  display: none;
+}
+
+.annotation-sent-list {
+  width: 384px;
+  max-width: 100%;
+  margin: var(--space-1) 0 0;
+  padding: 0;
+  overflow: hidden;
+  border-radius: var(--radius-card);
+  background: var(--canvas);
+  box-shadow: var(--shadow-overlay);
+  list-style: none;
+}
+
+.annotation-sent-list li {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-2) var(--space-3);
+}
+
+.annotation-sent-list li + li {
+  border-top: 1px solid var(--line);
+}
+
+.annotation-sent-target {
+  color: var(--secondary-ink);
+  font-size: var(--text-meta);
+  overflow-wrap: anywhere;
+}
+
+.annotation-sent-list p {
+  margin: 0;
+  font-size: var(--text-ui);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}

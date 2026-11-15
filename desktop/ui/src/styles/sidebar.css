@@ -1,0 +1,934 @@
+/* The sidebar, drawn as the web's rail: a 48px header, New chat and the places, the thread list as
+   one-line rows under quiet section labels, and the account row. Then the comparison controls. */
+
+/* Native navigation follows Claude Code's narrow rail and comfortable row rhythm. */
+.sidebar {
+  /* Claude Code's sidebar: a light grey column (#f3f3f3 on white) against the white conversation, hover a step
+     darker and the open chat a rounded #dfdfdf band; mixed from the ink so dark mode follows. */
+  --rail-bg: color-mix(in srgb, var(--ink) 4.5%, var(--canvas));
+  --rail-hover: color-mix(in srgb, var(--ink) 8%, var(--canvas));
+  --rail-active: color-mix(in srgb, var(--ink) 12.5%, var(--canvas));
+  --rail-text-size: var(--text-prose);
+  --rail-row-height: var(--h-control);
+  --rail-label-size: var(--text-meta);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  border-right: 1px solid var(--line);
+  background: var(--rail-bg);
+  color: var(--rail-ink);
+  -webkit-app-region: drag;
+}
+
+.sidebar > * {
+  -webkit-app-region: no-drag;
+}
+
+.sidebar .nav-row {
+  font-size: var(--rail-text-size);
+  padding-inline: var(--space-3);
+}
+
+.sidebar-top {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--space-1);
+  height: var(--rail-header-height);
+  padding: 0 var(--space-3) 0 var(--space-4);
+  -webkit-app-region: drag;
+}
+
+.sidebar-top > * {
+  -webkit-app-region: no-drag;
+}
+
+.sidebar-top .sidebar-top-space {
+  flex: 1;
+  align-self: stretch;
+  -webkit-app-region: drag;
+}
+
+.rail-icon {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  flex: none;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--rail-muted);
+  cursor: default;
+}
+
+.rail-icon::after,
+.rail-filter::after {
+  content: "";
+  position: absolute;
+  inset: calc(-1 * var(--space-micro));
+}
+
+.rail-icon:hover,
+.rail-icon.is-on {
+  color: var(--ink);
+}
+
+.rail-scroll {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  padding: 0 var(--space-2) var(--space-3);
+  overflow-y: auto;
+}
+
+/* New chat and the places stay put while the chat list scrolls under them, as Claude's sidebar keeps its own
+   actions fixed; Sky's row sticks right below them. */
+.sidebar-nav {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-raised);
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: 1px;
+  background: var(--rail-bg);
+}
+
+.nav-new > span {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+
+.chat-list {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.chat-item.sky-chat {
+  position: sticky;
+  top: calc(var(--rail-row-height) * var(--rail-nav-rows, 4) + 1px * (var(--rail-nav-rows, 4) - 1));
+  z-index: var(--z-raised);
+  margin-top: var(--rail-section-gap);
+  background: var(--rail-bg);
+}
+
+/* Sky's row reads as one row of the rail: its mark in the 16px icon column, its name, and, when something of Sky's
+   waits on the person, a second line that says what. */
+.sky-row-mark {
+  display: inline-grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+
+.list-heading {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--space-1);
+  height: 28px;
+  margin: var(--rail-section-gap) 0 0;
+  padding: 0 var(--space-1) 0 var(--space-3);
+  color: var(--rail-muted);
+  font-size: var(--rail-label-size);
+  font-weight: 400;
+  line-height: 18px;
+}
+
+.list-heading > span:first-child {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rail-filter {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  flex: none;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-control);
+  background: none;
+  color: var(--rail-muted);
+}
+
+.rail-filter:hover,
+.rail-filter.is-on {
+  color: var(--ink);
+}
+
+.list-heading-row select:not(.rail-filter select) {
+  max-width: 150px;
+  height: 22px;
+  padding: 0 20px 0 var(--space-2);
+  border: 0;
+  border-radius: var(--radius-card);
+  appearance: none;
+  background: var(--line) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='5' viewBox='0 0 8 5'%3E%3Cpath d='M1 1l3 3 3-3' fill='none' stroke='%23888' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 7px center;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 400;
+  text-overflow: ellipsis;
+}
+
+.rail-note {
+  margin: 0;
+  padding: var(--space-3) var(--space-3) 0;
+  color: var(--faint);
+  font-size: var(--text-meta);
+}
+
+.chat-item {
+  position: relative;
+  flex: none;
+}
+
+.chat-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+  height: var(--rail-row-height);
+  padding: 0 var(--space-3);
+  border: 0;
+  border-radius: var(--rail-row-radius);
+  background: transparent;
+  color: var(--rail-ink);
+  font-size: var(--rail-text-size);
+  line-height: 20px;
+  text-align: left;
+  cursor: default;
+}
+
+.chat-row strong {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  font-weight: 400;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* A title is in the primary ink while the row holds something the person has not seen, else the secondary. */
+.chat-row strong {
+  color: var(--secondary-ink);
+}
+
+.chat-row.is-unread strong,
+.chat-row.is-selected strong,
+.sky-chat .chat-row strong {
+  color: var(--rail-ink);
+}
+
+/* A title that reads like another's keeps its suffix in view and gives way itself. */
+.row-title {
+  display: flex;
+  flex: 1;
+  align-items: baseline;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.chat-row .row-title > strong {
+  flex: 0 1 auto;
+}
+
+.row-suffix {
+  flex: none;
+  color: var(--muted-ink);
+  white-space: nowrap;
+}
+
+/* A row's actions take the place of its one status mark (ui.css .row-trail) on hover. */
+.chat-item:not(.sky-chat):hover .row-trail,
+.chat-item:not(.sky-chat):focus-within .row-trail {
+  display: none;
+}
+
+.chat-item:hover .chat-row:not(.is-selected),
+.team-row:hover {
+  background: var(--rail-hover);
+}
+
+.chat-row.is-selected {
+  background: var(--rail-active);
+  color: var(--rail-active-ink);
+}
+
+/* Sky's fixed row has no fill at rest, so it never reads as selected; Sky's own tint under the pointer, a step
+   deeper pressed and while Sky is open. */
+.chat-item.sky-chat .chat-row {
+  background: transparent;
+}
+
+.chat-item.sky-chat:hover .chat-row:not(.is-selected) {
+  background: var(--ast-sky-mid);
+}
+
+.chat-item.sky-chat .chat-row:active,
+.chat-item.sky-chat .chat-row.is-selected {
+  background: var(--ast-sky-strong);
+}
+
+/* While a row shows its actions, the row's own button ends where they begin, so no two controls share a box
+   (design rule overlap); the item draws the row's background behind the actions so the row still reads as one. */
+.chat-item:not(.sky-chat):is(:hover, :focus-within) .chat-row {
+  width: calc(100% - 2 * 28px - var(--space-1));
+  /* The item paints the row's background once, under the button and the actions alike; the rail colours are
+     translucent, so a second coat on the button would read as a seam where the actions begin. */
+  background: transparent;
+}
+
+.chat-item:not(.sky-chat):is(:hover, :focus-within) {
+  border-radius: var(--rail-row-radius);
+  background: var(--rail-hover);
+}
+
+.chat-item:not(.sky-chat):is(:hover, :focus-within):has(.chat-row.is-selected) {
+  background: var(--rail-active);
+}
+
+.chat-item.is-run .chat-row {
+  padding-inline-start: 24px;
+}
+
+.chat-trailing {
+  flex: none;
+  order: 3;
+  color: var(--faint);
+  font-size: var(--text-meta);
+}
+
+.row-actions {
+  position: absolute;
+  top: 50%;
+  right: var(--space-1);
+  display: none;
+  align-items: center;
+  transform: translateY(-50%);
+}
+
+.chat-item:hover .row-actions,
+.chat-item:focus-within .row-actions {
+  display: flex;
+}
+
+/* Where a row comes from (this Mac, a teammate): a quiet icon, not a button. */
+.row-action.row-source,
+.row-action.row-source:hover {
+  background: transparent;
+  color: var(--faint);
+}
+
+.row-action {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--muted-ink);
+  cursor: default;
+}
+
+.row-action:hover {
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.rename-field {
+  flex: 1;
+  min-width: 0;
+  height: 20px;
+  padding: 0 var(--space-1);
+  border: 0;
+  border-radius: var(--radius-tiny);
+  outline: 2px solid color-mix(in oklab, var(--brand) 55%, transparent);
+  background: var(--panel);
+  color: var(--ink);
+  font: inherit;
+  user-select: text;
+}
+
+.rail-footer {
+  display: flex;
+  flex: none;
+  align-items: center;
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  border-top: 1px solid var(--line);
+  background: transparent;
+}
+
+.rail-footer-row {
+  --footer-ease: cubic-bezier(0.2, 0, 0, 1);
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+  margin: calc(-1 * var(--space-1));
+  padding: var(--space-1);
+}
+
+.account,
+.footer-pill {
+  display: flex;
+  flex: 0 1 36px;
+  align-items: center;
+  min-width: 36px;
+  height: 36px;
+  overflow: hidden;
+  border-radius: var(--radius-pill);
+  font: inherit;
+  font-size: var(--text-ui);
+  white-space: nowrap;
+  cursor: default;
+  transition: flex-grow 0.3s var(--footer-ease), background-color 0.3s var(--footer-ease), padding 0.3s var(--footer-ease);
+}
+
+.account {
+  flex-grow: 1;
+  gap: 0;
+  padding: 0 var(--space-1) 0 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  text-align: left;
+}
+
+.account.is-folded {
+  flex-grow: 0;
+}
+
+.account:hover {
+  background: var(--rail-hover);
+}
+
+.account-face {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  flex: none;
+  place-items: center;
+}
+
+.account-face .account-avatar,
+.account-face .account-badge {
+  width: var(--space-5);
+  height: var(--space-5);
+}
+
+.account-face .account-badge {
+  background: color-mix(in srgb, var(--ink) 9%, var(--rail-bg));
+  box-shadow: inset 0 0 0 1px var(--line);
+  color: var(--ink);
+}
+
+.footer-pill {
+  justify-content: center;
+  padding: 0 var(--space-2);
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.footer-pill:hover,
+.footer-pill.is-engaged {
+  background: var(--rail-hover);
+}
+
+.footer-pill.is-engaged {
+  flex-grow: 1;
+  justify-content: flex-start;
+  padding: 0 var(--space-2) 0 var(--space-3);
+}
+
+.footer-pill .icon {
+  flex: none;
+}
+
+.footer-label {
+  display: block;
+  min-width: 0;
+  max-width: 0;
+  margin-left: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  opacity: 0;
+  transition: max-width 0.3s var(--footer-ease), opacity 0.15s var(--footer-ease), margin-left 0.3s var(--footer-ease);
+}
+
+.footer-pill.is-engaged .footer-label {
+  max-width: 200px;
+  margin-left: var(--space-2);
+  opacity: 1;
+  transition-delay: 0s, 0.12s, 0s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .account,
+  .footer-pill,
+  .footer-label {
+    transition: none;
+  }
+}
+
+.account-name {
+  min-width: 0;
+  margin-left: var(--space-1);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transition: opacity 0.15s var(--footer-ease) 0.12s, margin-left 0.3s var(--footer-ease);
+}
+
+.account.is-folded .account-name {
+  max-width: 0;
+  margin-left: 0;
+  opacity: 0;
+  transition-delay: 0s;
+}
+
+.workspace-switcher {
+  margin-top: var(--rail-section-gap);
+}
+
+.workspace-switcher + .chat-list > .list-heading:first-child {
+  margin-top: 0;
+}
+
+.agent-switcher {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-1) var(--space-4);
+  border-bottom: 1px solid var(--line);
+  font-size: var(--text-meta);
+}
+
+.send-to {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-left: auto;
+  color: var(--muted-ink);
+}
+
+.compare-control {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.agent-switcher .remove-agent {
+  font-size: var(--text-meta);
+}
+
+.compare-vote {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-4);
+  border-bottom: 1px solid var(--line);
+  font-size: var(--text-meta);
+}
+
+.compare-vote.is-decided strong {
+  font-weight: 500;
+}
+
+.compare-vote.is-locked,
+.compare-vote.is-ready {
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-4);
+  background: var(--canvas);
+}
+
+.compare-vote.is-locked {
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.compare-vote p {
+  margin: 0;
+}
+
+.compare-seats {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-1) var(--space-3);
+  color: var(--muted-ink);
+  font-size: var(--text-meta);
+}
+
+.compare-seats > span {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.seat-dot.is-working {
+  background: var(--brand);
+}
+
+.seat-dot.is-asking {
+  background: var(--ink);
+}
+
+.seat-dot.is-done {
+  background: var(--success);
+}
+
+.compare-ballot-row,
+.compare-why-row,
+.compare-rank {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+}
+
+.compare-ballot-row > strong {
+  font-weight: var(--font-weight-medium, 500);
+}
+
+.compare-ballot {
+  display: inline-flex;
+  gap: var(--space-micro);
+  padding: var(--space-micro);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+}
+
+.compare-ballot > button {
+  height: 28px;
+  padding: 0 var(--space-3);
+  border: 0;
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--muted-ink);
+}
+
+.compare-ballot > button:hover {
+  color: var(--ink);
+}
+
+.compare-ballot > button.is-on {
+  background: var(--ink);
+  color: var(--panel);
+  font-weight: var(--font-weight-medium, 500);
+}
+
+.compare-rank-seats {
+  display: inline-flex;
+  gap: var(--space-2);
+  padding: var(--space-1);
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--radius-control);
+}
+
+.compare-rank-seat,
+.rank-slot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 36px;
+  height: 32px;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  background: var(--panel);
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.compare-rank-seat.is-placed {
+  opacity: 0.6;
+}
+
+.compare-rank-places {
+  display: inline-flex;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.compare-rank-places li {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.rank-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: var(--radius-pill);
+  background: var(--muted);
+  color: var(--muted-ink);
+  font-size: var(--text-meta);
+  font-weight: 500;
+}
+
+.rank-number.is-first,
+.rank-slot.is-filled.is-first {
+  background: var(--ink);
+  color: var(--panel);
+}
+
+.rank-slot {
+  width: 36px;
+  padding: 0;
+  border: 2px dashed var(--line-strong);
+  background: transparent;
+}
+
+.rank-slot.is-first {
+  border-color: var(--ink);
+}
+
+.rank-slot.is-filled {
+  border-style: solid;
+}
+
+.compare-reveal {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-left: auto;
+}
+
+.compare-why {
+  display: flex;
+  flex: 1;
+  min-width: 240px;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 0 var(--space-1);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  background: var(--panel);
+}
+
+.compare-why.is-listening {
+  border-color: var(--destructive);
+}
+
+.compare-why input {
+  flex: 1;
+  min-width: 0;
+  height: 28px;
+  border: 0;
+  background: transparent;
+  outline: none;
+}
+
+.compare-why .is-over {
+  color: var(--destructive);
+}
+
+.compare-talk {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  color: var(--muted-ink);
+  white-space: nowrap;
+}
+
+.compare-flag {
+  font-size: var(--text-meta);
+}
+
+.compare-choices {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin-left: auto;
+}
+
+.compare-names {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-left: auto;
+}
+
+.compare-name {
+  padding: var(--space-micro) var(--space-2);
+  border-radius: var(--radius-card);
+  background: var(--line);
+  color: var(--muted-ink);
+}
+
+.compare-name.is-winner {
+  color: var(--ink);
+  font-weight: 500;
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+}
+
+.compare-columns {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+
+.compare-column {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
+.compare-column + .compare-column {
+  border-left: 1px solid var(--line);
+}
+
+.compare-head {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-4);
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: transparent;
+  color: var(--muted-ink);
+  font: inherit;
+  font-size: var(--text-meta);
+  text-align: left;
+}
+
+.compare-column.is-focused .compare-head {
+  color: var(--ink);
+  background: var(--line);
+}
+
+.compare-head strong {
+  overflow: hidden;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.compare-letter {
+  color: var(--muted-ink);
+}
+
+.compare-messages {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.compare-messages .messages-inner {
+  padding: var(--space-3) var(--space-4) var(--space-2);
+}
+
+/* The account menu the bottom row opens, as the web's: the workspace choice lives here. */
+
+.rail-footer {
+  position: relative;
+}
+
+.account.is-open {
+  background: var(--rail-hover);
+}
+
+.account-workspace {
+  color: var(--faint);
+}
+
+.account-menu-icon {
+  display: grid;
+  width: 20px;
+  height: 20px;
+  flex: none;
+  place-items: center;
+  color: var(--muted-ink);
+}
+
+.workspace-tile {
+  display: grid;
+  width: 20px;
+  height: 20px;
+  flex: none;
+  place-items: center;
+  border-radius: var(--radius-tiny);
+  color: var(--on-color);
+  font-size: var(--text-meta);
+  font-weight: 500;
+}
+
+.account-avatar {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  border-radius: var(--radius-pill);
+  object-fit: cover;
+  box-shadow: 0 0 0 1px var(--line);
+}
+
+.account-app-logos {
+  display: flex;
+  align-items: center;
+  gap: var(--space-micro);
+}
+
+.account-app-logos img {
+  width: 14px;
+  height: 14px;
+  object-fit: contain;
+}
+
+
+.list-heading-link {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  align-self: stretch;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.list-heading-link:hover,
+.list-heading-link[aria-current="page"] {
+  color: var(--ink);
+}

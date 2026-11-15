@@ -1,0 +1,28 @@
+.step-mark[data-outcome="cancelled"],
+.step.is-cancelled .step-mark,
+.tool.is-cancelled .step-mark {
+  color: var(--muted-ink);
+}
+
+.step-mark[data-outcome="error"] {
+  color: var(--danger);
+}
+
+.step-ending {
+  flex: 0 1000 auto;
+  min-width: 4em;
+  max-width: 60%;
+  margin-left: var(--space-2);
+  overflow: hidden;
+  font-size: var(--text-meta);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.step-ending.is-error {
+  color: var(--danger);
+}
+
+.step-ending.is-cancelled {
+  color: var(--muted-ink);
+}

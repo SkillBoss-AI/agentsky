@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "plugins": {
+    "meetings": {
+      "components": {
+        "skills": [
+          {
+            "name": "agentsky-meetings",
+            "description": "AI meeting notes for every call you take on your Mac, from WeChat and Zoom to Lark and Teams: transcribed on your Mac, named from your calendar."
+          },
+          {
+            "name": "meeting-notes"
+          }
+        ]
+      }
+    },
+    "wechat": {
+      "components": {
+        "skills": [
+          {
+            "name": "agentsky-wechat",
+            "description": "Let your AI agents read the WeChat chats you choose, from WeChat on your Mac. Uses your Mac permissions; agents can't send messages."
+          }
+        ]
+      }
+    },
+    "computer-use": {
+      "components": {
+        "skills": [
+          {
+            "name": "agentsky-computer-use",
+            "description": "Let AI agents use the apps on your Mac in the background, without taking your pointer. Uses your account’s Mac permissions; Esc stops them."
+          }
+        ]
+      }
+    },
+    "apps": {
+      "components": {
+        "skills": [
+          {
+            "name": "agentsky-apps",
+            "description": "Let your agents read and add to Mail, Calendar, Contacts, Notes and Reminders on your Mac. Mail is drafts only: agents never send."
+          }
+        ]
+      }
+    },
+    "crm": {
+      "components": {
+        "skills": [
+          {
+            "name": "agentsky-crm",
+            "description": "The workspace's own CRM, fed by your calls and WeChat chats."
+          }
+        ]
+      }
+    }
+  }
+}

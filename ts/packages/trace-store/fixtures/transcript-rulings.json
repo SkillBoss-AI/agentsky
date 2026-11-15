@@ -1,0 +1,812 @@
+[
+ {
+  "id": "terminal-error",
+  "title": "A session.error with no retry",
+  "ruling": "Web set an error and drew no row; the Mac drew an error row and kept its status. Now both: an error row where it happened, and the turn ends.",
+  "events": [
+   {
+    "type": "user.message",
+    "id": "u1",
+    "messageId": "u1",
+    "parts": [
+     {
+      "type": "text",
+      "index": 0,
+      "text": "go"
+     }
+    ]
+   },
+   {
+    "type": "session.error",
+    "id": "e1",
+    "messageId": "e1",
+    "error": {
+     "type": "server_error",
+     "message": "Boom"
+    }
+   }
+  ],
+  "expected": {
+   "rows": [
+    {
+     "k": "user",
+     "text": "go"
+    },
+    {
+     "k": "error",
+     "text": "Boom"
+    }
+   ],
+   "running": false,
+   "activity": ""
+  }
+ },
+ {
+  "id": "retrying-error-no-message",
+  "title": "A retrying session.error with no message",
+  "ruling": "Web read an empty status; the Mac read 'Retrying'. Now both read 'Retrying…'.",
+  "events": [
+   {
+    "type": "session.error",
+    "id": "e1",
+    "messageId": "e1",
+    "error": {
+     "type": "overloaded",
+     "message": "",
+     "retry_status": "retrying"
+    }
+   }
+  ],
+  "expected": {
+   "rows": [],
+   "running": false,
+   "activity": "Retrying…"
+  }
+ },
+ {
+  "id": "idle-stop-reason",
+  "title": "Going idle with a stop reason",
+  "ruling": "Web drew nothing; the Mac drew the stop reason. Now both draw it.",
+  "events": [
+   {
+    "type": "session.status_running",
+    "id": "r1",
+    "messageId": "r1"
+   },
+   {
+    "type": "session.status_idle",
+    "id": "i1",
+    "messageId": "i1",
+    "stop_reason": {
+     "type": "retries_exhausted"
+    }
+   }
+  ],
+  "expected": {
+   "rows": [
+    {
+     "k": "note",
+     "text": "The agent ran into an error and stopped. Send a message to try again."
+    }
+   ],
+   "running": false,
+   "activity": ""
+  }
+ },
+ {
+  "id": "interrupt",
+  "title": "A user.interrupt while running",
+  "ruling": "Web said 'Stopping…' with no row; the Mac drew 'Stopped' with no activity. Now both: a 'Stopped' row, and 'Stopping…' until the idle.",
+  "events": [
+   {
+    "type": "session.status_running",
+    "id": "r1",
+    "messageId": "r1"
+   },
+   {
+    "type": "user.interrupt",
+    "id": "s1",
+    "messageId": "s1"
+   }
+  ],
+  "expected": {
+   "rows": [
+    {
+     "k": "note",
+     "text": "Stopped"
+    }
+   ],
+   "running": true,
+   "activity": "Stopping…"
+  }
+ },
+ {
+  "id": "redelivered-message",
+  "title": "The same agent.message delivered again with different text",
+  "ruling": "Web kept the first text; the Mac replaced it. Now both replace it in place. Agent words while nothing runs read as a turn in progress on both sides.",
+  "events": [
+   {
+    "type": "agent.message",
+    "id": "m1",
+    "messageId": "m1",
+    "parts": [
+     {
+      "type": "text",
+      "index": 0,
+      "text": "first"
+     }
+    ]
+   },
+   {
+    "type": "agent.message",
+    "id": "m1",
+    "messageId": "m1",
+    "parts": [
+     {
+      "type": "text",
+      "index": 0,
+      "text": "second, longer"
+     }
+    ]
+   }
+  ],
+  "expected": {
+   "rows": [
+    {
+     "k": "agent",
+     "text": "second, longer"
+    }
+   ],
+   "running": true,
+   "activity": ""
+  }
+ },
+ {
+  "id": "call-id-reused",
+  "title": "One call id used across two turns",
+  "ruling": "Web drew two rows; the Mac drew one, in the first turn. Now both draw one row per turn.",
+  "events": [
+   {
+    "type": "user.message",
+    "id": "u1",
+    "messageId": "u1",
+    "parts": [
+     {
+      "type": "text",
+      "index": 0,
+      "text": "one"
+     }
+    ]
+   },
+   {
+    "type": "agent.tool_use",
+    "id": "t1",
+    "messageId": "t1",
+    "part": {
+     "type": "tool_call",
+     "index": 0,
+     "call_id": "c",
+     "tool_name": "Read",
+     "args": {
+      "path": "a"
+     }
+    }
+   },
+   {
+    "type": "agent.tool_result",
+    "id": "t1r",
+    "messageId": "t1r",
+    "part": {
+     "type": "tool_result",
+     "index": 0,
+     "call_id": "c",
+     "tool_name": "Read",
+     "status": "ok",
+     "result": {
+      "text": "A"
+     }
+    }
+   },
+   {
+    "type": "user.message",
+    "id": "u2",
+    "messageId": "u2",
+    "parts": [
+     {
+      "type": "text",
+      "index": 0,
+      "text": "two"
+     }
+    ]
+   },
+   {
+    "type": "agent.tool_use",
+    "id": "t2",
+    "messageId": "t2",
+    "part": {
+     "type": "tool_call",
+     "index": 0,
+     "call_id": "c",
+     "tool_name": "Read",
+     "args": {
+      "path": "b"
+     }
+    }
+   },
+   {
+    "type": "agent.tool_result",
+    "id": "t2r",
+    "messageId": "t2r",
+    "part": {
+     "type": "tool_result",
+     "index": 0,
+     "call_id": "c",
+     "tool_name": "Read",
+     "status": "ok",
+     "result": {
+      "text": "B"
+     }
+    }
+   }
+  ],
+  "expected": {
+   "rows": [
+    {
+     "k": "user",
+     "text": "one"
+    },
+    {
+     "k": "tool",
+     "name": "Read",
+     "done": true,
+     "outcome": "ok"
+    },
+    {
+     "k": "user",
+     "text": "two"
+    },
+    {
+     "k": "tool",
+     "name": "Read",
+     "done": true,
+     "outcome": "ok"
+    }
+   ],
+   "running": true,
+   "activity": ""
+  }
+ },
+ {
+  "id": "non-web-channel",
+  "title": "A user.message from another channel",
+  "ruling": "Web dropped it; the Mac showed it. Now both show every channel's person messages.",
+  "events": [
+   {
+    "type": "user.message",
+    "id": "u1",
+    "messageId": "u1",
+    "channel": "slack",
+    "parts": [
+     {
+      "type": "text",
+      "index": 0,
+      "text": "hi from slack"
+     }
+    ]
+   }
+  ],
+  "expected": {
+   "rows": [
+    {
+     "k": "user",
+     "text": "hi from slack"
+    }
+   ],
+   "running": false,
+   "activity": ""
+  }
+ },
+ {
+  "id": "tool-open-at-idle",
+  "title": "A tool call with no result when the turn ends",
+  "ruling": "Web settled the call; the Mac left it spinning. Now both settle it, with no outcome.",
+  "events": [
+   {
+    "type": "session.status_running",
+    "id": "r1",
+    "messageId": "r1"
+   },
+   {
+    "type": "agent.tool_use",
+    "id": "t1",
+    "messageId": "t1",
+    "part": {
+     "type": "tool_call",
+     "index": 0,
+     "call_id": "c",
+     "tool_name": "Bash",
+     "args": {
+      "command": "sleep"
+     }
+    }
+   },
+   {
+    "type": "session.status_idle",
+    "id": "i1",
+    "messageId": "i1"
+   }
+  ],
+  "expected": {
+   "rows": [
+    {
+     "k": "tool",
+     "name": "Bash",
+     "done": true,
+     "outcome": null
+    }
+   ],
+   "running": false,
+   "activity": ""
+  }
+ },
+ {
+  "id": "status-idle-while-running",
+  "title": "agent.status idle during a running turn",
+  "ruling": "Both ignore an agent's idle during a turn the platform said was running.",
+  "events": [
+   {
+    "type": "session.status_running",
+    "id": "r1",
+    "messageId": "r1"
+   },
+   {
+    "type": "agent.status",
+    "id": "s1",
+    "messageId": "s1",
+    "part": {
+     "type": "status",
+     "index": 0,
+     "level": "idle",
+     "text": ""
+    }
+   }
+  ],
+  "expected": {
+   "rows": [],
+   "running": true,
+   "activity": ""
+  }
+ },
+ {
+  "id": "inferred-running",
+  "title": "An agent event while idle, with no status_running",
+  "ruling": "Both infer a running turn from agent work while idle.",
+  "events": [
+   {
+    "type": "agent.reasoning",
+    "id": "r1",
+    "messageId": "r1",
+    "part": {
+     "type": "reasoning",
+     "index": 0,
+     "text": "Thinking it over.",
+     "redacted": false
+    }
+   }
+  ],
+  "expected": {
+   "rows": [
+    {
+     "k": "reasoning",
+     "text": "Thinking it over."
+    }
+   ],
+   "running": true,
+   "activity": ""
+  }
+ },
+ {
+  "id": "inline-tool-parts",
+  "title": "An agent.message carrying tool_call and tool_result parts",
+  "ruling": "Web drew one bubble; the Mac drew the message and its tool row. Now both draw both, in part order.",
+  "events": [
+   {
+    "type": "agent.message",
+    "id": "m1",
+    "messageId": "m1",
+    "parts": [
+     {
+      "type": "text",
+      "index": 0,
+      "text": "Reading."
+     },
+     {
+      "type": "tool_call",
+      "index": 1,
+      "call_id": "c",
+      "tool_name": "Read",
+      "args": {
+       "path": "a"
+      }
+     },
+     {
+      "type": "tool_result",
+      "index": 2,
+      "call_id": "c",
+      "tool_name": "Read",
+      "status": "ok",
+      "result": {
+       "text": "A"
+      }
+     }
+    ]
+   }
+  ],
+  "expected": {
+   "rows": [
+    {
+     "k": "agent",
+     "text": "Reading."
+    },
+    {
+     "k": "tool",
+     "name": "Read",
+     "done": true,
+     "outcome": "ok"
+    }
+   ],
+   "running": true,
+   "activity": ""
+  }
+ },
+ {
+  "id": "tool-input-delta",
+  "title": "Tool input streamed in order, then a gap",
+  "ruling": "A call being written is work: both read the turn as running.",
+  "events": [
+   {
+    "type": "agent.tool_use_delta",
+    "offset": 0,
+    "part": {
+     "type": "tool_call",
+     "index": 0,
+     "call_id": "c",
+     "tool_name": "Write",
+     "args_partial": "{\"pa"
+    }
+   },
+   {
+    "type": "agent.tool_use_delta",
+    "offset": 4,
+    "part": {
+     "type": "tool_call",
+     "index": 0,
+     "call_id": "c",
+     "tool_name": "Write",
+     "args_partial": "th\":\"x\"}"
+    }
+   },
+   {
+    "type": "agent.tool_use_delta",
+    "offset": 99,
+    "part": {
+     "type": "tool_call",
+     "index": 0,
+     "call_id": "c",
+     "tool_name": "Write",
+     "args_partial": "ignored"
+    }
+   }
+  ],
+  "expected": {
+   "rows": [
+    {
+     "k": "tool",
+     "name": "Write",
+     "done": false,
+     "outcome": null
+    }
+   ],
+   "running": true,
+   "activity": ""
+  }
+ },
+ {
+  "id": "two-runs",
+  "title": "Two people's runs in one Session, reusing one call id",
+  "ruling": "Each run is its own stream: a call pairs only with a result of its own run, another run's person turn does not end this run's turn, and one run going idle leaves the other running.",
+  "events": [
+   {
+    "type": "user.message",
+    "id": "u1",
+    "messageId": "u1",
+    "parts": [
+     {
+      "type": "text",
+      "index": 0,
+      "text": "Fix the tests"
+     }
+    ],
+    "run_id": "run_a",
+    "actor": {
+     "id": "ada",
+     "name": "Ada"
+    }
+   },
+   {
+    "type": "user.message",
+    "id": "u2",
+    "messageId": "u2",
+    "parts": [
+     {
+      "type": "text",
+      "index": 0,
+      "text": "Write the docs"
+     }
+    ],
+    "run_id": "run_b",
+    "actor": {
+     "id": "bo",
+     "name": "Bo"
+    }
+   },
+   {
+    "type": "agent.tool_use",
+    "id": "t2",
+    "messageId": "t2",
+    "run_id": "run_b",
+    "agentId": "agent_y",
+    "part": {
+     "type": "tool_call",
+     "index": 0,
+     "call_id": "call_1",
+     "tool_name": "Read",
+     "args": {
+      "path": "README.md"
+     }
+    }
+   },
+   {
+    "type": "agent.tool_use",
+    "id": "t1",
+    "messageId": "t1",
+    "run_id": "run_a",
+    "agentId": "agent_x",
+    "part": {
+     "type": "tool_call",
+     "index": 0,
+     "call_id": "call_1",
+     "tool_name": "Bash",
+     "args": {
+      "command": "npm test"
+     }
+    }
+   },
+   {
+    "type": "agent.tool_result",
+    "id": "t2r",
+    "messageId": "t2r",
+    "run_id": "run_b",
+    "agentId": "agent_y",
+    "part": {
+     "type": "tool_result",
+     "index": 0,
+     "call_id": "call_1",
+     "tool_name": "Read",
+     "status": "ok",
+     "result": {
+      "text": "# Docs"
+     }
+    }
+   },
+   {
+    "type": "agent.message",
+    "id": "m2",
+    "messageId": "m2",
+    "run_id": "run_b",
+    "agentId": "agent_y",
+    "parts": [
+     {
+      "type": "text",
+      "index": 0,
+      "text": "Docs written."
+     }
+    ]
+   },
+   {
+    "type": "session.status_idle",
+    "id": "i2",
+    "messageId": "i2",
+    "run_id": "run_b"
+   }
+  ],
+  "expected": {
+   "rows": [
+    {
+     "k": "user",
+     "text": "Fix the tests",
+     "run": "run_a"
+    },
+    {
+     "k": "user",
+     "text": "Write the docs",
+     "run": "run_b"
+    },
+    {
+     "k": "tool",
+     "name": "Read",
+     "done": true,
+     "outcome": "ok",
+     "run": "run_b"
+    },
+    {
+     "k": "tool",
+     "name": "Bash",
+     "done": false,
+     "outcome": null,
+     "run": "run_a"
+    },
+    {
+     "k": "agent",
+     "text": "Docs written.",
+     "run": "run_b"
+    }
+   ],
+   "running": true,
+   "activity": "",
+   "runs": [
+    {
+     "run": "run_a",
+     "state": "active"
+    },
+    {
+     "run": "run_b",
+     "state": "completed"
+    }
+   ]
+  }
+ },
+ {
+  "id": "stop-one-of-two-runs",
+  "title": "Stopping one run while another runs, then the other fails",
+  "ruling": "A stop and an error belong to their run: the stopped run's call settles and reads stopped, the other run's call keeps running until its own error ends it.",
+  "events": [
+   {
+    "type": "user.message",
+    "id": "u1",
+    "messageId": "u1",
+    "parts": [
+     {
+      "type": "text",
+      "index": 0,
+      "text": "Fix the tests"
+     }
+    ],
+    "run_id": "run_a",
+    "actor": {
+     "id": "ada",
+     "name": "Ada"
+    }
+   },
+   {
+    "type": "user.message",
+    "id": "u2",
+    "messageId": "u2",
+    "parts": [
+     {
+      "type": "text",
+      "index": 0,
+      "text": "Write the docs"
+     }
+    ],
+    "run_id": "run_b",
+    "actor": {
+     "id": "bo",
+     "name": "Bo"
+    }
+   },
+   {
+    "type": "agent.tool_use",
+    "id": "t1",
+    "messageId": "t1",
+    "run_id": "run_a",
+    "part": {
+     "type": "tool_call",
+     "index": 0,
+     "call_id": "c",
+     "tool_name": "Bash",
+     "args": {
+      "command": "npm test"
+     }
+    }
+   },
+   {
+    "type": "agent.tool_use",
+    "id": "t2",
+    "messageId": "t2",
+    "run_id": "run_b",
+    "part": {
+     "type": "tool_call",
+     "index": 0,
+     "call_id": "d",
+     "tool_name": "Read",
+     "args": {
+      "path": "a"
+     }
+    }
+   },
+   {
+    "type": "user.interrupt",
+    "id": "s1",
+    "messageId": "s1",
+    "run_id": "run_a"
+   },
+   {
+    "type": "session.status_idle",
+    "id": "i1",
+    "messageId": "i1",
+    "run_id": "run_a"
+   },
+   {
+    "type": "session.error",
+    "id": "e2",
+    "messageId": "e2",
+    "run_id": "run_b",
+    "error": {
+     "type": "server_error",
+     "message": "Boom"
+    }
+   }
+  ],
+  "expected": {
+   "rows": [
+    {
+     "k": "user",
+     "text": "Fix the tests",
+     "run": "run_a"
+    },
+    {
+     "k": "user",
+     "text": "Write the docs",
+     "run": "run_b"
+    },
+    {
+     "k": "tool",
+     "name": "Bash",
+     "done": true,
+     "outcome": null,
+     "run": "run_a"
+    },
+    {
+     "k": "tool",
+     "name": "Read",
+     "done": true,
+     "outcome": null,
+     "run": "run_b"
+    },
+    {
+     "k": "note",
+     "text": "Stopped",
+     "run": "run_a"
+    },
+    {
+     "k": "error",
+     "text": "Boom",
+     "run": "run_b"
+    }
+   ],
+   "running": false,
+   "activity": "",
+   "runs": [
+    {
+     "run": "run_a",
+     "state": "stopped"
+    },
+    {
+     "run": "run_b",
+     "state": "failed"
+    }
+   ]
+  }
+ }
+]

@@ -1,0 +1,35 @@
+// Golden replay fixture — covers all 9 MessagePart types and every SSE event type.
+// Lines starting with "//" are comments and are skipped by replayTransport.
+//
+// MessagePart types exercised (via agent.message parts + agent.reasoning/tool_use/tool_result):
+//   text, reasoning, tool_call (with args_partial), tool_result, file, image, video, status, error
+//
+// SSE event types: agent.message, user.message, agent.status, agent.reasoning,
+//   agent.tool_use, agent.tool_result, session.status_running, session.status_idle,
+//   user.interrupt, session.error, session.status_terminated
+
+// --- Turn 1: user sends, agent reasons, uses a tool, replies ---
+{"type":"user.message","messageId":"msg_u1","parts":[{"type":"text","index":0,"text":"Analyze the project and generate a video summary."}]}
+{"type":"session.status_running"}
+{"type":"agent.status","part":{"type":"status","index":0,"level":"working","text":"Analyzing project structure..."}}
+{"type":"agent.reasoning","messageId":"msg_r1","part":{"type":"reasoning","index":0,"text":"I need to first read the project files, then synthesize findings into a video brief.","redacted":false}}
+{"type":"agent.tool_use","messageId":"msg_t1","part":{"type":"tool_call","index":0,"call_id":"call_1","tool_name":"computer","args":{"action":"screenshot"},"args_partial":"{\"action\":\"screen"}}
+{"type":"agent.tool_result","messageId":"msg_tr1","part":{"type":"tool_result","index":0,"call_id":"call_1","tool_name":"computer","status":"ok","result":{"output":"Screenshot captured","path":"/tmp/screen.png"}}}
+{"type":"agent.message","messageId":"msg_a1","parts":[{"type":"text","index":0,"text":"I have analyzed the project. Here is the image capture and the output file."},{"type":"image","index":1,"media_type":"image/png","uri":"https://cdn.example.com/screenshots/screen-001.png","alt":"Project workspace screenshot","width":1920,"height":1080},{"type":"file","index":2,"name":"analysis-report.txt","media_type":"text/plain","uri":"https://cdn.example.com/files/analysis-report.txt","size_bytes":4096}]}
+{"type":"session.status_idle","stop_reason":{"type":"end_turn"}}
+
+// --- Turn 2: agent generates video, message has video + status + error parts; the user stops it ---
+{"type":"session.status_running"}
+{"type":"agent.status","part":{"type":"status","index":0,"level":"working","text":"Generating video summary..."}}
+{"type":"agent.message","messageId":"msg_a2","parts":[{"type":"text","index":0,"text":"Here is the video summary. Note: audio track is unavailable."},{"type":"video","index":1,"media_type":"video/mp4","uri":"https://cdn.example.com/videos/summary-001.mp4","alt":"Project summary video","width":1920,"height":1080,"duration_ms":30000,"size_bytes":15728640,"thumbnail_uri":"https://cdn.example.com/thumbnails/summary-001.jpg"},{"type":"status","index":2,"level":"done","text":"Video generation complete"},{"type":"error","index":3,"code":"AUDIO_UNAVAILABLE","message":"Audio track could not be generated — TTS quota exceeded","retryable":true}]}
+{"type":"user.interrupt","by":"user"}
+{"type":"session.status_idle","stop_reason":{"type":"end_turn"}}
+
+// --- Turn 3: the engine fails, the host retries once, then gives up and closes the turn ---
+{"type":"session.status_running"}
+{"type":"session.error","error":{"type":"ECONNRESET","message":"Connection reset by peer","retry_status":"retrying"}}
+{"type":"session.error","error":{"type":"ECONNRESET","message":"Connection reset by peer","retry_status":"exhausted"}}
+{"type":"session.status_idle","stop_reason":{"type":"retries_exhausted"}}
+
+// --- Archive: the live-only terminated notice ---
+{"type":"session.status_terminated"}

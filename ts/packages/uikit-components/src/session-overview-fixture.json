@@ -1,0 +1,51 @@
+{
+  "session_id": "sess_root",
+  "title": "Move the login page to the new design",
+  "sections": [
+    { "id": "needs_you", "rows": [
+      { "id": "ask-1", "kind": "confirmation", "text": "Send the announcement email to 240 people?", "subject": null, "session_id": "sess_root", "message_id": "m-6#0" },
+      { "id": "ask-2", "kind": "question", "text": "Which logo goes on the login page?", "subject": null, "session_id": "sess_root", "message_id": "m-7#0" },
+      { "id": "ask-3", "kind": "sign_in", "text": "Sign in to Figma to read the design file", "subject": "figma", "session_id": "sess_root", "message_id": "m-8#0" },
+      { "id": "wallet", "kind": "wallet", "text": "The balance is empty.", "subject": null, "session_id": "sess_root", "message_id": null }
+    ] },
+    { "id": "runs", "finished": 4, "rows": [
+      { "id": "run_a", "session_id": "sess_root", "agent": "Frontend builder", "engine": "claude_code", "model": "claude-sonnet-4-6", "model_source": "account", "model_source_name": "Claude", "machine": { "kind": "cloud", "name": null }, "environments": ["cloud:sess_root"], "state": "running", "started_at": "2026-11-09T09:57:50.000Z" },
+      { "id": "run_b", "session_id": "sess_helper", "agent": null, "engine": "codex", "model": "gpt-5.2-codex", "model_source": "wallet", "model_source_name": null, "machine": { "kind": "mac", "name": "Ada's MacBook" }, "environments": [], "state": "running", "started_at": "2026-11-09T09:59:15.000Z" },
+      { "id": "run_c", "session_id": "sess_root", "agent": "Copy editor", "engine": "hermes", "model": "gpt-5.2", "model_source": "wallet", "model_source_name": null, "machine": null, "environments": [], "state": "queued", "started_at": "2026-11-09T09:59:40.000Z" },
+      { "id": "run_d", "session_id": "sess_root", "agent": "Tester", "engine": "claude_code", "model": "claude-sonnet-4-6", "model_source": "wallet", "model_source_name": null, "machine": null, "environments": [], "state": "queued", "started_at": "2026-11-09T09:59:41.000Z" },
+      { "id": "run_e", "session_id": "sess_root", "agent": "Reviewer", "engine": "codex", "model": "gpt-5.2-codex", "model_source": "wallet", "model_source_name": null, "machine": null, "environments": [], "state": "queued", "started_at": "2026-11-09T09:59:42.000Z" },
+      { "id": "run_f", "session_id": "sess_root", "agent": "Translator", "engine": "hermes", "model": "gpt-5.2", "model_source": "wallet", "model_source_name": null, "machine": null, "environments": [], "state": "queued", "started_at": "2026-11-09T09:59:43.000Z" },
+      { "id": "run_g", "session_id": "sess_root", "agent": "Archivist", "engine": "hermes", "model": "gpt-5.2", "model_source": "wallet", "model_source_name": null, "machine": null, "environments": [], "state": "queued", "started_at": "2026-11-09T09:59:44.000Z" }
+    ] },
+    { "id": "environments", "rows": [
+      { "id": "cloud:sess_root", "kind": "cloud", "name": "Web app", "machine": null, "repo": "acme/web", "branch": "login-redesign", "session_id": "sess_root", "take_over": null },
+      { "id": "mount:1", "kind": "mac", "name": "site", "machine": "Ada's MacBook", "repo": null, "branch": null, "session_id": "sess_root", "take_over": null },
+      { "id": "browser:sess_root", "kind": "browser", "name": null, "machine": null, "repo": null, "branch": null, "session_id": "sess_root", "take_over": "browser" }
+    ] },
+    { "id": "outputs", "rows": [
+      { "id": "artifact:1", "kind": "page", "name": "Login page preview", "display_kind": "file.page", "path": null, "artifact_id": "art_1", "version": null },
+      { "id": "file:1", "kind": "file", "name": "login-audit.xlsx", "display_kind": "file.sheet", "path": "reports/login-audit.xlsx", "artifact_id": null, "version": null },
+      { "id": "file:2", "kind": "file", "name": "notes.md", "display_kind": "file.markdown", "path": "notes.md", "artifact_id": null, "version": null },
+      { "id": "file:3", "kind": "file", "name": "hero.png", "display_kind": "file.image", "path": "assets/hero.png", "artifact_id": null, "version": null },
+      { "id": "file:4", "kind": "file", "name": "copy.docx", "display_kind": "file.word", "path": "copy.docx", "artifact_id": null, "version": null },
+      { "id": "file:5", "kind": "file", "name": "launch.pdf", "display_kind": "file.pdf", "path": "launch.pdf", "artifact_id": null, "version": null },
+      { "id": "file:6", "kind": "file", "name": "deck.pptx", "display_kind": "file.slides", "path": "deck.pptx", "artifact_id": null, "version": null }
+    ] },
+    { "id": "changes", "rows": [
+      { "id": "pr:1", "kind": "pull_request", "title": "Login page: new design", "url": "https://github.com/acme/web/pull/412", "repo": "acme/web", "state": "open", "additions": 318, "deletions": 96, "checks": { "passed": 5, "total": 6 } }
+    ] },
+    { "id": "members_plugins", "rows": [
+      { "id": "person:ada", "kind": "person", "name": "Ada", "online": true, "needs_sign_in": false },
+      { "id": "person:fu", "kind": "person", "name": "Fu Yu", "online": false, "needs_sign_in": false },
+      { "id": "agent:claude_code", "kind": "agent", "name": "claude_code", "online": false, "needs_sign_in": false },
+      { "id": "agent:codex", "kind": "agent", "name": "codex", "online": false, "needs_sign_in": false },
+      { "id": "plugin:github", "kind": "plugin", "name": "github", "online": false, "needs_sign_in": false },
+      { "id": "plugin:figma", "kind": "plugin", "name": "figma", "online": false, "needs_sign_in": true }
+    ] },
+    { "id": "spend", "total_usd": "2.050500", "rows": [
+      { "id": "model", "amount_usd": "1.950000" },
+      { "id": "machine", "amount_usd": "0.080000" },
+      { "id": "plugins", "amount_usd": "0.020500" }
+    ] }
+  ]
+}

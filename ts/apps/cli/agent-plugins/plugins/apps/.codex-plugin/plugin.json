@@ -1,0 +1,23 @@
+{
+  "name": "apps",
+  "version": "1.0.0",
+  "description": "Let your agents read and add to Mail, Calendar, Contacts, Notes and Reminders on your Mac. Mail is drafts only: agents never send.",
+  "author": {
+    "name": "AgentSky"
+  },
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Mac apps",
+    "shortDescription": "Mail, Calendar, Contacts, Notes and Reminders",
+    "longDescription": "Agents can list, search and read your inbox, calendar, contacts, notes and reminders on your Mac, save a draft email, and add a calendar event, a note or a reminder. Each app asks you once before its first read, unless your own agent uses your Mac defaults; every addition shows you its content first. Mail is never sent. Agents can also keep break reminders on this Mac, such as drinking water or resting your eyes. Block any app in Settings › This Mac.",
+    "developerName": "AgentSky",
+    "category": "This Mac",
+    "capabilities": [],
+    "defaultPrompt": [
+      "What's on my calendar this week?",
+      "Draft a reply in Mail to the last message from my landlord."
+    ],
+    "websiteURL": "https://agentsky.dev/plugins/apps"
+  }
+}

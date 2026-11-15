@@ -1,0 +1,47 @@
+{
+  "name": "@agentsky/desktop-ui",
+  "version": "0.4.251",
+  "description": "The AgentSky for Mac interface, prebuilt: the pages the app's windows show, served by the app's shell from this package's dist/.",
+  "license": "Apache-2.0",
+  "private": false,
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "dist",
+    "LICENSE",
+    "NOTICE",
+    "README.md"
+  ],
+  "agentsky": {
+    "shellContract": 10
+  },
+  "scripts": {
+    "build": "node scripts/build.js",
+    "watch": "node scripts/build.js --dev --watch",
+    "test": "node ../scripts/node-test.js \"test/*.test.js\"",
+    "sync:tokens": "node scripts/sync-web-tokens.js",
+    "sync:icons": "node scripts/sync-web-icons.js",
+    "sync:web": "node scripts/sync-web-tokens.js && node scripts/sync-web-needs-you.js && node scripts/sync-web-action-items.js && node scripts/sync-web-chat-status.js && node scripts/sync-web-panel-show.js && node scripts/sync-web-session-overview.js && node scripts/sync-web-browser-start.js && node scripts/sync-web-browser-address.js && node scripts/sync-web-notifications.js && node scripts/sync-web-notice-hold.js && node scripts/sync-web-app-copy.js && node scripts/sync-web-icons.js && node scripts/sync-web-logos.js && node scripts/sync-web-messages.js && node scripts/sync-web-browser-logins.js && node scripts/sync-web-partial-json.js && node scripts/sync-web-turn-run.js && node scripts/sync-web-transcript-core.js && node scripts/sync-web-mentions.js && node scripts/sync-web-plugins.js && node scripts/sync-web-agent-details.js && node scripts/sync-web-pdf-search.js && node scripts/sync-web-dom-picture.js && node scripts/sync-web-subscription-reading.js && node scripts/sync-web-artifact-upgrade.js && node scripts/sync-web-file-readers.js && node scripts/sync-web-display-names.js && node scripts/sync-web-list-format.js && node scripts/sync-web-state-kinds.js && node scripts/sync-web-reach-wording.js && node scripts/sync-web-work-summary.js && node scripts/sync-web-import-state.js && node scripts/sync-web-ask-card-model.js && node scripts/sync-web-rules-model.js && node scripts/sync-web-display-map.js && node scripts/sync-web-composer-plan.js && node scripts/sync-web-chat-artifacts.js && node scripts/sync-web-workspace-billing-copy.js && node scripts/sync-web-failure-copy.js && node scripts/sync-web-credential-audience.js && node scripts/sync-web-capture-gaps.js && node scripts/sync-web-ask.js && node scripts/sync-web-view-contract.js && node scripts/sync-web-code-changes.js && node scripts/sync-web-pinned-plan.js && node scripts/sync-web-next-steps.js",
+    "check:web": "node scripts/sync-web-tokens.js --check && node scripts/sync-web-needs-you.js --check && node scripts/sync-web-action-items.js --check && node scripts/sync-web-chat-status.js --check && node scripts/sync-web-panel-show.js --check && node scripts/sync-web-session-overview.js --check && node scripts/sync-web-browser-start.js --check && node scripts/sync-web-browser-address.js --check && node scripts/sync-web-notifications.js --check && node scripts/sync-web-notice-hold.js --check && node scripts/sync-web-app-copy.js --check && node scripts/sync-web-icons.js --check && node scripts/sync-web-logos.js --check && node scripts/sync-web-messages.js --check && node scripts/sync-web-browser-logins.js --check && node scripts/sync-web-partial-json.js --check && node scripts/sync-web-turn-run.js --check && node scripts/sync-web-transcript-core.js --check && node scripts/sync-web-mentions.js --check && node scripts/sync-web-plugins.js --check && node scripts/sync-web-agent-details.js --check && node scripts/sync-web-pdf-search.js --check && node scripts/sync-web-dom-picture.js --check && node scripts/sync-web-subscription-reading.js --check && node scripts/sync-web-artifact-upgrade.js --check && node scripts/sync-web-file-readers.js --check && node scripts/sync-web-display-names.js --check && node scripts/sync-web-list-format.js --check && node scripts/sync-web-state-kinds.js --check && node scripts/sync-web-reach-wording.js --check && node scripts/sync-web-work-summary.js --check && node scripts/sync-web-import-state.js --check && node scripts/sync-web-ask-card-model.js --check && node scripts/sync-web-rules-model.js --check && node scripts/sync-web-display-map.js --check && node scripts/sync-web-composer-plan.js --check && node scripts/sync-web-chat-artifacts.js --check && node scripts/sync-web-workspace-billing-copy.js --check && node scripts/sync-web-failure-copy.js --check && node scripts/sync-web-credential-audience.js --check && node scripts/sync-web-capture-gaps.js --check && node scripts/sync-web-ask.js --check && node scripts/sync-web-view-contract.js --check && node scripts/sync-web-code-changes.js --check && node scripts/sync-web-pinned-plan.js --check && node scripts/sync-web-next-steps.js --check",
+    "prepack": "npm run build",
+    "preview": "node scripts/preview.mjs"
+  },
+  "devDependencies": {
+    "@novnc/novnc": "1.7.0",
+    "dompurify": "3.4.16",
+    "esbuild": "0.28.1",
+    "happy-dom": "^21.0.4",
+    "htm": "3.1.1",
+    "katex": "0.16.47",
+    "marked": "18.0.14",
+    "mermaid": "11.17.2",
+    "modern-screenshot": "4.7.0",
+    "pdfjs-dist": "6.3.289",
+    "typescript": "6.0.3",
+    "uqr": "0.1.3"
+  }
+}

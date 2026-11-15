@@ -1,0 +1,28 @@
+AgentSky for Mac interface (@agentsky/desktop-ui)
+Copyright 2026 SkillBoss AI
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Names and marks
+
+The Apache License grants no permission to use the trade names, trademarks,
+service marks or product names of SkillBoss AI (section 6 of the License).
+"AgentSky", "Tekton", "sky", the AgentSky and Tekton logos, the application
+icons and the agentsky.dev and hitekton.ai names are reserved. A modified or
+redistributed version must ship under its own name, icons, bundle identifier
+and URL scheme, and may name AgentSky only to describe where the work came
+from.
+
+Bundled third-party software
+
+dist/ bundles open-source components, each under its own license:
+
+- PDF.js (https://github.com/mozilla/pdf.js), Apache License 2.0, Copyright
+  Mozilla Foundation; dist/vendor/pdfjs.LICENSE.txt.
+- Mermaid (https://github.com/mermaid-js/mermaid), MIT License, Copyright (c)
+  Knut Sveidqvist; dist/vendor/mermaid.js.
+- The document editors' WASM engines, Apache License 2.0, Copyright The
+  OpenOOXML Project; dist/editors/generated/*.LICENSE.txt.
+- The editors' fonts, SIL Open Font License 1.1; dist/editors/fonts/OFL-*.txt.
+- The npm packages in ../package-lock.json that esbuild bundles into dist/,
+  under the licenses each declares.

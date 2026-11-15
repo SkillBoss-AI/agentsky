@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Quick Ask</title>
+    <link rel="stylesheet" href="/styles/tokens.css" />
+    <link rel="stylesheet" href="/styles/quick-ask.css" />
+    <link rel="stylesheet" href="/styles/tooltip.css" />
+  </head>
+  <body>
+    <main>
+      <form id="form">
+        <textarea id="task" rows="2" placeholder="Start a chat" aria-label="Start a chat" autofocus></textarea>
+        <button id="send" type="submit" aria-label="Open as a new chat" disabled>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" /></svg>
+        </button>
+      </form>
+      <div class="row">
+        <nav aria-label="Open in AgentSky">
+          <button type="button" data-view="settings">Settings</button>
+        </nav>
+        <p id="hint">Return to continue in AgentSky · Esc to close</p>
+      </div>
+    </main>
+    <script type="module" src="/quick-ask.mjs"></script>
+  </body>
+</html>
