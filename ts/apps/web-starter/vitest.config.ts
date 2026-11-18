@@ -3,7 +3,10 @@ import { defineConfig } from "vitest/config";
 
 export default defineConfig({
   resolve: {
-    alias: { "@agentsky/sdk": fileURLToPath(new URL("../sdk/src/index.ts", import.meta.url)) },
+    alias: {
+      "@agentsky/sdk": fileURLToPath(new URL("../sdk/src/index.ts", import.meta.url)),
+      "@agentsky/runtime": fileURLToPath(new URL("../../packages/runtime/src/index.ts", import.meta.url)),
+    },
   },
   esbuild: { jsx: "automatic" },
   test: {

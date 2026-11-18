@@ -458,8 +458,36 @@ function register({ handle, api, authorized: checked, openOutside, dialog, windo
   };
   handle("settings:set-mac-only-mode", setMacOnlyMode);
 
+  const EXECUTION_MODES = new Set(["sandbox", "dedicated-vm"]);
+  const executionMode = () => (store()?.read().executionMode === "dedicated-vm" ? "dedicated-vm" : "sandbox");
+  handle("settings:execution-mode", executionMode);
+  const setExecutionMode = ({ mode } = {}, options = {}) => {
+    currentScope(options);
+    if (!EXECUTION_MODES.has(mode)) throw new Error("invalid execution mode");
+    store().write({ executionMode: mode });
+    onChanged({ executionMode: mode });
+    return mode;
+  };
+  handle("settings:set-execution-mode", setExecutionMode);
+
+  const HARNESS_ID = /^[a-z0-9][a-z0-9_-]{0,40}$/;
+  const agentHarness = () => {
+    const id = store()?.read().agentHarness;
+    return typeof id === "string" && HARNESS_ID.test(id) ? id : "echo";
+  };
+  handle("settings:agent-harness", agentHarness);
+  const setAgentHarness = ({ id } = {}, options = {}) => {
+    currentScope(options);
+    if (typeof id !== "string" || !HARNESS_ID.test(id)) throw new Error("invalid harness");
+    store().write({ agentHarness: id });
+    onChanged({ agentHarness: id });
+    return id;
+  };
+  handle("settings:set-agent-harness", setAgentHarness);
+
   return { openWeb, getLanguage: language, setLanguage, getAppearance: appearance, setAppearance, getAccent: accent, setAccent,
     getMacOnlyMode: macOnlyMode, setMacOnlyMode, getCloudWhenNeeded: cloudWhenNeeded, setCloudWhenNeeded,
+    getExecutionMode: executionMode, setExecutionMode, getAgentHarness: agentHarness, setAgentHarness,
     applyAppearance: () => { nativeTheme.themeSource = appearance(); onAccent(accent()); }, workspace, refreshLanguage };
 }
 
