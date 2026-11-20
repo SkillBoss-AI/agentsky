@@ -16,6 +16,7 @@
   "dependencies": {
     "@agent/trace-store": "*",
     "@agentsky/sdk": "*",
+    "@agentsky/runtime": "*",
     "@uikit/components": "*",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"

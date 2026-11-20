@@ -21,6 +21,9 @@
     "paths": {
       "@agentsky/sdk": [
         "../sdk/src/index.ts"
+      ],
+      "@agentsky/runtime": [
+        "../../packages/runtime/src/index.ts"
       ]
     }
   },

@@ -27,6 +27,7 @@ import { Rules } from "./settings-rules.mjs";
 import { AllRules } from "./settings-all-rules.mjs";
 import { NotificationGrantRow } from "./views.mjs";
 import { CloudModeChoice } from "./settings-cloud.mjs";
+import { ExecutionSettings } from "./settings-execution.mjs";
 import { LocalAccountsSection } from "./settings-local-accounts.mjs";
 import { SignInMethods } from "./settings-sign-ins.mjs";
 import { CloudGate, useMacOnlyMode } from "./cloud-state.mjs";
@@ -542,6 +543,7 @@ function ThisMacPage({ auth, info, workspaceName, target, request }) {
     <div class="settings-stack" data-this-mac-page ref=${stack}>
       <h3 class="settings-heading">${t("Cloud")}</h3>
       <${CloudModeChoice} />
+      <${ExecutionSettings} />
       <${LocalAccountsSection} />
       <h3 class="settings-heading">${t("Your Macs")}</h3>
       <${ConnectedMacs} />

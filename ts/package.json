@@ -14,10 +14,11 @@
     "packages/trace-theme",
     "packages/trace-ui-react",
     "packages/uikit-components",
-    "packages/workspace-ui"
+    "packages/workspace-ui",
+    "packages/runtime"
   ],
   "scripts": {
     "build": "npm run build --workspace @agentsky/sdk && npm run build --workspace @agentsky/sky && npm run build --workspace @agentsky/acp && npm run build --workspace @agentsky/harness-kit && npm run build --workspace @agentsky/web-starter",
-    "test": "npm run test --workspace @agentsky/sdk && npm run test --workspace @agentsky/harness-kit && npm run test --workspace @agentsky/web-starter"
+    "test": "npm run test --workspace @agentsky/sdk && npm run test --workspace @agentsky/harness-kit && npm run test --workspace @agentsky/runtime && npm run test --workspace @agentsky/web-starter"
   }
 }

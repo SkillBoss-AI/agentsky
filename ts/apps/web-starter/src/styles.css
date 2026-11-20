@@ -101,6 +101,7 @@ h2 { font-size: 13px; text-transform: uppercase; letter-spacing: 0.04em; color: 
 .layout {
   flex: 1; display: grid; grid-template-columns: 260px minmax(0, 1fr) 300px; min-height: 0;
 }
+.workspace > .layout { flex: 1; }
 .tabs { display: none; }
 .pane { min-height: 0; overflow: auto; padding: 16px; }
 .sessions { border-right: 1px solid var(--border); background: var(--surface); display: grid; align-content: start; gap: 16px; }
@@ -154,12 +155,27 @@ h2 { font-size: 13px; text-transform: uppercase; letter-spacing: 0.04em; color: 
 .metrics dt { font-size: 12px; color: var(--muted); }
 .metrics dd { margin: 0; font-size: 16px; font-variant-numeric: tabular-nums; }
 
+.workspace { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.product-switch { display: flex; gap: 12px; align-items: center; justify-content: space-between; padding: 8px 16px; border-bottom: 1px solid var(--border); background: var(--surface); flex-wrap: wrap; }
+.product-switch .row { flex: 0 0 auto; }
+.runtime-settings { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.runtime-settings label { display: flex; gap: 6px; align-items: center; font-size: 13px; color: var(--muted); }
+.runtime-settings select { width: auto; padding: 4px 8px; }
+.teammate-controls { flex-wrap: wrap; margin-bottom: 8px; }
+.teammate-controls label { display: flex; gap: 6px; align-items: center; font-size: 13px; color: var(--muted); }
+.teammate-controls select, .teammate-controls input { width: auto; }
+.agents-product { flex: 1; min-height: 0; display: grid; grid-template-columns: 260px minmax(0, 1fr) 280px; }
+.agents-product .pane { min-height: 0; overflow: auto; padding: 16px; }
+.agents-product .sessions { border-right: 1px solid var(--border); background: var(--surface); }
+.agents-product .details { border-left: 1px solid var(--border); background: var(--surface); }
+
 @media (max-width: 960px) {
   .layout { grid-template-columns: 220px minmax(0, 1fr); }
   .details { grid-column: 1 / -1; border-left: 0; border-top: 1px solid var(--border); }
 }
 
 @media (max-width: 720px) {
+  .agents-product { grid-template-columns: minmax(0, 1fr); }
   .topbar { padding: 8px 16px; gap: 8px; }
   .who { display: none; }
   .layout { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; }

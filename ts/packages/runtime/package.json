@@ -1,0 +1,21 @@
+{
+  "name": "@agentsky/runtime",
+  "version": "0.1.0",
+  "description": "Swappable agent computer (ephemeral sandbox or one shared dedicated VM) and the bot, main thread, and task-session model.",
+  "license": "Apache-2.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./node": "./src/node.ts"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^20",
+    "typescript": "^5 || ^6",
+    "vitest": "^3.2.4"
+  }
+}

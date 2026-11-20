@@ -13,6 +13,7 @@ import {
 } from "./auth";
 import type { StarterConfig } from "./config";
 import { followSession, TranscriptFold } from "./transcript";
+import { AgentsProduct, RuntimeSettings, teammateRuntime } from "./agents";
 
 const money = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", minimumFractionDigits: 2, maximumFractionDigits: 4 });
 /** Dollars as a balance or a charge reads: always cents, sub-cent charges to four places. */
@@ -210,7 +211,7 @@ function Signed(props: SignedProps) {
         <button type="button" onClick={() => void props.signOut()}>Sign out</button>
       </header>
       {error ? <Centered><p role="alert" className="error">{error}</p></Centered>
-        : workspace ? <WorkspaceView key={workspace} connection={connection} workspace={workspace} />
+        : workspace ? <WorkspaceView key={workspace} connection={connection} workspace={workspace} store={props.store} />
         : <Centered><p>Loading your workspace…</p></Centered>}
     </>
   );
@@ -231,8 +232,13 @@ function Balance({ connection, workspace }: { connection: Connection; workspace:
   return <span className="balance" aria-label="Balance">Balance {text ?? "…"}</span>;
 }
 
-function WorkspaceView({ connection, workspace }: { connection: Connection; workspace: string }) {
+function WorkspaceView({ connection, workspace, store }: { connection: Connection; workspace: string; store: KeyValueStore }) {
   const sky = useMemo(() => apiClient(connection, workspace), [connection, workspace]);
+  const teammates = useMemo(
+    () => teammateRuntime(connection.config.brand.storageKey, workspace, store, import.meta.env as Record<string, string | undefined>),
+    [connection.config.brand.storageKey, store, workspace],
+  );
+  const [product, setProduct] = useState<"sessions" | "agents">("sessions");
   const [sessions, setSessions] = useState<Session[] | null>(null);
   const [open, setOpen] = useState<string | null>(null);
   const [tab, setTab] = useState<"sessions" | "chat" | "details">("chat");
@@ -252,6 +258,15 @@ function WorkspaceView({ connection, workspace }: { connection: Connection; work
   }, [refresh]);
 
   return (
+    <div className="workspace">
+      <div className="product-switch">
+        <div className="row" role="tablist" aria-label="Workspace views">
+          <button type="button" aria-pressed={product === "sessions"} onClick={() => setProduct("sessions")}>Sessions</button>
+          <button type="button" aria-pressed={product === "agents"} onClick={() => setProduct("agents")}>Agents</button>
+        </div>
+        <RuntimeSettings runtime={teammates} />
+      </div>
+      {product === "agents" ? <AgentsProduct sky={sky} runtime={teammates} /> : (
     <div className={`layout tab-${tab}`}>
       <nav className="tabs" aria-label="Views">
         {(["sessions", "chat", "details"] as const).map((name) => (
@@ -275,6 +290,8 @@ function WorkspaceView({ connection, workspace }: { connection: Connection; work
       </aside>
       {open ? <SessionView key={open} sky={sky} apiUrl={connection.config.apiUrl} fetch={connection.fetch} sessionId={open} onChanged={refresh} />
         : <section className="chat pane"><p className="muted empty">Create a session to start.</p></section>}
+    </div>
+      )}
     </div>
   );
 }
