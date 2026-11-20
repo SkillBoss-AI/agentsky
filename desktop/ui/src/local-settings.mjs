@@ -6,7 +6,7 @@ const valid = {
   cloudWhenNeeded: value => typeof value === "boolean",
   accent: value => value === null || (typeof value === "string" && /^[a-z]{2,24}$/.test(value)),
   appearance: value => ["system", "light", "dark"].includes(value),
-  executionMode: value => value === "sandbox" || value === "dedicated-vm",
+  executionMode: value => value === "sandbox" || value === "shared" || value === "dedicated-vm",
   agentHarness: value => typeof value === "string" && /^[a-z0-9][a-z0-9_-]{0,40}$/.test(value),
 };
 const values = new Map();

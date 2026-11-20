@@ -56,11 +56,16 @@ export interface BotRecord {
   harnessId?: string;
 }
 
+/** `dedicated` gives that teammate a VM of their own. Everyone else stays on the shared machine. */
+export type AgentComputer = "shared" | "dedicated";
+
 export interface RuntimeState {
   version: 1;
   mode: ExecutionMode;
   globalHarnessId: string;
   harnessByAgent: Record<string, string>;
+  /** Absent or `shared` means the workspace machine. */
+  computerByAgent: Record<string, AgentComputer>;
   bots: Record<string, BotRecord>;
   threads: Record<string, MainThread>;
   tasks: Record<string, TaskSession>;

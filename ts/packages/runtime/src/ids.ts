@@ -23,6 +23,11 @@ export function newId(prefix: string): string {
   return `${prefix}_${hex}`;
 }
 
+/** A machine that belongs to one teammate, not the workspace's shared machine. */
+export function dedicatedMachineKey(workspaceId: string, agentId: string): string {
+  return `${slug(workspaceId, 24)}--agent-${slug(agentId, 24)}`;
+}
+
 /** GCP instance names are lowercase and at most 63 characters. */
 export function machineName(machineKey: string): string {
   const body = slug(machineKey, 40);

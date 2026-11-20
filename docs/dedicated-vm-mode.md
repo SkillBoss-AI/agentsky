@@ -1,6 +1,6 @@
 # 专用虚拟机模式
 
-每个智能体是一位长期共事的队友：有自己的主对话，也有自己的工作目录、进程命名空间和浏览器画面。工作区里的智能体默认共用**一台**持久虚拟机；沙盒模式仍是默认值，行为和现在一样。
+每个队友有一条持久的主线程，也有自己的工作目录、进程命名空间和浏览器画面。工作区默认共用**一台**持久虚拟机。某个队友可以单独拨到自己的专用虚拟机。沙盒只在明确要求时使用。
 
 执行后端和智能体循环（harness）是两件独立的事。换计算机不会换循环，换循环也不会换计算机。
 
@@ -10,10 +10,11 @@
 
 | 模式 | 类 | 行为 |
 |---|---|---|
-| `sandbox`（默认） | `SandboxBackend` | 每个任务会话一块临时磁盘。会话结束就删掉。没有可恢复的机器。 |
-| `dedicated-vm` | `DedicatedVmBackend` | 工作区一台持久机器。停机保留磁盘，下次有活再开机。 |
+| `shared`（默认） | `DedicatedVmBackend` | 工作区一台持久机器。停机保留磁盘，下次有活再开机。 |
+| `dedicated`（按队友） | 同一后端，另一台机器 | 只这一位队友用自己的虚拟机。拨回去会停那台机器并留着磁盘。 |
+| `sandbox` | `SandboxBackend` | 每个任务会话一块临时磁盘。会话结束就删掉。只在 `AGENTSKY_EXECUTION_MODE=sandbox` 或设置里选 Sandbox 时使用。 |
 
-`sandbox` 是 `AGENTSKY_EXECUTION_MODE` 缺省或无法识别时的值，避免一次写错配置就把流量切到常驻机器。Web Starter 和 Mac 设置里的默认选项也是 Sandbox。已有的 Session 列表、`POST /sessions` 和云端沙盒接口没有改语义：不打开「Agents」视图、不把模式拨到 Dedicated VM 时，原来的会话流程照旧。
+缺省和无法识别的值都是共享虚拟机。`dedicated-vm` 这个旧名字也指这台共享机器。已有的 Session 列表和 `POST /sessions` 没有改：Agents 视图之外的会话仍走原来的云端接口。
 
 正在跑的任务会记着它启动时的后端。中途拨开关，这一次跑完才换；新任务用新模式。从专用虚拟机拨回沙盒会关机（休眠），磁盘留着，再拨回去还是同一批文件。
 
@@ -51,16 +52,16 @@
 环境变量（进程启动时的默认值；已经保存过的工作区状态优先）：
 
 ```sh
-# 默认，可以不设
-AGENTSKY_EXECUTION_MODE=sandbox
+# 默认：工作区一台共享虚拟机。可以不设。
+AGENTSKY_EXECUTION_MODE=shared
 
-# 专用虚拟机
-AGENTSKY_EXECUTION_MODE=dedicated-vm
+# 回到临时沙盒
+AGENTSKY_EXECUTION_MODE=sandbox
 ```
 
-`AGENTSKY_RUNTIME_MODE` 是同一个开关的别名。
+`AGENTSKY_RUNTIME_MODE` 是同一个开关的别名。`dedicated-vm` 仍表示共享机器。
 
-Web Starter 顶栏有 **Computer**：Sandbox / Dedicated VM。旁边的 **Harness** 选循环。两者分开保存。Mac 应用在 Settings → This Mac，Cloud 下面有同样的两项（`executionMode`、`agentHarness`），写入本机设置，不写进仓库。
+Web Starter 顶栏 **Computer** 是工作区默认（Shared VM / Sandbox）。打开一位队友后，**Dedicated VM** 只拨这一位，**Harness for this teammate** 只换这一位的循环。Mac 的 Settings → This Mac 保存同样的工作区默认（`executionMode`：`shared` 或 `sandbox`）和全局 harness（`agentHarness`）。
 
 安全地来回切：
 

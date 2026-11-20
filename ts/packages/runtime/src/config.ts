@@ -1,15 +1,27 @@
-/** Where an agent's shell, files and browser run. `sandbox` is the default and matches today's ephemeral computer. */
-export type ExecutionMode = "sandbox" | "dedicated-vm";
+/**
+ * Where work runs.
+ * `shared` is the default: every teammate uses the workspace's one persistent VM.
+ * `dedicated` is that teammate's own VM, chosen per agent.
+ * `sandbox` is the old ephemeral computer, only when asked for explicitly.
+ */
+export type ExecutionMode = "sandbox" | "shared" | "dedicated";
 
-const DEDICATED = new Set(["dedicated-vm", "dedicated_vm", "dedicated"]);
+/** Accepts the older `dedicated-vm` name as the shared machine. */
+export function normalizeExecutionMode(value: string | undefined | null): ExecutionMode {
+  const raw = (value ?? "").trim().toLowerCase().replace(/_/g, "-");
+  if (raw === "sandbox") return "sandbox";
+  if (raw === "dedicated" || raw === "per-agent") return "dedicated";
+  return "shared";
+}
 
 /**
- * The execution mode named by the environment. Missing or unknown values stay on `sandbox`,
- * so a typo cannot silently move work onto a persistent machine.
+ * Workspace default from the environment. Missing or unknown values stay on the shared VM.
+ * `AGENTSKY_EXECUTION_MODE=sandbox` keeps the ephemeral computer.
  */
 export function executionModeFromEnv(env: Record<string, string | undefined>): ExecutionMode {
   const raw = (env.AGENTSKY_EXECUTION_MODE ?? env.AGENTSKY_RUNTIME_MODE ?? "").trim().toLowerCase();
-  return DEDICATED.has(raw) ? "dedicated-vm" : "sandbox";
+  if (raw === "sandbox") return "sandbox";
+  return "shared";
 }
 
 export interface ResourceLimits {

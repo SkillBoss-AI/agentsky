@@ -458,15 +458,15 @@ function register({ handle, api, authorized: checked, openOutside, dialog, windo
   };
   handle("settings:set-mac-only-mode", setMacOnlyMode);
 
-  const EXECUTION_MODES = new Set(["sandbox", "dedicated-vm"]);
-  const executionMode = () => (store()?.read().executionMode === "dedicated-vm" ? "dedicated-vm" : "sandbox");
+  const executionMode = () => (store()?.read().executionMode === "sandbox" ? "sandbox" : "shared");
   handle("settings:execution-mode", executionMode);
   const setExecutionMode = ({ mode } = {}, options = {}) => {
     currentScope(options);
-    if (!EXECUTION_MODES.has(mode)) throw new Error("invalid execution mode");
-    store().write({ executionMode: mode });
-    onChanged({ executionMode: mode });
-    return mode;
+    const next = mode === "sandbox" ? "sandbox" : mode === "shared" || mode === "dedicated-vm" ? "shared" : "";
+    if (!next) throw new Error("invalid execution mode");
+    store().write({ executionMode: next });
+    onChanged({ executionMode: next });
+    return next;
   };
   handle("settings:set-execution-mode", setExecutionMode);
 

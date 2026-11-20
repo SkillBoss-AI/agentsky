@@ -1,14 +1,14 @@
 import { SandboxBackend } from "./sandbox-backend";
 import { DedicatedVmBackend } from "./dedicated-vm-backend";
 import { MemoryComputeProvider } from "./providers/memory";
-import { DEFAULT_LIMITS, type ExecutionMode, type ResourceLimits } from "./config";
+import { DEFAULT_LIMITS, normalizeExecutionMode, type ExecutionMode, type ResourceLimits } from "./config";
 import type { ComputeProvider, ExecutionBackend } from "./backend";
 import {
   defaultHarnesses, toolsFor, type AgentEnvelope, type AgentHarness, type DeliveryResult, type HarnessContext, MapHarnessRegistry,
 } from "./harness";
-import { newId } from "./ids";
+import { dedicatedMachineKey, newId } from "./ids";
 import {
-  MemoryStateStore, type BotRecord, type ChatMessage, type MainThread, type RuntimeState, type StateStore, type TaskSession,
+  MemoryStateStore, type AgentComputer, type BotRecord, type ChatMessage, type MainThread, type RuntimeState, type StateStore, type TaskSession,
 } from "./state";
 
 const MINUTE = 60_000;
@@ -22,8 +22,8 @@ export interface OpenAgent {
 
 export interface RuntimeOptions {
   workspaceId: string;
-  /** Used when this workspace has no saved mode. Defaults to sandbox. */
-  mode?: ExecutionMode;
+  /** Used when this workspace has no saved mode. Defaults to the shared VM. `dedicated-vm` is accepted as that same shared machine. */
+  mode?: ExecutionMode | "dedicated-vm";
   store?: StateStore;
   /** The dedicated-VM computer. Ignored while the mode is sandbox. Defaults to an in-memory machine. */
   provider?: ComputeProvider;
@@ -40,12 +40,14 @@ export interface RuntimeOptions {
 /**
  * One workspace's bots. Each bot has a single main thread that keeps the conversation,
  * and any number of task sessions that run in the background and report back to that thread.
- * The computer (sandbox or dedicated VM) and the harness can be swapped without mixing the two.
+ * The computer (shared VM, a teammate's own VM, or an explicit sandbox) and the harness can be swapped without mixing the two.
  */
 export class TeammateRuntime {
   readonly workspaceId: string;
   private state: RuntimeState;
-  private backend: ExecutionBackend;
+  private readonly sandboxBackend = new SandboxBackend();
+  private sharedBackend: DedicatedVmBackend | null = null;
+  private readonly dedicatedBackends = new Map<string, DedicatedVmBackend>();
   private readonly provider: ComputeProvider;
   private readonly registry = new MapHarnessRegistry();
   private readonly store: StateStore;
@@ -72,11 +74,14 @@ export class TeammateRuntime {
       this.state = loaded;
       this.state.limits = { ...loaded.limits, ...options.limits };
       if (loaded.providerState) this.provider.importState(loaded.providerState);
+      this.state.mode = normalizeExecutionMode(loaded.mode);
+      if (this.state.mode === "dedicated") this.state.mode = "shared";
+      this.state.computerByAgent = loaded.computerByAgent ?? {};
     } else {
-      this.state = emptyState(options.mode ?? "sandbox", limits, options.idleMs ?? 15 * MINUTE, this.now());
+      const requested = options.mode === "dedicated" ? "shared" : normalizeExecutionMode(options.mode ?? "shared");
+      this.state = emptyState(requested, limits, options.idleMs ?? 15 * MINUTE, this.now());
     }
     if (!this.registry.get(this.state.globalHarnessId)) this.state.globalHarnessId = this.registry.list()[0]?.id ?? "echo";
-    this.backend = this.buildBackend(this.state.mode);
   }
 
   subscribe = (listener: () => void): (() => void) => {
@@ -120,17 +125,36 @@ export class TeammateRuntime {
   }
 
   /**
-   * Switch computer. Tasks already running finish on the computer they started on.
-   * Leaving dedicated-VM stops the machine and keeps its disk, so switching back resumes it.
+   * Workspace default: `shared` (one persistent VM) or `sandbox` (ephemeral).
+   * `dedicated-vm` is the older name for the shared machine.
+   * A teammate already on their own VM stays there. Running tasks finish on the computer they started on.
+   * Leaving the shared VM stops it and keeps the disk.
    */
-  setMode(mode: ExecutionMode): void {
-    if (this.state.mode === mode) return;
-    const previous = this.backend;
-    this.state.mode = mode;
-    this.backend = this.buildBackend(mode);
-    if (previous.mode === "dedicated-vm") void previous.hibernate(this.workspaceId);
+  setMode(mode: ExecutionMode | "dedicated-vm"): void {
+    const next = mode === "dedicated" ? "shared" : normalizeExecutionMode(mode);
+    const resolved = next === "dedicated" ? "shared" : next;
+    if (this.state.mode === resolved) return;
+    const leavingShared = this.state.mode === "shared";
+    this.state.mode = resolved;
+    if (leavingShared && this.sharedBackend) void this.sharedBackend.hibernate(this.workspaceId);
     this.touch();
     this.commit();
+  }
+
+  /** `dedicated` pins this teammate to a VM of their own. `shared` puts them back on the workspace machine. */
+  setAgentComputer(agentId: string, computer: AgentComputer): void {
+    if (!this.state.bots[agentId]) throw new Error("unknown_agent");
+    if (computer === "dedicated") this.state.computerByAgent[agentId] = "dedicated";
+    else delete this.state.computerByAgent[agentId];
+    if (computer === "shared") {
+      const own = this.dedicatedBackends.get(agentId);
+      if (own) void own.hibernate(this.workspaceId);
+    }
+    this.commit();
+  }
+
+  computerFor(agentId: string): AgentComputer {
+    return this.state.computerByAgent?.[agentId] === "dedicated" ? "dedicated" : "shared";
   }
 
   /** The bot's one main thread, created the first time it is opened and reused after that. */
@@ -186,7 +210,7 @@ export class TeammateRuntime {
       history: [{ id: newId("msg"), role: "user", text: instructions, at: now }],
       progress: [],
       steer: null,
-      executionMode: this.state.mode,
+      executionMode: this.placementFor(agentId),
       createdAt: now,
       updatedAt: now,
     };
@@ -251,10 +275,10 @@ export class TeammateRuntime {
   }
 
   async sweepIdle(now = this.now()): Promise<void> {
-    if (this.state.mode !== "dedicated-vm") return;
     if (this.aborts.size > 0) return;
     if (now - this.state.lastActiveAt < this.state.idleMs) return;
-    await this.backend.hibernate(this.workspaceId);
+    if (this.sharedBackend) await this.sharedBackend.hibernate(this.workspaceId);
+    for (const backend of this.dedicatedBackends.values()) await backend.hibernate(this.workspaceId);
     this.commit();
   }
 
@@ -333,7 +357,7 @@ export class TeammateRuntime {
     const thread = this.requireThread(agentId);
     const inbox = [...extra, ...this.drainInbox(agentId)];
     const harness = this.mustHarness(agentId);
-    const backend = this.backend;
+    const backend = this.backendFor(agentId);
     const sessionId = thread.id;
     let replied = false;
     try {
@@ -363,7 +387,7 @@ export class TeammateRuntime {
   }
 
   private async execute(task: TaskSession, hop: number): Promise<void> {
-    const backend = task.executionMode === this.backend.mode ? this.backend : this.buildBackend(task.executionMode);
+    const backend = this.backendFor(task.agentId, task.executionMode);
     const abort = new AbortController();
     this.aborts.set(task.id, abort);
     task.status = "running";
@@ -462,16 +486,43 @@ export class TeammateRuntime {
     return inbox;
   }
 
-  private buildBackend(mode: ExecutionMode): ExecutionBackend {
-    if (mode === "sandbox") return new SandboxBackend();
-    const backend = new DedicatedVmBackend({
+  private placementFor(agentId: string): ExecutionMode {
+    if (this.computerFor(agentId) === "dedicated") return "dedicated";
+    return this.state.mode === "sandbox" ? "sandbox" : "shared";
+  }
+
+  private backendFor(agentId: string, mode: ExecutionMode = this.placementFor(agentId)): ExecutionBackend {
+    if (mode === "sandbox") return this.sandboxBackend;
+    if (mode === "dedicated") return this.dedicatedVm(agentId);
+    return this.sharedVm();
+  }
+
+  private sharedVm(): DedicatedVmBackend {
+    if (!this.sharedBackend) {
+      this.sharedBackend = this.makeVm();
+      if (this.state.assignerState) this.sharedBackend.importAssigner(this.state.assignerState);
+    }
+    return this.sharedBackend;
+  }
+
+  private dedicatedVm(agentId: string): DedicatedVmBackend {
+    let backend = this.dedicatedBackends.get(agentId);
+    if (!backend) {
+      const machineKey = dedicatedMachineKey(this.workspaceId, agentId);
+      backend = this.makeVm(() => machineKey);
+      this.dedicatedBackends.set(agentId, backend);
+    }
+    return backend;
+  }
+
+  private makeVm(machineKeyFor?: (workspaceId: string, agentId: string) => string): DedicatedVmBackend {
+    return new DedicatedVmBackend({
       provider: this.provider,
       limits: this.state.limits,
       agentsPerMachine: this.agentsPerMachine,
       applyCgroup: this.applyCgroup,
+      machineKeyFor,
     });
-    if (this.state.assignerState) backend.importAssigner(this.state.assignerState);
-    return backend;
   }
 
   private mustHarness(agentId: string): AgentHarness {
@@ -511,7 +562,7 @@ export class TeammateRuntime {
   }
 
   private commit(): void {
-    if (this.backend instanceof DedicatedVmBackend) this.state.assignerState = this.backend.exportAssigner();
+    if (this.sharedBackend) this.state.assignerState = this.sharedBackend.exportAssigner();
     this.state.providerState = this.provider.exportState();
     this.store.save(this.state);
     this.version += 1;
@@ -525,6 +576,7 @@ function emptyState(mode: ExecutionMode, limits: ResourceLimits, idleMs: number,
     mode,
     globalHarnessId: "echo",
     harnessByAgent: {},
+    computerByAgent: {},
     bots: {},
     threads: {},
     tasks: {},

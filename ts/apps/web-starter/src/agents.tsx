@@ -56,9 +56,9 @@ export function RuntimeSettings({ runtime }: { runtime: TeammateRuntime }) {
     <div className="runtime-settings" role="group" aria-label="Runtime">
       <label>
         Computer
-        <select aria-label="Agent computer" value={state.mode} onChange={(event) => runtime.setMode(event.target.value as ExecutionMode)}>
+        <select aria-label="Agent computer" value={state.mode === "sandbox" ? "sandbox" : "shared"} onChange={(event) => runtime.setMode(event.target.value as ExecutionMode)}>
+          <option value="shared">Shared VM</option>
           <option value="sandbox">Sandbox</option>
-          <option value="dedicated-vm">Dedicated VM</option>
         </select>
       </label>
       <label>
@@ -110,7 +110,7 @@ export function AgentsProduct({ sky, runtime }: { sky: AgentSkyClient; runtime: 
     <div className="agents-product">
       <aside className="sessions pane" aria-label="Agents">
         <h2>Agents</h2>
-        <p className="muted small">{state.mode === "sandbox" ? "Sandbox: a fresh computer each task." : "Dedicated VM: one shared machine for this workspace."}</p>
+        <p className="muted small">{state.mode === "sandbox" ? "Sandbox: a fresh computer each task, unless a teammate has their own VM." : "Shared VM: one machine for this workspace. A teammate can take a VM of their own."}</p>
         {error ? <p role="alert" className="error">{error}</p> : null}
         <ul className="session-list">
           {(agents ?? []).map((agent) => (
@@ -125,6 +125,20 @@ export function AgentsProduct({ sky, runtime }: { sky: AgentSkyClient; runtime: 
         </ul>
       </aside>
       <section className="chat pane" aria-label={task ? "Task session" : "Main chat"}>
+        {thread && agentId ? (
+          <div className="row teammate-controls">
+            <label className="check">
+              <input type="checkbox" aria-label="Dedicated VM for this teammate" checked={runtime.computerFor(agentId) === "dedicated"} onChange={(event) => runtime.setAgentComputer(agentId, event.target.checked ? "dedicated" : "shared")} />
+              Dedicated VM
+            </label>
+            <label>
+              Harness
+              <select aria-label="Harness for this teammate" value={runtime.harnessIdFor(agentId)} onChange={(event) => runtime.setAgentHarness(agentId, event.target.value)}>
+                {runtime.listHarnesses().map((harness) => <option key={harness.id} value={harness.id}>{harness.label}</option>)}
+              </select>
+            </label>
+          </div>
+        ) : null}
         {!thread ? <p className="muted empty">Choose an agent to open its chat.</p> : task ? (
           <TaskSessionView runtime={runtime} taskId={task.id} onBack={() => setTaskId(null)} />
         ) : (

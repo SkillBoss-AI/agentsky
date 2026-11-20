@@ -161,6 +161,9 @@ h2 { font-size: 13px; text-transform: uppercase; letter-spacing: 0.04em; color: 
 .runtime-settings { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
 .runtime-settings label { display: flex; gap: 6px; align-items: center; font-size: 13px; color: var(--muted); }
 .runtime-settings select { width: auto; padding: 4px 8px; }
+.teammate-controls { flex-wrap: wrap; margin-bottom: 8px; }
+.teammate-controls label { display: flex; gap: 6px; align-items: center; font-size: 13px; color: var(--muted); }
+.teammate-controls select, .teammate-controls input { width: auto; }
 .agents-product { flex: 1; min-height: 0; display: grid; grid-template-columns: 260px minmax(0, 1fr) 280px; }
 .agents-product .pane { min-height: 0; overflow: auto; padding: 16px; }
 .agents-product .sessions { border-right: 1px solid var(--border); background: var(--surface); }

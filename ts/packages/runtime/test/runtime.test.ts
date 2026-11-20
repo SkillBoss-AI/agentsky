@@ -24,7 +24,7 @@ function temp(): string {
   return root;
 }
 
-function runtime(mode: "sandbox" | "dedicated-vm", extra: Partial<ConstructorParameters<typeof TeammateRuntime>[0]> = {}): TeammateRuntime {
+function runtime(mode: "sandbox" | "shared" | "dedicated-vm", extra: Partial<ConstructorParameters<typeof TeammateRuntime>[0]> = {}): TeammateRuntime {
   return createRuntime({
     workspaceId: "ws",
     mode,
@@ -36,11 +36,11 @@ function runtime(mode: "sandbox" | "dedicated-vm", extra: Partial<ConstructorPar
 }
 
 describe("execution mode", () => {
-  it("defaults to sandbox unless the env asks for a dedicated VM", () => {
-    expect(executionModeFromEnv({})).toBe("sandbox");
-    expect(executionModeFromEnv({ AGENTSKY_EXECUTION_MODE: "nope" })).toBe("sandbox");
-    expect(executionModeFromEnv({ AGENTSKY_EXECUTION_MODE: "dedicated-vm" })).toBe("dedicated-vm");
-    expect(executionModeFromEnv({ AGENTSKY_RUNTIME_MODE: "dedicated_vm" })).toBe("dedicated-vm");
+  it("defaults to the shared VM unless the env asks for the sandbox", () => {
+    expect(executionModeFromEnv({})).toBe("shared");
+    expect(executionModeFromEnv({ AGENTSKY_EXECUTION_MODE: "nope" })).toBe("shared");
+    expect(executionModeFromEnv({ AGENTSKY_EXECUTION_MODE: "dedicated-vm" })).toBe("shared");
+    expect(executionModeFromEnv({ AGENTSKY_EXECUTION_MODE: "sandbox" })).toBe("sandbox");
   });
 });
 
@@ -163,7 +163,7 @@ describe("computers", () => {
     expect(kept.report).toContain("hello");
     const other = await adaPlace.waitFor(adaPlace.startTask("bea", "cat note.txt").id);
     expect(other.report).toContain("No such file");
-    expect(adaPlace.getState().mode).toBe("dedicated-vm");
+    expect(adaPlace.getState().mode).toBe("shared");
   });
 
   it("gives every agent its own display on one machine, and shards only past the cap", async () => {
@@ -228,7 +228,7 @@ describe("computers", () => {
     expect(rt.getState().mode).toBe("sandbox");
     rt.setGlobalHarness("shell");
     expect(rt.getState().mode).toBe("sandbox");
-    rt.setMode("dedicated-vm");
+    rt.setMode("shared");
     await rt.waitFor(rt.startTask("ada", "echo kept > note.txt").id);
     rt.setMode("sandbox");
     expect(rt.getState().mode).toBe("sandbox");
@@ -300,6 +300,35 @@ describe("agent messages", () => {
   });
 });
 
+describe("a teammate's own VM", () => {
+  it("keeps one main thread, and a dedicated toggle does not move the harness or the other teammates", async () => {
+    const rt = runtime("shared");
+    const first = rt.openAgent({ id: "ada", name: "Ada" });
+    rt.openAgent({ id: "bea", name: "Bea" });
+    expect(rt.openAgent({ id: "ada", name: "Ada" }).id).toBe(first.id);
+    rt.setGlobalHarness("shell");
+    rt.setAgentHarness("bea", "echo");
+    rt.setAgentComputer("ada", "dedicated");
+    expect(rt.computerFor("ada")).toBe("dedicated");
+    expect(rt.computerFor("bea")).toBe("shared");
+    expect(rt.harnessIdFor("bea")).toBe("echo");
+    expect(rt.getState().mode).toBe("shared");
+    rt.setAgentHarness("bea", "shell");
+    await rt.waitFor(rt.startTask("ada", "echo secret > note.txt").id);
+    const sharedMiss = await rt.waitFor(rt.startTask("bea", "cat note.txt").id);
+    expect(sharedMiss.report).toContain("No such file");
+    const own = await rt.waitFor(rt.startTask("ada", "cat note.txt").id);
+    expect(own.report).toContain("secret");
+    rt.setAgentComputer("ada", "shared");
+    const back = await rt.waitFor(rt.startTask("ada", "cat note.txt").id);
+    expect(back.report).toContain("No such file");
+    rt.setAgentComputer("ada", "dedicated");
+    const resumed = await rt.waitFor(rt.startTask("ada", "cat note.txt").id);
+    expect(resumed.report).toContain("secret");
+    expect(rt.mainThread("ada")!.id).toBe(first.id);
+  });
+});
+
 describe("persistence and pool shape", () => {
   it("reloads threads from a file and keeps the assigner sticky", () => {
     const root = temp();
@@ -308,7 +337,7 @@ describe("persistence and pool shape", () => {
     const first = createRuntime({ workspaceId: "ws", mode: "dedicated-vm", store, provider: new MemoryComputeProvider() });
     const thread = first.openAgent({ id: "ada", name: "Ada" });
     const second = createRuntime({ workspaceId: "ws", mode: "sandbox", store, provider: new MemoryComputeProvider() });
-    expect(second.getState().mode).toBe("dedicated-vm");
+    expect(second.getState().mode).toBe("shared");
     expect(second.openAgent({ id: "ada", name: "Ada" }).id).toBe(thread.id);
     expect(readFileSync(file, "utf8")).toContain(thread.id);
     const pool = new CapacityPoolAssigner(1);

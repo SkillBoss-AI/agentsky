@@ -24,11 +24,11 @@ async function signIn(store: MemoryStore) {
 }
 
 describe("an agent's own chat", () => {
-  it("opens one persistent main thread, runs a task beside it, and keeps sandbox as the default computer", async () => {
+  it("opens one persistent main thread, runs a task beside it, and starts on the shared VM", async () => {
     const store = new MemoryStore();
     await signIn(store);
     const computer = document.querySelector<HTMLSelectElement>('select[aria-label="Agent computer"]')!;
-    expect(computer.value).toBe("sandbox");
+    expect(computer.value).toBe("shared");
 
     click(byText("button", "Agents"));
     const agent = await waitFor(() => byText("button", "Helper agent"), "the agent");
@@ -51,12 +51,16 @@ describe("an agent's own chat", () => {
     await waitFor(() => text(region("Main transcript")!).includes("Noted. write the notes"), "the report on the main thread");
     expect(text(region("Tasks")!)).toMatch(/done/);
 
-    choose(computer, "dedicated-vm");
-    expect(computer.value).toBe("dedicated-vm");
-    expect(text()).toContain("one shared machine");
-    choose(document.querySelector<HTMLSelectElement>('select[aria-label="Agent harness"]')!, "shell");
-    expect(document.querySelector<HTMLSelectElement>('select[aria-label="Agent harness"]')!.value).toBe("shell");
+    expect(text()).toContain("one machine for this workspace");
+    const own = document.querySelector<HTMLInputElement>('input[aria-label="Dedicated VM for this teammate"]')!;
+    expect(own.checked).toBe(false);
+    click(own);
+    expect(own.checked).toBe(true);
+    choose(document.querySelector<HTMLSelectElement>('select[aria-label="Harness for this teammate"]')!, "shell");
+    expect(document.querySelector<HTMLSelectElement>('select[aria-label="Harness for this teammate"]')!.value).toBe("shell");
     choose(computer, "sandbox");
     expect(computer.value).toBe("sandbox");
+    choose(computer, "shared");
+    expect(computer.value).toBe("shared");
   });
 });

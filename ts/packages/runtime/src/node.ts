@@ -22,9 +22,9 @@ export interface NodeRuntimeOptions extends RuntimeOptions {
 }
 
 /**
- * Node entry. `AGENTSKY_EXECUTION_MODE` selects sandbox (default) or dedicated-vm.
- * `AGENTSKY_VM_PROVIDER=gcp` uses Compute Engine when a project is configured; otherwise
- * the dedicated machine is a directory on this host (`local`) so CI can run it.
+ * Node entry. The workspace defaults to one shared VM. `AGENTSKY_EXECUTION_MODE=sandbox`
+ * keeps the ephemeral computer. `AGENTSKY_VM_PROVIDER=gcp` uses Compute Engine when a
+ * project is configured; otherwise the machine is a directory on this host (`local`).
  */
 export function createNodeRuntime(options: NodeRuntimeOptions): TeammateRuntime {
   const env = options.env ?? process.env;

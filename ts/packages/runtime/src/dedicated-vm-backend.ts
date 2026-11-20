@@ -9,6 +9,8 @@ export interface DedicatedVmOptions {
   limits: ResourceLimits;
   /** Agents that share a machine before new ones are placed on another. Infinity keeps one machine. */
   agentsPerMachine?: number;
+  /** When set, that agent is pinned to this machine instead of the shared one. */
+  machineKeyFor?: (workspaceId: string, agentId: string) => string | undefined;
   assigner?: VmAssigner;
   /** Called with the cgroup record the provider should apply. The default writes nothing. */
   applyCgroup?: (placement: AgentPlacement, limits: ResourceLimits) => Promise<void> | void;
@@ -133,7 +135,9 @@ export class DedicatedVmBackend implements ExecutionBackend {
     const key = this.agentKey(workspaceId, agentId);
     const existing = this.cached.get(key);
     if (existing) return existing;
-    const placement = this.assigner.assign({ workspaceId, agentId, activeAgents: this.cached.size + 1 });
+    const assigned = this.assigner.assign({ workspaceId, agentId, activeAgents: this.cached.size + 1 });
+    const machineKey = this.options.machineKeyFor?.(workspaceId, agentId);
+    const placement = machineKey ? { ...assigned, machineKey } : assigned;
     this.cached.set(key, placement);
     return placement;
   }
