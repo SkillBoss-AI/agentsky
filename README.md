@@ -1,6 +1,6 @@
 # AgentSky
 
-**All your AI agents, working as one — open-source on your Mac, with Multiplayer Mode for your team.**
+**Use & manage all your agents in one place — open-source on your Mac, with Multiplayer Mode for your team.**
 
 [Download for Mac (Free)](https://agentsky.dev/download) · [Website](https://agentsky.dev) · [Apache-2.0 License](./LICENSE)
 
