@@ -52,14 +52,14 @@ export const PLUGIN_ENGINES: Record<"claude_code" | "codex" | "grok", PluginEngi
   },
 };
 
-/** The folder of AgentSky's Mac plugins (Meetings, WeChat, CRM, Computer use) shipped in this package, when present. */
+/** The folder of AgentSky's Mac plugins (Meetings, WeChat, WhatsApp, Computer use, Apps) shipped in this package, when present. */
 export function macPluginsDir(): string | null {
   const dir = join(dirname(fileURLToPath(import.meta.url)), "..", "agent-plugins");
   return existsSync(join(dir, ".claude-plugin", "marketplace.json")) ? dir : null;
 }
 
 /** The Mac plugins' ids, read from their marketplace. */
-const MAC_PLUGINS = ["meetings", "wechat", "crm", "browser"] as const;
+const MAC_PLUGINS = ["meetings", "wechat", "whatsapp", "computer-use", "apps"] as const;
 
 export type PluginInstall = {
   agent: LocalAgentId;

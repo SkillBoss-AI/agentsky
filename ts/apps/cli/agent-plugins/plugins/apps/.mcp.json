@@ -4,7 +4,7 @@
       "command": "sh",
       "args": [
         "-c",
-        "command -v sky >/dev/null 2>&1 && exec sky mac plugin-mcp apps || exec npx -y @agentsky/sky mac plugin-mcp apps"
+        "if [ -z \"$AGENTSKY_MAC_PLUGINS_URL$AGENTSKY_MAC$SKY_API_TOKEN$SKY_CONFIG_DIR$SKY_API_URL$SKY_WORKSPACE$SKY_UNIVERSE\" ] && [ \"$(uname -s)\" = Darwin ] && command -v nc >/dev/null 2>&1; then  if nc -U \"$HOME/.config/sky/mcp/apps.sock\" </dev/null >/dev/null 2>&1 || { command -v sky >/dev/null 2>&1 && sky mac plugin-host --detach >/dev/null 2>&1; } || { [ -f \"/Applications/AgentSky.app/Contents/Resources/app.asar.unpacked/node_modules/@xiaoyinqu/sky/dist/index.js\" ] && command -v node >/dev/null 2>&1 && node \"/Applications/AgentSky.app/Contents/Resources/app.asar.unpacked/node_modules/@xiaoyinqu/sky/dist/index.js\" mac plugin-host --detach >/dev/null 2>&1; }; then exec nc -U \"$HOME/.config/sky/mcp/apps.sock\"; fi; fi; command -v sky >/dev/null 2>&1 && exec sky mac plugin-mcp apps || exec npx -y @xiaoyinqu/sky mac plugin-mcp apps"
       ]
     }
   }

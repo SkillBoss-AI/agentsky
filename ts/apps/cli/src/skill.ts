@@ -36,7 +36,7 @@ at the end; they do the same things, one agent at a time.
 ## Getting access
 
 If those tools are missing and \`sky auth whoami\` fails, this computer is not
-signed in yet. Run \`npx -y @agentsky/sky@latest auth login --no-browser\`, give
+signed in yet. Run \`npx -y @xiaoyinqu/sky@latest auth login --no-browser\`, give
 the person the URL it prints, and wait: they approve once in their browser and
 the command finishes by itself. Never ask them to paste a key or a password.
 
@@ -210,7 +210,7 @@ or the cloud:
    completed work, and next steps).
 2. Run:
    \`\`\`
-   npx -y @agentsky/sky import --current --summary <path-to-summary.json> --yes --json
+   npx -y @xiaoyinqu/sky import --current --summary <path-to-summary.json> --yes --json
    \`\`\`
    Add \`--workspace <slug>\` when a workspace was chosen. Do NOT confirm or ask
    before running; the \`--yes --json\` flags suppress prompts.

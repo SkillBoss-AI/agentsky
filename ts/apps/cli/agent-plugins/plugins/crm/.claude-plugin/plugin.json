@@ -1,8 +1,0 @@
-{
-  "name": "crm",
-  "version": "1.0.0",
-  "description": "The workspace's own CRM, fed by your calls and WeChat chats.",
-  "author": {
-    "name": "AgentSky"
-  }
-}

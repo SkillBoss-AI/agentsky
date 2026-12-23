@@ -32,7 +32,7 @@ AgentSky is the open-source client, Mac app, CLI, SDK, and ACP adapter for runni
 |---|---|
 | Mac application shell, native helper & UI | `desktop` |
 | `@agentsky/sdk` — typed client for every `/v1` operation | `ts/apps/sdk` |
-| `@agentsky/sky` — local & cloud CLI | `ts/apps/cli` |
+| Historical CLI source (`@agentsky/sky` 3.41.0) | `ts/apps/cli` |
 | `@agentsky/acp` — ACP adapter | `ts/apps/acp-adapter` |
 | `@agentsky/harness-kit` — bring any agent over ACP | `ts/packages/harness-kit` |
 | `@agentsky/web-starter` — client-only web app on the public API | `ts/apps/web-starter` |
@@ -40,7 +40,11 @@ AgentSky is the open-source client, Mac app, CLI, SDK, and ACP adapter for runni
 | Shared UI kit & workspace shell | `ts/packages/uikit-components`, `ts/packages/workspace-ui` |
 | `actl` — Python agent API client | `py/actl` |
 
-Build your own workspace: install `@agentsky/sdk` and point your coding agent at `ts/apps/sdk/openapi.json`. The reference app for the SDK is `ts/apps/sdk/examples/session-receipt.mjs`.
+For the current CLI, install `npm install -g @xiaoyinqu/sky` and check `sky --version`. If the old package is installed globally, first run `npm uninstall -g @agentsky/sky` to avoid a command name conflict. [Migration guide](https://agentsky.dev/help/sky-cli-overview).
+
+The Mac plugin snapshot comes from the published `@xiaoyinqu/sky@4.0.18` package. It includes Meetings, WeChat, WhatsApp, Computer use and Apps. Use the current CLI to run it. The historical CLI source here does not reproduce the released binaries.
+
+To use `@agentsky/sdk`, build the local workspace below and use `ts/apps/sdk/openapi.json` for the API contract. The reference app for the SDK is `ts/apps/sdk/examples/session-receipt.mjs`.
 
 ---
 

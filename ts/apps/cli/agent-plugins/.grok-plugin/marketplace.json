@@ -8,7 +8,7 @@
     {
       "name": "meetings",
       "description": "AI meeting notes for every call you take on your Mac, from WeChat and Zoom to Lark and Teams: transcribed on your Mac, named from your calendar.",
-      "version": "1.0.0",
+      "version": "1.1.1",
       "category": "Meetings & calls",
       "source": {
         "type": "local",
@@ -18,7 +18,7 @@
     {
       "name": "wechat",
       "description": "Let your AI agents read the WeChat chats you choose, from WeChat on your Mac. Uses your Mac permissions; agents can't send messages.",
-      "version": "1.0.0",
+      "version": "1.1.1",
       "category": "Messages",
       "source": {
         "type": "local",
@@ -26,9 +26,19 @@
       }
     },
     {
+      "name": "whatsapp",
+      "description": "Let your AI agents read your WhatsApp chats, from WhatsApp on your Mac. Read-only; agents can't send messages.",
+      "version": "1.1.1",
+      "category": "Messages",
+      "source": {
+        "type": "local",
+        "path": "./plugins/whatsapp"
+      }
+    },
+    {
       "name": "computer-use",
       "description": "Let AI agents use the apps on your Mac in the background, without taking your pointer. Uses your account’s Mac permissions; Esc stops them.",
-      "version": "1.0.0",
+      "version": "1.1.1",
       "category": "This Mac",
       "source": {
         "type": "local",
@@ -37,22 +47,12 @@
     },
     {
       "name": "apps",
-      "description": "Let your agents read and add to Mail, Calendar, Contacts, Notes and Reminders on your Mac. Mail is drafts only: agents never send.",
-      "version": "1.0.0",
+      "description": "Let your agents read and add to Messages, Mail, Calendar, Contacts, Notes and Reminders on your Mac, and send an iMessage or an email as you once you press Send.",
+      "version": "1.1.1",
       "category": "This Mac",
       "source": {
         "type": "local",
         "path": "./plugins/apps"
-      }
-    },
-    {
-      "name": "crm",
-      "description": "The workspace's own CRM, fed by your calls and WeChat chats.",
-      "version": "1.0.0",
-      "category": "Workspace",
-      "source": {
-        "type": "local",
-        "path": "./plugins/crm"
       }
     }
   ]

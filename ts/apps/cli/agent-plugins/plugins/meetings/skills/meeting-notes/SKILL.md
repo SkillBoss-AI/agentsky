@@ -88,15 +88,15 @@ create or merge people. Confirming a local voice name enrolls only a voice on
 this Mac; it does not confirm a CRM identity.
 
 Use the current workspace's installed CRM and its existing tools. Read the
-note's facts with `read_call_note_facts` when available and inspect `crm_status`
+note's facts with `read_call_note` (`part` `facts`) when available and inspect `crm_status`
 before promising sync. If the CRM is unavailable or switched off, record that
 in the meeting document and keep the identity review pending. Do not install a
 second CRM client, copy its credentials, or bypass Only on this Mac. When CRM
 tools are available, inspect their current schema and find the existing person
 first. After the owner confirms the exact identity and authorizes the write,
-reuse that person, or use the existing `upsert_record` for a new person with a
-confirmed unique address. Use `resolve_identity` to connect the confirmed
-channel and handle to that person. A display name alone is not a unique key;
+reuse that person or create a new contact with a confirmed unique address using
+the workspace CRM's existing tools, and link the confirmed channel and handle to
+that person. A display name alone is not a unique key;
 ask for the missing identity instead of guessing. Preserve source provenance
 and never send recordings or local voiceprints to the CRM.
 

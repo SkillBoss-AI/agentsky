@@ -50,7 +50,7 @@ export function renderCatalog(agents: CatalogEntry[], generatedAt: Date): string
     "# AgentSky agent catalog",
     "",
     `Every agent you can hire, as of ${generatedAt.toISOString()}. Start one with \`start_session\` and its handle, written with the @.`,
-    "Run `npx @agentsky/sky setup` again to refresh this file; `search_catalog` always has the current list.",
+    "Run `npx @xiaoyinqu/sky setup` again to refresh this file; `search_catalog` always has the current list.",
   ];
   if (!agents.length) return [...header, "", "The catalog was empty when this file was written. Use `search_catalog`.", ""].join("\n");
   const own = agents.filter((agent) => agent.visibility === "workspace");
