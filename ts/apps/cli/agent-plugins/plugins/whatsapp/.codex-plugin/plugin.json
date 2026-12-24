@@ -1,0 +1,23 @@
+{
+  "name": "whatsapp",
+  "version": "1.1.1",
+  "description": "Let your AI agents read your WhatsApp chats, from WhatsApp on your Mac. Read-only; agents can't send messages.",
+  "author": {
+    "name": "AgentSky"
+  },
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "WhatsApp",
+    "shortDescription": "Your agents read your WhatsApp chats",
+    "longDescription": "Reads WhatsApp on your Mac, so an agent can catch up on a chat, find what was agreed or prepare a reply for you to send. It reads the chat history WhatsApp keeps on your Mac, never signs in to WhatsApp itself and never changes it. An agent sees the list of chats and reads one chat at a time; status updates are skipped. Agents can't send WhatsApp messages.",
+    "developerName": "AgentSky",
+    "category": "Messages",
+    "capabilities": [],
+    "defaultPrompt": [
+      "Catch me up on my WhatsApp chat with the supplier.",
+      "What did we agree on WhatsApp this week, and what still needs a reply?"
+    ],
+    "websiteURL": "https://agentsky.dev/plugins"
+  }
+}

@@ -1,6 +1,6 @@
 {
   "name": "meetings",
-  "version": "1.0.0",
+  "version": "1.1.1",
   "description": "AI meeting notes for every call you take on your Mac, from WeChat and Zoom to Lark and Teams: transcribed on your Mac, named from your calendar.",
   "author": {
     "name": "AgentSky"
@@ -10,7 +10,7 @@
   "interface": {
     "displayName": "Meetings",
     "shortDescription": "Notes for every call",
-    "longDescription": "Meetings notices a call in WeChat, Tencent Meeting, Zoom, Lark, Feishu, Teams, Chrome or Safari, records both sides and transcribes it on your Mac. Each call becomes one note with a summary and action items, named from your Google or Outlook calendar or your Mac's own Calendar (where a Lark calendar can be synced) and shared with your workspace as a document, where the workspace's other plugins can pick it up. For meetings you take elsewhere, a recorder can join Zoom, Meet and Teams as “AgentSky Notetaker”. In Zoom it also records the call window, what you share and what you do in it, kept closed at the end of the note; in Lark and Feishu it records the meeting window, not yet what you share. Each recording is deleted from your Mac once its call is transcribed, unless you keep recordings for 30 days; notes are kept. The menu bar shows ● Notes while a call is recorded.",
+    "longDescription": "Meetings notices a call in WeChat, Tencent Meeting, Zoom, Lark, Feishu, Teams, a Slack huddle, Chrome or Safari, records both sides and transcribes it on your Mac. Each call becomes one note with a summary and action items, named from your Google or Outlook calendar or your Mac's own Calendar (where a Lark calendar can be synced) and shared with your workspace as a document, where the workspace's other plugins can pick it up. For meetings you take elsewhere, a recorder can join Zoom, Meet and Teams as “AgentSky Notetaker”. In Zoom it also records the call window, what you share and what you do in it, kept closed at the end of the note; in Lark and Feishu it records the meeting window, not yet what you share. Each recording is deleted from your Mac once its call is transcribed, unless you keep recordings for 30 days; notes are kept. The menu bar shows ● Notes while a call is recorded.",
     "developerName": "AgentSky",
     "category": "Meetings & calls",
     "capabilities": [],
@@ -18,6 +18,6 @@
       "Summarize my last call and list the action items.",
       "What did we agree in this week's calls with the customer?"
     ],
-    "websiteURL": "https://agentsky.dev/plugins/meetings"
+    "websiteURL": "https://agentsky.dev/plugins"
   }
 }

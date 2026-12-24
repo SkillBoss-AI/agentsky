@@ -17,11 +17,11 @@ test("packaged resources resolve from the app Resources directory", () => {
 
 test("the setup command and everything it loads at run time stay on disk, outside the archive", () => {
   const config = fs.readFileSync(path.join(__dirname, "..", "electron-builder.yml"), "utf8");
-  const sky = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "node_modules", "@agentsky", "sky", "package.json"), "utf8"));
-  const pinned = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "package.json"), "utf8")).dependencies["@agentsky/sky"];
+  const sky = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "node_modules", "@xiaoyinqu", "sky", "package.json"), "utf8"));
+  const pinned = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "package.json"), "utf8")).dependencies["@xiaoyinqu/sky"];
   assert.match(pinned, /^\d+\.\d+\.\d+$/, "the command is pinned to one exact version");
   assert.equal(sky.version, pinned);
-  for (const name of ["@agentsky/sky", ...Object.keys(sky.dependencies)]) {
+  for (const name of ["@xiaoyinqu/sky", ...Object.keys(sky.dependencies)]) {
     assert.ok(config.includes(`- node_modules/${name}/**`), `${name} is unpacked`);
   }
 });
@@ -56,7 +56,7 @@ test("only release builds carry the production bundle id; a local pack is a sepa
 // Exercise the installed dependency, not the monorepo CLI source: setup runs this package.
 test("the bundled CLI exposes Library links and teaches exact DesignSystem file identity", () => {
   const desktop = path.join(__dirname, "..");
-  const entry = path.join(desktop, "node_modules", "@agentsky", "sky", "dist", "index.js");
+  const entry = path.join(desktop, "node_modules", "@xiaoyinqu", "sky", "dist", "index.js");
   const scripts = [];
   function readScripts(directory) {
     for (const file of fs.readdirSync(directory, { withFileTypes: true })) {

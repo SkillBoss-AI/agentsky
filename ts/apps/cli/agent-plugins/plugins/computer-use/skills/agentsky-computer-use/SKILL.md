@@ -12,7 +12,7 @@ Every new chat can use your Mac's apps when its task needs them, in AgentSky Mac
 - Start with `get_screen_state` or `list_apps`, then `get_app_state` for the app you need: it returns the window's elements and a screenshot.
 - Act with `click`, `type_text`, `press_key`, `scroll`, `set_value` and `menu` on the elements `get_app_state` returned; read the state again after each change.
 - Use verified owner defaults without requesting another workspace or app approval. Explicit limits still apply; Esc stops you. Do not work around a refusal.
-- Input defaults to background. If an allowed app ignores it, type_text and press_key accept delivery: direct to briefly bring it forward while the Mac is idle, then restore focus. Never type passwords or payment details.
+- Stay strictly in the background so you do not disturb the person's active window. Read-only inspection (`get_screen_state`, `get_app_state`, `list_apps`) and background-capable AX actions (`click` by `element_index`, `set_value`, `scroll`, `type_text`, `press_key`, app-level `menu`) all run silently in the background — NEVER call `bring_to_front` proactively before trying background AX actions. Only use `delivery: direct` or `bring_to_front` as a last resort when a background action specifically fails because the app must be frontmost. Never type passwords or payment details.
 - type_text accepts strategy: auto, pasteboard, unicodeEvent or accessibility. Explicit strategies disable fallback for diagnosis. A confirmed input receipt only reports field readback or an observation change: inspect actual search results or the intended app response before claiming success.
 
 ## When a call fails

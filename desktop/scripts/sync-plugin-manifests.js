@@ -112,7 +112,7 @@ function skillMarkdown(manifest, guide) {
 function renderAgentPlugins() {
   const { PLUGINS, WORKSPACE_PLUGINS, AGENT_GUIDES, claudePluginJson, codexPluginJson } = require("../src/main/plugins/manifests");
   const plugins = [...PLUGINS, ...WORKSPACE_PLUGINS].filter((manifest) => AGENT_GUIDES[manifest.id]);
-  const command = (id) => ({ command: "sh", args: ["-c", `command -v sky >/dev/null 2>&1 && exec sky mac plugin-mcp ${id} || exec npx -y @agentsky/sky mac plugin-mcp ${id}`] });
+  const command = (id) => ({ command: "sh", args: ["-c", `command -v sky >/dev/null 2>&1 && exec sky mac plugin-mcp ${id} || exec npx -y @xiaoyinqu/sky mac plugin-mcp ${id}`] });
   const files = {};
   const description = "AgentSky Mac plugins for local agents: Meetings, WeChat, CRM, Computer use and Mac apps, served by your AgentSky Mac app.";
   files[".claude-plugin/marketplace.json"] = json({

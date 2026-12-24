@@ -15,7 +15,7 @@ files:
 # The setup command runs as a process of its own, and so does the `sky` the app
 # installs for the person's agents: both need the files on disk, not in the archive.
 asarUnpack:
-  - node_modules/@agentsky/sky/**
+  - node_modules/@xiaoyinqu/sky/**
   - node_modules/commander/**
   - node_modules/smol-toml/**
   - node_modules/zod/**

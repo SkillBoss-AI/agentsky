@@ -23,7 +23,7 @@
   },
   "dependencies": {
     "@agentsky/desktop-ui": "0.4.251",
-    "@agentsky/sky": "3.25.0",
+    "@xiaoyinqu/sky": "4.0.18",
     "electron-updater": "6.8.9"
   },
   "devDependencies": {

@@ -14,7 +14,7 @@ const PLANS = new Set(["claude", "chatgpt", "cursor"]);
 /** Where the bundled `sky` command's entry is: beside the app's code, outside
  *  the archive in a packaged app so another process can run it. */
 function engineEntry(appPath) {
-  return path.join(appPath.replace(/app\.asar$/, "app.asar.unpacked"), "node_modules", "@agentsky", "sky", "dist", "index.js");
+  return path.join(appPath.replace(/app\.asar$/, "app.asar.unpacked"), "node_modules", "@xiaoyinqu", "sky", "dist", "index.js");
 }
 
 /** The arguments for one setup run. Only known steps and plan names pass; a
